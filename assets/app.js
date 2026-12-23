@@ -4,7 +4,7 @@ const PLATFORMS = [
   ["all", "全部", "All"], ["android", "安卓", "Android"], ["windows", "Windows", "Windows"],
   ["macos", "macOS", "macOS"], ["linux", "Linux", "Linux"], ["root", "Root模块", "Root Modules"],
   ["extension", "浏览器扩展", "Extensions"], ["ios", "iOS", "iOS"], ["jailbreak", "iOS越狱", "iOS Jailbreak"],
-  ["games", "🎮 游戏", "🎮 Games"],
+  ["games", "🎮 游戏", "🎮 Games"], ["kernel", "📱 手机内核", "📱 Phone Kernels"],
 ];
 const PLAT_LABEL = Object.fromEntries(PLATFORMS.map(([id, zh, en]) => [id, { zh, en }]));
 /* 分类图标：渐变底衬 + 白色线性图标（My Love 模块图标语言） */
@@ -69,6 +69,7 @@ const CAT_STYLE = {
   "game-strategy": ["#f06292", "#ad1457", "game"],
   "game-action": ["#f06292", "#ad1457", "game"],
   "game-casual": ["#f06292", "#ad1457", "game"],
+  "kernel-samsung-galaxy-s23-ultra": ["#5b9cf5", "#2f6fd0", "bolt"],
 };
 const catIcon = (catId) => {
   const [c1, c2, icon] = CAT_STYLE[catId] || CAT_STYLE.other;
@@ -168,7 +169,7 @@ const SYNONYMS = {"代理":["clash","proxy","vpn","sing-box","v2ray"],"科学上
  "翻墙":["clash","proxy"],"剪辑":["video editor","剪映","capcut"],"修图":["photo editor","gimp","醒图"],
  "下载":["downloader","yt-dlp"],"密码":["password","bitwarden","keepass"],"笔记":["notes","obsidian","joplin"],
  "去广告":["adblock","广告拦截"],"游戏":["game"],"weixin":["微信"],"zhifubao":["支付宝"],"taobao":["淘宝"],
- "bilibili":["哔哩哔哩"],"wangyiyun":["网易云音乐"]};
+ "bilibili":["哔哩哔哩"],"wangyiyun":["网易云音乐"],"内核":["kernel","s23 ultra","sm-s918b","三星"],"s23u":["s23 ultra","sm-s918b"]};
 function descOf(it) {
   if (lang === "en") return it.en || it.zh || "";
   if (lang === "orig") return it.en || it.zh || "";
@@ -255,7 +256,7 @@ function renderFilters() {
     (state.platform === "games" ? isGame(i) : i.platforms.includes(state.platform)));
   const catCount = (c) => inPlat.filter((i) => i.category === c).length;
   const cats = categories.filter((c) => catCount(c.id) > 0 &&
-      (state.platform === "games" ? c.id.startsWith("game") : !c.id.startsWith("game-")))
+      (state.platform === "games" ? c.id.startsWith("game") : state.platform === "kernel" ? c.id.startsWith("kernel-") : !c.id.startsWith("game-") && !c.id.startsWith("kernel-")))
     .sort((a, b) => catCount(b.id) - catCount(a.id));
   const shown = state.catsExpanded ? cats : cats.slice(0, 11);
   $("#categories").innerHTML =
@@ -353,12 +354,12 @@ function render() {
   const more = $("#loadMore");
   more.hidden = show.length >= list.length;
   more.textContent = t().loadMore(list.length - show.length);
-  renderOwnBoardsCollections();
+  renderBoardsCollections();
   const isDefault = !state.q.trim() && state.tier === "curated" && state.platform === "all" &&
     state.category === "all" && state.source === "all" && !state.onlyFav;
   $("#featuredWrap").hidden = !isDefault;
   if (isDefault) {
-    const top = [...curated].sort((a, b) => score(b) - score(a)).slice(0, 12);
+    const top = curated.filter((i) => !i.pinned).sort((a, b) => score(b) - score(a)).slice(0, 12);
     $("#featured").innerHTML = top.map(card).join("");
     bindCards($("#featured"));
   }
@@ -373,13 +374,7 @@ const COLLECTIONS = [
   ["🤖 AI 工具", "本地大模型等", "#5e35b1,#311b92", (i) => i.category === "ai"],
 ];
 let activeCollection = -1;
-function renderOwnBoardsCollections() {
-  const own = curated.filter((i) => i.pinned).sort((a,b)=>({"own-mylove-app":0}[a.id]??(a.id.includes("adblock")?1:2))-({"own-mylove-app":0}[b.id]??(b.id.includes("adblock")?1:2)));
-  $("#ownWrap").hidden = !own.length;
-  $("#ownRow").innerHTML = own.map((i) => `<div class="own-card" data-own="${esc(i.id)}">
-    <img src="assets/mylove-icon.png" alt=""><h3>❤ ${esc(i.name)}</h3>
-    <p>${esc(i.zh || "")}</p><p><b>${esc(i.version || "")}</b> ${i.platforms.map(platLabel).join(" / ")}</p></div>`).join("");
-  document.querySelectorAll("[data-own]").forEach((el) => el.onclick = () => openDetail(el.dataset.own));
+function renderBoardsCollections() {
   const boards = [["", "全部"], ["hot", "🔥 热门榜"], ["updated", "🆕 最新更新"],
     ["new", "✨ 新收录"], ["rated", "★ 评分最高"]];
   $("#boards").innerHTML = boards.map(([id, label]) =>
@@ -789,8 +784,6 @@ Promise.all([
     curated.forEach((i) => { if (favs.has(i.id) && i.version) seen[i.id] = i.version; });
     localStorage.setItem("mlas-seen", JSON.stringify(seen));
   } catch {}
-  if (!localStorage.getItem("mlas-guide") && !location.hash.startsWith("#app/")) $("#guide").hidden = false;
-  $("#guideClose").onclick = () => { $("#guide").hidden = true; localStorage.setItem("mlas-guide", "1"); };
   const m = location.hash.match(/^#app\/(.+)$/);
   if (m) { const id = decodeURIComponent(m[1]);
     if (!allItems().some((i) => i.id === id)) await ensureFull();

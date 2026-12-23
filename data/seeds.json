@@ -4424,7 +4424,7 @@
    "android",
    "root"
   ],
-  "zh": "My Love 自家出品去广告模块：拦截广告域名、跳过开屏广告，支持 Magisk/KernelSU/APatch。",
+  "zh": "去广告模块：拦截广告域名、跳过开屏广告，支持 Magisk/KernelSU/APatch。",
   "source": "GitHub",
   "pinned": true,
   "type": "module",
@@ -4445,11 +4445,12 @@
  },
  {
   "repo": "758126826/SM918B-SUSFS-Kernel",
-  "category": "system",
+  "category": "kernel-samsung-galaxy-s23-ultra",
   "platforms": [
-   "android"
+   "android",
+   "kernel"
   ],
-  "zh": "My Love 自家内核仓库，仅限三星 S23 Ultra（SM-S918B），刷机有风险。",
+  "zh": "三星 Galaxy S23 Ultra（SM-S918B）专用 SUSFS 内核，仅限该型号，刷机前备份原厂 boot/init_boot，刷错机型可能无法开机。",
   "source": "GitHub",
   "pinned": true,
   "compat": "仅限三星 S23 Ultra SM-S918B"

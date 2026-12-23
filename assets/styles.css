@@ -207,11 +207,7 @@ details.fold summary{cursor:pointer;color:var(--pink);font-size:13px;font-weight
 .like-btn{display:inline-block;background:var(--soft);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700}
 .review-note{color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:6px}
 
-.own-row{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
-.own-card{min-width:250px;flex:1;background:linear-gradient(145deg,#fff0f4,#ffe0ea);border:1.5px solid var(--pink2);border-radius:var(--radius);padding:14px;cursor:pointer}
 [data-theme="dark"] .own-card{background:linear-gradient(145deg,#3a2230,#2a1e24)}
-.own-card img{width:52px;height:52px;border-radius:14px}
-.own-card h3{margin:8px 0 4px}.own-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
 .boards{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;scrollbar-width:none}
 .boards button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer}
 .boards button.on{background:linear-gradient(145deg,var(--press1),var(--press2));color:#fff;border-color:transparent}
@@ -220,8 +216,6 @@ details.fold summary{cursor:pointer;color:var(--pink);font-size:13px;font-weight
 .collection b{font-size:17px;display:block}.collection span{font-size:12px;opacity:.92}
 .fav-banner{background:#fff7e0;border:1px solid #f2c14e;border-radius:14px;padding:10px 14px;font-size:14px}
 [data-theme="dark"] .fav-banner{background:#3a3018}
-.guide{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:18px}
-.guide-card{background:var(--card);color:var(--text);border-radius:22px;padding:22px;max-width:380px;line-height:1.7}
 .trust{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
 .trust span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12.5px}
 .trust .warn{background:#fdecec;border-color:#f3b8b8;color:#a33}
@@ -256,3 +250,4 @@ body{font-variant-numeric:tabular-nums}
 @media(min-width:1180px){body{padding-left:22px;padding-right:22px}}
 [hidden]{display:none!important}
 @media(max-width:640px){.topbar{flex-wrap:wrap}.brand h1{font-size:18px}.seg-sm button{padding:5px 8px}}
+

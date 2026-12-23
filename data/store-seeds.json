@@ -5255,12 +5255,12 @@
    "fullName": "",
    "author": "My Love",
    "avatar": "assets/mylove-icon.png",
-   "source": "My Love自家",
+   "source": "My Love",
    "category": "life",
    "platforms": [
     "android"
    ],
-   "zh": "My Love 自家出品：家人定位守护应用，位置共享与守护提醒，数据存自有服务器。",
+   "zh": "家人定位守护应用，位置共享与守护提醒，数据存自有服务器。",
    "en": "",
    "stars": 0,
    "forks": 0,
