@@ -1,0 +1,3245 @@
+[
+ {
+  "repo": "ollama/ollama",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "在本地电脑运行大语言模型，一条命令下载并运行模型，也提供本地 API。",
+  "source": "GitHub",
+  "install": {
+   "brew": "ollama",
+   "winget": "Ollama.Ollama"
+  }
+ },
+ {
+  "repo": "CherryHQ/cherry-studio",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "桌面 AI 助手客户端，可接入多家模型服务，支持对话、知识库和智能体。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "chatboxai/chatbox",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "跨平台 AI 聊天客户端，可连接 OpenAI、Claude、本地模型等多种服务。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Mintplex-Labs/anything-llm",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "把文档变成可对话知识库的本地 AI 应用，支持多种模型和向量数据库。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "nomic-ai/gpt4all",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "在普通电脑本地运行开源大模型，不联网也能对话和处理文档。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "高性能本地大模型推理引擎，让大模型在普通 CPU/GPU 上也能跑。",
+  "source": "GitHub",
+  "install": {
+   "brew": "llama.cpp"
+  }
+ },
+ {
+  "repo": "ggml-org/whisper.cpp",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "本地语音识别引擎，把录音转成文字，不需要联网上传。",
+  "source": "GitHub",
+  "install": {
+   "brew": "whisper-cpp"
+  }
+ },
+ {
+  "repo": "chidiwilliams/buzz",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "本地语音转文字工具，基于 Whisper，适合会议和访谈录音整理。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "thewh1teagle/vibe",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "本地音视频转文字桌面应用，支持多语言识别和字幕导出。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "upscayl/upscayl",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "AI 图片放大工具，把低清图片放大变清晰，本地运行不上传。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "LostRuins/koboldcpp",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "单文件本地大模型运行工具，适合角色扮演和文本生成。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mudler/LocalAI",
+  "category": "ai",
+  "platforms": [
+   "linux",
+   "windows",
+   "macos"
+  ],
+  "zh": "自建本地 AI 接口服务，兼容 OpenAI API，可跑文本、语音和图片模型。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "a-ghorbani/pocketpal-ai",
+  "category": "ai",
+  "platforms": [
+   "android",
+   "ios"
+  ],
+  "zh": "手机本地运行小参数大模型的聊天应用，模型下载后可离线使用。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "comfyanonymous/ComfyUI",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "节点式 AI 绘图工作流工具，自由组合模型、采样器和插件出图。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "invoke-ai/InvokeAI",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "AI 绘图创作套件，提供画布、图层和模型管理等专业功能。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "khoj-ai/khoj",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "个人 AI 助手，可连接自己的笔记和文档进行问答与搜索。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ItzCrazyKns/Perplexica",
+  "category": "ai",
+  "platforms": [
+   "linux",
+   "windows",
+   "macos"
+  ],
+  "zh": "开源 AI 搜索引擎，联网检索后给出带来源的回答，可自建部署。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "pot-app/pot-desktop",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "划词翻译工具，选中文字即可翻译，也支持 OCR 和语音朗读。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "hiroi-sora/Umi-OCR",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "linux"
+  ],
+  "zh": "离线 OCR 文字识别工具，截图或批量图片转文字，不联网。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "telegramdesktop/tdesktop",
+  "category": "chat",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Telegram 官方桌面客户端，支持聊天、频道、文件传输和语音通话。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Telegram.TelegramDesktop",
+   "brew": "telegram"
+  }
+ },
+ {
+  "repo": "DrKLO/Telegram",
+  "category": "chat",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Telegram 安卓客户端，支持聊天、频道、群组和大文件传输。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "signalapp/Signal-Android",
+  "category": "chat",
+  "platforms": [
+   "android"
+  ],
+  "zh": "注重隐私的加密聊天应用，消息和通话端到端加密。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "simplex-chat/simplex-chat",
+  "category": "chat",
+  "platforms": [
+   "android",
+   "ios",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "无账号标识的加密聊天应用，不用手机号也能注册使用。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "element-hq/element-x-android",
+  "category": "chat",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Matrix 协议聊天客户端，支持加密房间、群组和语音视频通话。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "element-hq/element-desktop",
+  "category": "chat",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Matrix 协议桌面聊天客户端，可自选服务器，支持端到端加密。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "krille-chan/fluffychat",
+  "category": "chat",
+  "platforms": [
+   "android",
+   "ios",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "界面友好的 Matrix 聊天应用，适合日常社交和群聊。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "deltachat/deltachat-android",
+  "category": "chat",
+  "platforms": [
+   "android"
+  ],
+  "zh": "把电子邮箱当聊天用的加密通讯应用，不依赖中心服务器。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "M66B/FairEmail",
+  "category": "chat",
+  "platforms": [
+   "android"
+  ],
+  "zh": "功能完整的安卓邮件客户端，注重隐私，支持多账号和加密。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "thunderbird/thunderbird-android",
+  "category": "chat",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Thunderbird 安卓邮件客户端（原 K-9 Mail），支持多账号收发邮件。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "jitsi/jitsi-meet-electron",
+  "category": "chat",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开源视频会议桌面应用，可加入或自建 Jitsi 会议。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "TeamNewPipe/NewPipe",
+  "category": "video",
+  "platforms": [
+   "android"
+  ],
+  "zh": "轻量视频客户端，可看 YouTube 等平台视频，支持后台播放和下载。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "libre-tube/LibreTube",
+  "category": "video",
+  "platforms": [
+   "android"
+  ],
+  "zh": "注重隐私的 YouTube 第三方客户端，支持订阅、播放列表和下载。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "yuliskov/SmartTube",
+  "category": "video",
+  "platforms": [
+   "android"
+  ],
+  "zh": "为电视盒子优化的 YouTube 客户端，支持遥控操作和去广告段落。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Predidit/Kazumi",
+  "category": "video",
+  "platforms": [
+   "android",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "基于规则的番剧采集播放应用，可聚合多个来源追番。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "bggRGjQaUbCoE/PiliPlus",
+  "category": "video",
+  "platforms": [
+   "android",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "第三方哔哩哔哩客户端，界面清爽，支持多账号和番剧播放。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "clsid2/mpc-hc",
+  "category": "video",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "经典轻量视频播放器，解码强、占用低，适合本地影片播放。",
+  "source": "GitHub",
+  "install": {
+   "winget": "clsid2.mpc-hc"
+  }
+ },
+ {
+  "repo": "iina/iina",
+  "category": "video",
+  "platforms": [
+   "macos"
+  ],
+  "zh": "为 macOS 设计的现代视频播放器，界面美观，支持字幕和播放列表。",
+  "source": "GitHub",
+  "install": {
+   "brew": "iina"
+  }
+ },
+ {
+  "repo": "jellyfin/jellyfin-android",
+  "category": "video",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Jellyfin 媒体服务器安卓客户端，随时播放自己服务器上的影音。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "jellyfin/jellyfin-media-player",
+  "category": "video",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Jellyfin 桌面播放客户端，播放自建媒体库中的电影和剧集。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "xbmc/xbmc",
+  "category": "video",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "Kodi 媒体中心，把电脑或盒子变成家庭影院，支持插件扩展。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "advplyr/audiobookshelf-app",
+  "category": "video",
+  "platforms": [
+   "android",
+   "ios"
+  ],
+  "zh": "有声书和播客客户端，连接自建 Audiobookshelf 服务器收听。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "AntennaPod/AntennaPod",
+  "category": "music",
+  "platforms": [
+   "android"
+  ],
+  "zh": "开源播客应用，订阅、下载和播放播客，支持倍速和睡眠定时。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "KRTirtho/spotube",
+  "category": "music",
+  "platforms": [
+   "android",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开源音乐播放应用，聚合在线音源，界面简洁无广告。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mostafaalagamy/Metrolist",
+  "category": "music",
+  "platforms": [
+   "android"
+  ],
+  "zh": "YouTube Music 第三方客户端，支持歌单、下载和后台播放。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "maxrave-dev/SimpMusic",
+  "category": "music",
+  "platforms": [
+   "android",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "跨平台音乐播放应用，聚合 YouTube Music 内容，支持歌词。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "jeffvli/feishin",
+  "category": "music",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "桌面音乐播放器，连接 Jellyfin、Navidrome 等自建音乐服务器。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "strawberrymusicplayer/strawberry",
+  "category": "music",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "本地音乐收藏播放器，支持整理曲库、歌词和流媒体服务。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "immich-app/immich",
+  "category": "photo",
+  "platforms": [
+   "android",
+   "ios"
+  ],
+  "zh": "自建照片备份应用，像私有云相册一样自动备份和浏览手机照片。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ente-io/ente",
+  "category": "photo",
+  "platforms": [
+   "android",
+   "ios",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "端到端加密的照片备份服务客户端，照片只有自己能看。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "FossifyOrg/Gallery",
+  "category": "photo",
+  "platforms": [
+   "android"
+  ],
+  "zh": "简洁的离线相册应用，浏览和管理本地照片视频，无广告。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "GrapheneOS/Camera",
+  "category": "photo",
+  "platforms": [
+   "android"
+  ],
+  "zh": "简洁安全的相机应用，支持照片视频拍摄和二维码扫描。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "eszdman/PhotonCamera",
+  "category": "photo",
+  "platforms": [
+   "android"
+  ],
+  "zh": "开源相机应用，主打计算摄影和手动参数控制。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "darktable-org/darktable",
+  "category": "photo",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "专业 RAW 照片后期软件，调色、修图和批量处理照片。",
+  "source": "GitHub",
+  "install": {
+   "brew": "darktable"
+  }
+ },
+ {
+  "repo": "Beep6581/RawTherapee",
+  "category": "photo",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "RAW 照片处理软件，细节还原和色彩调整功能强大。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "KDE/krita",
+  "category": "photo",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "专业数字绘画软件，支持笔刷、图层和动画制作。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "chaiNNer-org/chaiNNer",
+  "category": "photo",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "节点式图片处理工具，可组合 AI 放大、去噪等模型批量处理。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "obsproject/obs-studio",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "直播和录屏软件，支持多场景切换、推流和录制。",
+  "source": "GitHub",
+  "install": {
+   "winget": "OBSProject.OBSStudio",
+   "brew": "obs"
+  }
+ },
+ {
+  "repo": "mltframework/shotcut",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "免费视频剪辑软件，支持多轨时间线、滤镜和格式转换。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Meltytech.Shotcut"
+  }
+ },
+ {
+  "repo": "KDE/kdenlive",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "功能完整的视频剪辑软件，支持多轨剪辑、特效和字幕。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "OpenShot/openshot-qt",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "易上手的视频剪辑软件，拖拽即可剪辑、加转场和字幕。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mifi/lossless-cut",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "无损快速剪切视频工具，截取片段不重新编码，速度极快。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "HandBrake/HandBrake",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "视频转码压缩工具，把大视频转成适合手机或网络播放的格式。",
+  "source": "GitHub",
+  "install": {
+   "winget": "HandBrake.HandBrake",
+   "brew": "handbrake"
+  }
+ },
+ {
+  "repo": "SubtitleEdit/subtitleedit",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "linux"
+  ],
+  "zh": "字幕编辑工具，制作、翻译和校对视频字幕，支持语音识别。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "audacity/audacity",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "音频录制和剪辑软件，适合录音、降噪和播客制作。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Audacity.Audacity",
+   "brew": "audacity"
+  }
+ },
+ {
+  "repo": "LMMS/lmms",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "免费音乐制作软件，编曲、合成器和节拍制作一应俱全。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "musescore/MuseScore",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "乐谱制作软件，写谱、播放和导出乐谱，适合学习音乐。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mixxxdj/mixxx",
+  "category": "editing",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "DJ 打碟软件，支持控制器、混音和直播推流。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "NickeManarin/ScreenToGif",
+  "category": "editing",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "录制屏幕并生成 GIF 动图的小工具，适合做教程演示。",
+  "source": "GitHub",
+  "install": {
+   "winget": "NickeManarin.ScreenToGif"
+  }
+ },
+ {
+  "repo": "ONLYOFFICE/DesktopEditors",
+  "category": "office",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "办公套件，可编辑 Word、Excel、PPT 文档，兼容微软格式。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Stirling-Tools/Stirling-PDF",
+  "category": "office",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "PDF 工具箱，合并、拆分、压缩、转换和编辑 PDF 文件。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "sumatrapdfreader/sumatrapdf",
+  "category": "office",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "极轻量文档阅读器，快速打开 PDF、电子书和漫画文件。",
+  "source": "GitHub",
+  "install": {
+   "winget": "SumatraPDF.SumatraPDF"
+  }
+ },
+ {
+  "repo": "ahrm/sioyek",
+  "category": "office",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "为阅读论文优化的 PDF 阅读器，支持快速跳转引用和标注。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "laurent22/joplin",
+  "category": "notes",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "开源笔记应用，支持 Markdown、多端同步和端到端加密。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Joplin.Joplin",
+   "brew": "joplin"
+  }
+ },
+ {
+  "repo": "logseq/logseq",
+  "category": "notes",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "双向链接笔记工具，以大纲和知识图谱方式整理想法。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "siyuan-note/siyuan",
+  "category": "notes",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "思源笔记，块级引用和双向链接的个人知识管理软件。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "toeverything/AFFiNE",
+  "category": "notes",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "集文档、白板和数据库于一体的知识管理应用，可本地使用。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "AppFlowy-IO/AppFlowy",
+  "category": "notes",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "开源协作工作区，文档、看板和数据库，数据可自托管。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "anyproto/anytype-ts",
+  "category": "notes",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "本地优先的知识管理应用，用对象和关系组织笔记与任务。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "streetwriters/notesnook",
+  "category": "notes",
+  "platforms": [
+   "android",
+   "ios",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "注重隐私的加密笔记应用，多端同步，笔记端到端加密。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "pbek/QOwnNotes",
+  "category": "notes",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Markdown 笔记应用，笔记以纯文本文件保存，可配合网盘同步。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Zettlr/Zettlr",
+  "category": "notes",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "为写作者设计的 Markdown 编辑器，适合论文和长文写作。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "vnotex/vnote",
+  "category": "notes",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Markdown 笔记软件，支持笔记本、标签和思维导图式大纲。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "tasks/tasks",
+  "category": "notes",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓任务管理应用，支持提醒、重复任务和同步服务。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "iSoron/uhabits",
+  "category": "notes",
+  "platforms": [
+   "android"
+  ],
+  "zh": "习惯打卡应用，用图表追踪长期习惯养成情况。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "FossifyOrg/Calendar",
+  "category": "notes",
+  "platforms": [
+   "android"
+  ],
+  "zh": "简洁离线日历应用，管理日程和提醒，无广告不联网。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "brave/brave-browser",
+  "category": "browser",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "注重隐私的浏览器，内置广告和追踪拦截，速度快。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Brave.Brave",
+   "brew": "brave-browser"
+  }
+ },
+ {
+  "repo": "zen-browser/desktop",
+  "category": "browser",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "界面现代的浏览器，基于 Firefox，支持分屏和工作区。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Floorp-Projects/Floorp",
+  "category": "browser",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "基于 Firefox 的可定制浏览器，支持侧边栏和工作区。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "uazo/cromite",
+  "category": "browser",
+  "platforms": [
+   "android",
+   "windows",
+   "linux"
+  ],
+  "zh": "注重隐私的 Chromium 浏览器，内置广告拦截和防追踪。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "duckduckgo/Android",
+  "category": "browser",
+  "platforms": [
+   "android",
+   "ios"
+  ],
+  "zh": "DuckDuckGo 隐私浏览器，自动拦截追踪器，一键清除浏览数据。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "gorhill/uBlock",
+  "category": "adblock",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "高效广告拦截扩展，占用资源少，可自定义过滤规则。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "darkreader/darkreader",
+  "category": "browser",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "给所有网站开启夜间深色模式的浏览器扩展，护眼阅读。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "violentmonkey/violentmonkey",
+  "category": "browser",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "用户脚本管理器，安装脚本增强网页功能。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "openstyles/stylus",
+  "category": "browser",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "给网站换主题样式的扩展，可安装社区制作的网页皮肤。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ajayyy/SponsorBlock",
+  "category": "browser",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "自动跳过 YouTube 视频中赞助片段的浏览器扩展。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "gildas-lormeau/SingleFile",
+  "category": "browser",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "把整个网页保存成单个 HTML 文件的扩展，方便离线收藏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Anarios/return-youtube-dislike",
+  "category": "browser",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "恢复显示 YouTube 视频踩数的浏览器扩展。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "yt-dlp/yt-dlp",
+  "category": "download",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "强大的音视频下载工具，支持上千个网站的视频音频下载。",
+  "source": "GitHub",
+  "install": {
+   "brew": "yt-dlp",
+   "scoop": "yt-dlp"
+  }
+ },
+ {
+  "repo": "localsend/localsend",
+  "category": "download",
+  "platforms": [
+   "android",
+   "ios",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "局域网文件传输应用，手机电脑之间互传文件，不用流量。",
+  "source": "GitHub",
+  "install": {
+   "winget": "LocalSend.LocalSend",
+   "brew": "localsend"
+  }
+ },
+ {
+  "repo": "agalwood/Motrix",
+  "category": "download",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "全能下载管理器，支持 HTTP、磁力链接和种子下载。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "GopeedLab/gopeed",
+  "category": "download",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "现代下载管理器，支持多协议下载和浏览器接管。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "amir1376/ab-download-manager",
+  "category": "download",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "下载管理器，支持分段加速下载和浏览器集成。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "c0re100/qBittorrent-Enhanced-Edition",
+  "category": "download",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "qBittorrent 增强版种子下载工具，支持自动更新 Tracker。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "transmission/transmission",
+  "category": "download",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "轻量种子下载工具，占用资源少，支持远程控制。",
+  "source": "GitHub",
+  "install": {
+   "brew": "transmission"
+  }
+ },
+ {
+  "repo": "aria2/aria2",
+  "category": "download",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "命令行下载工具，支持多连接加速、磁力链接和种子。",
+  "source": "GitHub",
+  "install": {
+   "brew": "aria2",
+   "scoop": "aria2"
+  }
+ },
+ {
+  "repo": "nilaoda/N_m3u8DL-RE",
+  "category": "download",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "流媒体下载工具，下载 m3u8 等格式的在线视频。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mikf/gallery-dl",
+  "category": "download",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "图片站批量下载工具，支持众多图站和社交平台。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "files-community/Files",
+  "category": "files",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "界面现代的 Windows 文件管理器，支持标签页和双栏浏览。",
+  "source": "GitHub",
+  "install": {
+   "winget": "FilesCommunity.Files"
+  }
+ },
+ {
+  "repo": "doublecmd/doublecmd",
+  "category": "files",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "双栏文件管理器，适合批量整理和对比文件。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mucommander/mucommander",
+  "category": "files",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "跨平台双栏文件管理器，支持压缩包和网络文件系统。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "zhanghai/MaterialFiles",
+  "category": "files",
+  "platforms": [
+   "android"
+  ],
+  "zh": "简洁的安卓文件管理器，支持压缩解压和网络存储。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "TeamAmaze/AmazeFileManager",
+  "category": "files",
+  "platforms": [
+   "android"
+  ],
+  "zh": "开源安卓文件管理器，支持多标签、压缩和云存储。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "FossifyOrg/File-Manager",
+  "category": "files",
+  "platforms": [
+   "android"
+  ],
+  "zh": "简洁离线文件管理器，浏览和管理手机文件，无广告。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ip7z/7zip",
+  "category": "files",
+  "platforms": [
+   "windows",
+   "linux"
+  ],
+  "zh": "7-Zip 压缩解压软件，支持众多压缩格式，压缩率高。",
+  "source": "GitHub",
+  "install": {
+   "winget": "7zip.7zip",
+   "scoop": "7zip"
+  }
+ },
+ {
+  "repo": "M2Team/NanaZip",
+  "category": "files",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "现代化的压缩解压软件，深度整合 Windows 11 右键菜单。",
+  "source": "GitHub",
+  "install": {
+   "winget": "M2Team.NanaZip"
+  }
+ },
+ {
+  "repo": "peazip/PeaZip",
+  "category": "files",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "压缩解压工具，支持 200 多种格式和加密压缩包。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "OpenListTeam/OpenList",
+  "category": "files",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "网盘聚合工具，把多个网盘和本地存储统一成一个文件列表。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "filebrowser/filebrowser",
+  "category": "files",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "自建网页文件管理器，通过浏览器管理服务器上的文件。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "9001/copyparty",
+  "category": "files",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "便携文件服务器，一条命令把文件夹变成可上传下载的网站。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "microsoft/PowerToys",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "微软官方效率工具集，含窗口分屏、批量重命名、取色等工具。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Microsoft.PowerToys"
+  }
+ },
+ {
+  "repo": "Flow-Launcher/Flow.Launcher",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "快速启动器，按快捷键搜索并打开应用、文件和网页。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Flow-Launcher.Flow-Launcher"
+  }
+ },
+ {
+  "repo": "QL-Win/QuickLook",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "按空格快速预览文件内容，像 macOS 一样方便。",
+  "source": "GitHub",
+  "install": {
+   "winget": "QL-Win.QuickLook"
+  }
+ },
+ {
+  "repo": "ShareX/ShareX",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "截图和录屏工具，支持标注、上传图床和文字识别。",
+  "source": "GitHub",
+  "install": {
+   "winget": "ShareX.ShareX"
+  }
+ },
+ {
+  "repo": "flameshot-org/flameshot",
+  "category": "system",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "截图标注工具，截图后直接画箭头、打码和添加文字。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "zhongyang219/TrafficMonitor",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "任务栏显示网速、CPU 和内存占用的小工具。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "LibreHardwareMonitor/LibreHardwareMonitor",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "查看电脑温度、风扇转速和硬件传感器数据。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Rem0o/FanControl.Releases",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "风扇转速控制工具，按温度曲线自动调节机箱风扇。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "pbatard/rufus",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "制作启动 U 盘的工具，可写入 Windows 和 Linux 镜像。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Rufus.Rufus"
+  }
+ },
+ {
+  "repo": "ventoy/Ventoy",
+  "category": "system",
+  "platforms": [
+   "windows",
+   "linux"
+  ],
+  "zh": "多系统启动 U 盘工具，把多个系统镜像放进一个 U 盘启动。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "balena-io/etcher",
+  "category": "system",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "把系统镜像写入 U 盘或内存卡的工具，操作简单。",
+  "source": "GitHub",
+  "install": {
+   "brew": "balenaetcher"
+  }
+ },
+ {
+  "repo": "raspberrypi/rpi-imager",
+  "category": "system",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "树莓派系统写入工具，一键把系统装到内存卡。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "valinet/ExplorerPatcher",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "恢复 Windows 经典任务栏和开始菜单的系统增强工具。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Open-Shell/Open-Shell-Menu",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "给 Windows 换回经典开始菜单样式的工具。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "TranslucentTB/TranslucentTB",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "让 Windows 任务栏变透明或毛玻璃效果的小工具。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "rocksdanister/lively",
+  "category": "theme",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "动态壁纸软件，把视频和网页设为桌面壁纸。",
+  "source": "GitHub",
+  "install": {
+   "winget": "rocksdanister.LivelyWallpaper"
+  }
+ },
+ {
+  "repo": "rainmeter/rainmeter",
+  "category": "theme",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "桌面美化工具，在桌面显示时钟、天气和系统信息小部件。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Rainmeter.Rainmeter"
+  }
+ },
+ {
+  "repo": "MuntashirAkon/AppManager",
+  "category": "system",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓应用管理器，查看权限、组件，批量停用和备份应用。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "RikkaApps/Shizuku",
+  "category": "system",
+  "platforms": [
+   "android"
+  ],
+  "zh": "让普通应用获得系统级权限的工具，许多玩机应用依赖它。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "aistra0528/Hail",
+  "category": "system",
+  "platforms": [
+   "android"
+  ],
+  "zh": "冻结不常用应用的工具，减少后台占用和耗电。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "d4rken-org/sdmaid-se",
+  "category": "system",
+  "platforms": [
+   "android"
+  ],
+  "zh": "清理手机垃圾文件的工具，查找重复和残留文件。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "samolego/Canta",
+  "category": "system",
+  "platforms": [
+   "android"
+  ],
+  "zh": "卸载预装应用的工具，配合 Shizuku 无需 Root。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Genymobile/scrcpy",
+  "category": "system",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "在电脑上显示和控制安卓手机屏幕，低延迟无需 Root。",
+  "source": "GitHub",
+  "install": {
+   "brew": "scrcpy",
+   "scoop": "scrcpy"
+  }
+ },
+ {
+  "repo": "breezy-weather/breezy-weather",
+  "category": "life",
+  "platforms": [
+   "android"
+  ],
+  "zh": "界面美观的天气应用，支持多数据源和桌面小部件。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "WangDaYeeeeee/GeometricWeather",
+  "category": "life",
+  "platforms": [
+   "android"
+  ],
+  "zh": "几何天气，界面清爽的安卓天气应用，支持多城市。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "keepassxreboot/keepassxc",
+  "category": "security",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "本地密码管理器，密码库加密保存在自己电脑里。",
+  "source": "GitHub",
+  "install": {
+   "winget": "KeePassXCTeam.KeePassXC",
+   "brew": "keepassxc"
+  }
+ },
+ {
+  "repo": "bitwarden/clients",
+  "category": "security",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "extension"
+  ],
+  "zh": "Bitwarden 密码管理器客户端，多端同步保存账号密码。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Bitwarden.Bitwarden",
+   "brew": "bitwarden"
+  }
+ },
+ {
+  "repo": "Kunzisoft/KeePassDX",
+  "category": "security",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓本地密码管理器，兼容 KeePass 密码库格式。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "beemdevelopment/Aegis",
+  "category": "security",
+  "platforms": [
+   "android"
+  ],
+  "zh": "两步验证器，保存动态验证码，支持加密备份。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "twofas/2fas-android",
+  "category": "security",
+  "platforms": [
+   "android"
+  ],
+  "zh": "两步验证应用，管理动态验证码，支持云备份。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "veracrypt/VeraCrypt",
+  "category": "security",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "磁盘加密软件，创建加密容器或加密整个硬盘保护数据。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "cryptomator/cryptomator",
+  "category": "security",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "给网盘文件加密的工具，上传前先加密，网盘也看不到内容。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "AdguardTeam/AdGuardHome",
+  "category": "adblock",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "自建 DNS 广告拦截服务，给全家设备统一去广告。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "AdAway/AdAway",
+  "category": "adblock",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "安卓 hosts 广告拦截应用，需要 Root，拦截应用内广告域名。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "blokadaorg/blokada",
+  "category": "adblock",
+  "platforms": [
+   "android",
+   "ios"
+  ],
+  "zh": "无需 Root 的广告拦截应用，通过本地 VPN 过滤广告。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "M66B/NetGuard",
+  "category": "security",
+  "platforms": [
+   "android"
+  ],
+  "zh": "无需 Root 的防火墙，控制每个应用能否联网。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "OxfordHCC/tracker-control-android",
+  "category": "security",
+  "platforms": [
+   "android"
+  ],
+  "zh": "查看并拦截应用中的追踪器，保护个人隐私。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Gedsh/InviZible",
+  "category": "security",
+  "platforms": [
+   "android"
+  ],
+  "zh": "集成 Tor 和 DNS 加密的隐私保护应用。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "guardianproject/orbot",
+  "category": "security",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓 Tor 代理应用，让应用流量走 Tor 网络保护隐私。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "onionshare/onionshare",
+  "category": "security",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "通过 Tor 安全分享文件和聊天的工具，不留痕迹。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "MetaCubeX/mihomo",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "Clash 内核的延续项目，规则分流的网络代理核心。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "SagerNet/sing-box",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "通用代理平台核心，支持多种协议和规则分流。",
+  "source": "GitHub",
+  "install": {
+   "brew": "sing-box"
+  }
+ },
+ {
+  "repo": "2dust/v2rayNG",
+  "category": "network",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓代理客户端，支持 V2Ray、Xray 等多种协议。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "2dust/v2rayN",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "桌面代理客户端，支持多种协议和订阅管理。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "MatsuriDayo/NekoBoxForAndroid",
+  "category": "network",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓代理客户端，基于 sing-box，支持多种协议。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "MetaCubeX/ClashMetaForAndroid",
+  "category": "network",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓 Clash 客户端，支持规则分流和订阅。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "chen08209/FlClash",
+  "category": "network",
+  "platforms": [
+   "android",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "跨平台 Clash 客户端，界面简洁，支持订阅和规则。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "clash-verge-rev/clash-verge-rev",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "桌面 Clash 客户端，支持订阅、规则和系统代理。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "hiddify/hiddify-app",
+  "category": "network",
+  "platforms": [
+   "android",
+   "ios",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "跨平台代理客户端，支持多种协议，一键连接。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "KaringX/karing",
+  "category": "network",
+  "platforms": [
+   "android",
+   "ios",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "跨平台代理客户端，支持订阅导入和规则分流。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "throneproj/Throne",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "桌面代理客户端，支持多种协议和分流规则。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "v2rayA/v2rayA",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "网页界面的代理客户端，适合在服务器和路由器上部署。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ProtonVPN/android-app",
+  "category": "network",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Proton VPN 安卓客户端，注重隐私的 VPN 服务。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mullvad/mullvadvpn-app",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "Mullvad VPN 客户端，匿名账号，不记录用户日志。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "amnezia-vpn/amnezia-client",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "自建 VPN 客户端，在自己的服务器上一键部署 VPN。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "tailscale/tailscale",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "组建虚拟局域网，让异地设备像在同一网络里互访。",
+  "source": "GitHub",
+  "install": {
+   "brew": "tailscale"
+  }
+ },
+ {
+  "repo": "Jigsaw-Code/outline-client",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "Outline 代理客户端，配合自建服务器安全上网。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "VSCodium/vscodium",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "去掉微软追踪的 VS Code 开源版本，编辑器功能完整。",
+  "source": "GitHub",
+  "install": {
+   "winget": "VSCodium.VSCodium",
+   "brew": "vscodium"
+  }
+ },
+ {
+  "repo": "zed-industries/zed",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "速度极快的代码编辑器，支持协作编辑和 AI 辅助。",
+  "source": "GitHub",
+  "install": {
+   "brew": "zed"
+  }
+ },
+ {
+  "repo": "neovim/neovim",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "终端代码编辑器，Vim 的现代延续，可高度定制。",
+  "source": "GitHub",
+  "install": {
+   "brew": "neovim",
+   "scoop": "neovim"
+  }
+ },
+ {
+  "repo": "helix-editor/helix",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开箱即用的终端编辑器，内置语言服务器支持。",
+  "source": "GitHub",
+  "install": {
+   "brew": "helix",
+   "scoop": "helix"
+  }
+ },
+ {
+  "repo": "lapce/lapce",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "用 Rust 写的快速代码编辑器，支持远程开发。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "notepad-plus-plus/notepad-plus-plus",
+  "category": "dev",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "经典文本和代码编辑器，轻量快速，插件丰富。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Notepad++.Notepad++"
+  }
+ },
+ {
+  "repo": "dail8859/NotepadNext",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Notepad++ 的跨平台复刻版，界面和操作相近。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "git-for-windows/git",
+  "category": "dev",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "Windows 版 Git 版本控制工具，含 Git Bash 终端。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Git.Git",
+   "scoop": "git"
+  }
+ },
+ {
+  "repo": "desktop/desktop",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos"
+  ],
+  "zh": "GitHub 官方桌面客户端，图形化管理代码仓库。",
+  "source": "GitHub",
+  "install": {
+   "winget": "GitHub.GitHubDesktop",
+   "brew": "github"
+  }
+ },
+ {
+  "repo": "jesseduffield/lazygit",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "终端里的 Git 图形界面，键盘操作管理仓库很方便。",
+  "source": "GitHub",
+  "install": {
+   "brew": "lazygit",
+   "scoop": "lazygit"
+  }
+ },
+ {
+  "repo": "gitextensions/gitextensions",
+  "category": "dev",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "Windows 上的 Git 图形客户端，功能全面。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "microsoft/terminal",
+  "category": "dev",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "微软官方终端，支持多标签、分屏和自定义主题。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Microsoft.WindowsTerminal"
+  }
+ },
+ {
+  "repo": "wez/wezterm",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "跨平台终端模拟器，支持分屏、标签和 GPU 加速。",
+  "source": "GitHub",
+  "install": {
+   "brew": "wezterm"
+  }
+ },
+ {
+  "repo": "alacritty/alacritty",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "GPU 加速的极简终端模拟器，速度快配置灵活。",
+  "source": "GitHub",
+  "install": {
+   "brew": "alacritty"
+  }
+ },
+ {
+  "repo": "kovidgoyal/kitty",
+  "category": "dev",
+  "platforms": [
+   "macos",
+   "linux"
+  ],
+  "zh": "功能丰富的终端模拟器，支持图片显示和分屏布局。",
+  "source": "GitHub",
+  "install": {
+   "brew": "kitty"
+  }
+ },
+ {
+  "repo": "ghostty-org/ghostty",
+  "category": "dev",
+  "platforms": [
+   "macos",
+   "linux"
+  ],
+  "zh": "快速现代的终端模拟器，注重原生体验和性能。",
+  "source": "GitHub",
+  "install": {
+   "brew": "ghostty"
+  }
+ },
+ {
+  "repo": "Eugeny/tabby",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "跨平台终端，集成 SSH、串口和分屏功能。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "termux/termux-app",
+  "category": "dev",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓终端模拟器，在手机上运行 Linux 命令和开发工具。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Kong/insomnia",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "API 调试工具，发送请求、测试接口和管理环境变量。",
+  "source": "GitHub",
+  "install": {
+   "brew": "insomnia"
+  }
+ },
+ {
+  "repo": "usebruno/bruno",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "本地优先的 API 调试工具，请求集合以文件保存可进 Git。",
+  "source": "GitHub",
+  "install": {
+   "brew": "bruno"
+  }
+ },
+ {
+  "repo": "mountain-loop/yaak",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "简洁的 API 客户端，支持 REST、GraphQL 和 gRPC。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "dbeaver/dbeaver",
+  "category": "database",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "通用数据库管理工具，连接 MySQL、PostgreSQL 等多种数据库。",
+  "source": "GitHub",
+  "install": {
+   "winget": "DBeaver.DBeaver",
+   "brew": "dbeaver-community"
+  }
+ },
+ {
+  "repo": "beekeeper-studio/beekeeper-studio",
+  "category": "database",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "界面友好的数据库编辑器，支持多种主流数据库。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "HeidiSQL/HeidiSQL",
+  "category": "database",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "轻量数据库管理工具，常用于 MySQL 和 MariaDB。",
+  "source": "GitHub",
+  "install": {
+   "winget": "HeidiSQL.HeidiSQL"
+  }
+ },
+ {
+  "repo": "dbgate/dbgate",
+  "category": "database",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "跨平台数据库管理工具，支持关系型和 NoSQL 数据库。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "qishibo/AnotherRedisDesktopManager",
+  "category": "database",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Redis 桌面管理工具，可视化查看和编辑缓存数据。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "containers/podman-desktop",
+  "category": "vm",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "容器管理桌面应用，管理 Podman 和 Docker 容器镜像。",
+  "source": "GitHub",
+  "install": {
+   "brew": "podman-desktop"
+  }
+ },
+ {
+  "repo": "rancher-sandbox/rancher-desktop",
+  "category": "vm",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "桌面容器和 Kubernetes 环境，适合本地开发调试。",
+  "source": "GitHub",
+  "install": {
+   "brew": "rancher"
+  }
+ },
+ {
+  "repo": "abiosoft/colima",
+  "category": "vm",
+  "platforms": [
+   "macos",
+   "linux"
+  ],
+  "zh": "在 macOS 上轻量运行容器环境的工具。",
+  "source": "GitHub",
+  "install": {
+   "brew": "colima"
+  }
+ },
+ {
+  "repo": "lima-vm/lima",
+  "category": "vm",
+  "platforms": [
+   "macos",
+   "linux"
+  ],
+  "zh": "在 macOS 上运行 Linux 虚拟机的工具，适合开发环境。",
+  "source": "GitHub",
+  "install": {
+   "brew": "lima"
+  }
+ },
+ {
+  "repo": "utmapp/UTM",
+  "category": "vm",
+  "platforms": [
+   "macos",
+   "ios"
+  ],
+  "zh": "macOS 和 iOS 上的虚拟机应用，可运行 Windows 和 Linux。",
+  "source": "GitHub",
+  "install": {
+   "brew": "utm"
+  }
+ },
+ {
+  "repo": "FreeCAD/FreeCAD",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "参数化三维建模软件，适合机械设计和 3D 打印建模。",
+  "source": "GitHub",
+  "install": {
+   "winget": "FreeCAD.FreeCAD",
+   "brew": "freecad"
+  }
+ },
+ {
+  "repo": "OrcaSlicer/OrcaSlicer",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "3D 打印切片软件，支持多色打印和精细参数控制。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "prusa3d/PrusaSlicer",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "3D 打印切片软件，把模型转换成打印机可执行的指令。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "bambulab/BambuStudio",
+  "category": "dev",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "拓竹 3D 打印机配套切片软件，支持多色打印。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "JosefNemec/Playnite",
+  "category": "games",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "游戏库聚合启动器，把 Steam、Epic 等平台游戏统一管理。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Playnite.Playnite"
+  }
+ },
+ {
+  "repo": "Heroic-Games-Launcher/HeroicGamesLauncher",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Epic 和 GOG 游戏启动器，在 Linux 上也能玩这些平台的游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "lutris/lutris",
+  "category": "games",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "Linux 游戏平台，管理 Windows 游戏、模拟器和原生游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "libretro/RetroArch",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "全能游戏模拟器前端，一个应用玩众多经典主机游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "hrydgard/ppsspp",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "PSP 游戏模拟器，在手机和电脑上玩 PSP 游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "PCSX2/pcsx2",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "PS2 游戏模拟器，在电脑上运行 PlayStation 2 游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "cemu-project/Cemu",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Wii U 游戏模拟器，在电脑上运行 Wii U 游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Vita3K/Vita3K",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "PS Vita 游戏模拟器，在电脑和手机上运行掌机游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "melonDS-emu/melonDS",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "任天堂 DS 游戏模拟器，支持联机和存档功能。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mgba-emu/mgba",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "GBA 游戏模拟器，运行 Game Boy 系列游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "stenzek/duckstation",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "初代 PlayStation 游戏模拟器，画面增强效果好。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "brunodev85/winlator",
+  "category": "games",
+  "platforms": [
+   "android"
+  ],
+  "zh": "在安卓手机上运行 Windows 游戏和软件的工具。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "azahar-emu/azahar",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "任天堂 3DS 游戏模拟器，Citra 的延续项目。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "moonlight-stream/moonlight-qt",
+  "category": "games",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "游戏串流客户端，把电脑游戏画面串流到其他设备玩。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "LizardByte/Sunshine",
+  "category": "remote",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "游戏串流服务端，配合 Moonlight 把电脑画面串到手机电视。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "rustdesk/rustdesk",
+  "category": "remote",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "开源远程桌面软件，可自建服务器，远程控制电脑手机。",
+  "source": "GitHub",
+  "install": {
+   "winget": "RustDesk.RustDesk",
+   "brew": "rustdesk"
+  }
+ },
+ {
+  "repo": "input-leap/input-leap",
+  "category": "remote",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "一套键鼠控制多台电脑，鼠标在屏幕之间无缝移动。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "deskflow/deskflow",
+  "category": "remote",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "一套键鼠共享多台电脑的工具，Synergy 的开源延续。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "kingToolbox/WindTerm",
+  "category": "remote",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "SSH 终端客户端，管理服务器连接和文件传输。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "electerm/electerm",
+  "category": "remote",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "SSH 和 SFTP 客户端，界面现代，支持多标签。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "dushixiang/next-terminal",
+  "category": "remote",
+  "platforms": [
+   "linux",
+   "windows",
+   "macos"
+  ],
+  "zh": "网页版堡垒机，统一管理和审计服务器远程连接。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "syncthing/syncthing",
+  "category": "backup",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "设备间文件同步工具，不经过云服务器直接点对点同步。",
+  "source": "GitHub",
+  "install": {
+   "brew": "syncthing",
+   "scoop": "syncthing"
+  }
+ },
+ {
+  "repo": "rclone/rclone",
+  "category": "backup",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "网盘同步命令行工具，支持几十种云存储互相同步。",
+  "source": "GitHub",
+  "install": {
+   "brew": "rclone",
+   "scoop": "rclone"
+  }
+ },
+ {
+  "repo": "restic/restic",
+  "category": "backup",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "加密增量备份工具，把文件备份到本地或云端。",
+  "source": "GitHub",
+  "install": {
+   "brew": "restic",
+   "scoop": "restic"
+  }
+ },
+ {
+  "repo": "duplicati/duplicati",
+  "category": "backup",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "图形化加密备份软件，定时把文件备份到网盘。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "kopia/kopia",
+  "category": "backup",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "快速加密备份工具，支持快照和去重存储。",
+  "source": "GitHub",
+  "install": {
+   "brew": "kopia"
+  }
+ },
+ {
+  "repo": "nextcloud/desktop",
+  "category": "backup",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Nextcloud 网盘桌面同步客户端，文件自动同步到自建云。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Nextcloud.NextcloudDesktop",
+   "brew": "nextcloud"
+  }
+ },
+ {
+  "repo": "nextcloud/android",
+  "category": "backup",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Nextcloud 安卓客户端，访问和自动上传照片到自建网盘。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "haiwen/seafile-client",
+  "category": "backup",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Seafile 网盘同步客户端，团队文件同步和共享。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "koreader/koreader",
+  "category": "reading",
+  "platforms": [
+   "android",
+   "linux"
+  ],
+  "zh": "电子书阅读应用，支持 PDF、EPUB 等格式，适合墨水屏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "readest/readest",
+  "category": "reading",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "现代电子书阅读应用，支持多格式和跨设备同步进度。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mihonapp/mihon",
+  "category": "reading",
+  "platforms": [
+   "android"
+  ],
+  "zh": "漫画阅读应用，通过扩展聚合多个漫画来源追更。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ankidroid/Anki-Android",
+  "category": "education",
+  "platforms": [
+   "android"
+  ],
+  "zh": "记忆卡片学习应用，用间隔重复法背单词和知识点。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ankitects/anki",
+  "category": "education",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Anki 桌面版，制作和复习记忆卡片，高效背诵学习。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Ankitects.Anki",
+   "brew": "anki"
+  }
+ },
+ {
+  "repo": "osmandapp/OsmAnd",
+  "category": "life",
+  "platforms": [
+   "android",
+   "ios"
+  ],
+  "zh": "离线地图导航应用，下载地图后无网也能导航。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "organicmaps/organicmaps",
+  "category": "life",
+  "platforms": [
+   "android",
+   "ios"
+  ],
+  "zh": "离线地图应用，基于 OpenStreetMap，注重隐私不追踪。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "comaps/comaps",
+  "category": "life",
+  "platforms": [
+   "android",
+   "ios"
+  ],
+  "zh": "社区维护的离线地图应用，Organic Maps 的延续分支。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "streetcomplete/StreetComplete",
+  "category": "life",
+  "platforms": [
+   "android"
+  ],
+  "zh": "通过答题完善地图数据的应用，走路时顺手补充地图信息。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "xiaoyifang/goldendict-ng",
+  "category": "education",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "词典查询软件，支持多种词典格式和划词取词。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "tisfeng/Easydict",
+  "category": "education",
+  "platforms": [
+   "macos"
+  ],
+  "zh": "macOS 翻译应用，划词翻译和截图 OCR 翻译。",
+  "source": "GitHub",
+  "install": {
+   "brew": "easydict"
+  }
+ },
+ {
+  "repo": "you-apps/TranslateYou",
+  "category": "education",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓翻译应用，聚合多个翻译引擎，界面简洁。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "xushengfeng/eSearch",
+  "category": "system",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "截图和 OCR 工具，截图后识别文字、翻译和搜索。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "TheJoeFin/Text-Grab",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "截图提取文字工具，把图片中的文字复制出来。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "LawnchairLauncher/lawnchair",
+  "category": "theme",
+  "platforms": [
+   "android"
+  ],
+  "zh": "高度可定制的安卓桌面启动器，接近 Pixel 桌面体验。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "MM2-0/Kvaesitso",
+  "category": "theme",
+  "platforms": [
+   "android"
+  ],
+  "zh": "以搜索为中心的安卓启动器，快速找到应用和联系人。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "tanujnotes/Olauncher",
+  "category": "theme",
+  "platforms": [
+   "android"
+  ],
+  "zh": "极简文字桌面启动器，减少手机使用干扰。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "lgug2z/komorebi",
+  "category": "theme",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "Windows 平铺窗口管理器，自动排列窗口布局。",
+  "source": "GitHub",
+  "install": {
+   "scoop": "komorebi"
+  }
+ },
+ {
+  "repo": "glzr-io/glazewm",
+  "category": "theme",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "Windows 平铺窗口管理器，用键盘高效管理窗口。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "rxhanson/Rectangle",
+  "category": "theme",
+  "platforms": [
+   "macos"
+  ],
+  "zh": "macOS 窗口管理工具，快捷键把窗口贴到屏幕各区域。",
+  "source": "GitHub",
+  "install": {
+   "brew": "rectangle"
+  }
+ },
+ {
+  "repo": "lwouis/alt-tab-macos",
+  "category": "theme",
+  "platforms": [
+   "macos"
+  ],
+  "zh": "给 macOS 带来 Windows 式窗口切换预览的工具。",
+  "source": "GitHub",
+  "install": {
+   "brew": "alt-tab"
+  }
+ },
+ {
+  "repo": "jordanbaird/Ice",
+  "category": "theme",
+  "platforms": [
+   "macos"
+  ],
+  "zh": "管理 macOS 菜单栏图标，隐藏不常用的图标。",
+  "source": "GitHub",
+  "install": {
+   "brew": "jordanbaird-ice"
+  }
+ },
+ {
+  "repo": "exelban/stats",
+  "category": "theme",
+  "platforms": [
+   "macos"
+  ],
+  "zh": "在 macOS 菜单栏显示 CPU、内存、网速等系统状态。",
+  "source": "GitHub",
+  "install": {
+   "brew": "stats"
+  }
+ },
+ {
+  "repo": "p0deje/Maccy",
+  "category": "system",
+  "platforms": [
+   "macos"
+  ],
+  "zh": "macOS 剪贴板历史工具，快速找回复制过的内容。",
+  "source": "GitHub",
+  "install": {
+   "brew": "maccy"
+  }
+ },
+ {
+  "repo": "hluk/CopyQ",
+  "category": "system",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "高级剪贴板管理器，保存复制历史并支持脚本扩展。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "sabrogden/Ditto",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "Windows 剪贴板历史工具，随时粘贴之前复制的内容。",
+  "source": "GitHub",
+  "install": {
+   "winget": "Ditto.Ditto"
+  }
+ },
+ {
+  "repo": "SuperMonster003/AutoJs6",
+  "category": "automation",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓自动化脚本工具，用 JavaScript 编写自动操作脚本。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "AutoHotkey/AutoHotkey",
+  "category": "automation",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "Windows 自动化脚本语言，自定义快捷键和自动操作。",
+  "source": "GitHub",
+  "install": {
+   "winget": "AutoHotkey.AutoHotkey",
+   "scoop": "autohotkey"
+  }
+ },
+ {
+  "repo": "espanso/espanso",
+  "category": "automation",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "文本扩展工具，输入缩写自动展开成常用短语。",
+  "source": "GitHub",
+  "install": {
+   "brew": "espanso"
+  }
+ },
+ {
+  "repo": "Hammerspoon/hammerspoon",
+  "category": "automation",
+  "platforms": [
+   "macos"
+  ],
+  "zh": "macOS 自动化工具，用 Lua 脚本控制窗口和系统行为。",
+  "source": "GitHub",
+  "install": {
+   "brew": "hammerspoon"
+  }
+ },
+ {
+  "repo": "home-assistant/android",
+  "category": "automation",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Home Assistant 智能家居安卓客户端，控制家中智能设备。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "n8n-io/n8n",
+  "category": "automation",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "工作流自动化平台，把各种服务连接起来自动执行任务。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "activepieces/activepieces",
+  "category": "automation",
+  "platforms": [
+   "linux",
+   "windows",
+   "macos"
+  ],
+  "zh": "开源自动化平台，拖拽搭建跨应用自动化流程。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "topjohnwu/Magisk",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "安卓 Root 解决方案，系统less 修改系统并加载模块。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "tiann/KernelSU",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "基于内核的 Root 方案，权限管理更细粒度。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "bmax121/APatch",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "内核补丁式 Root 方案，兼容性强的玩机工具。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "LSPosed/LSPosed",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "Xposed 框架的现代实现，加载模块修改应用行为。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Dr-TSNG/ZygiskNext",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "独立的 Zygisk 实现，让 KernelSU 等也能加载 Zygisk 模块。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "PerformanC/ReZygisk",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "开源 Zygisk 实现，为 Root 环境提供模块注入能力。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "5ec1cff/TrickyStore",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "管理密钥认证的模块，用于通过完整性相关检测。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "sidex15/susfs4ksu-module",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "配合 SUSFS 内核隐藏 Root 痕迹的 KernelSU 模块。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Mahmud0808/Iconify",
+  "category": "theme",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "深度美化安卓系统界面的模块，改状态栏和锁屏样式。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "siavash79/PixelXpert",
+  "category": "theme",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "为 Pixel 手机增加系统定制选项的 Xposed 模块。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ImranR98/Obtainium",
+  "category": "system",
+  "platforms": [
+   "android"
+  ],
+  "zh": "直接从 GitHub 等来源安装和更新应用的工具。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "jonasoreland/runnerup",
+  "category": "health",
+  "platforms": [
+   "android"
+  ],
+  "zh": "跑步记录应用，GPS记录配速、距离和心率，支持导出训练数据。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "oliexdev/openScale",
+  "category": "health",
+  "platforms": [
+   "android"
+  ],
+  "zh": "体重记录应用，连接蓝牙体脂秤，图表追踪体重变化。",
+  "source": "GitHub"
+ }
+]

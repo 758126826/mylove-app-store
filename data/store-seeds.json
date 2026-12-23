@@ -1,0 +1,1041 @@
+{
+ "apple": [
+  {
+   "term": "微信",
+   "expect": "微信",
+   "category": "chat",
+   "zh": "聊天、朋友圈、支付和小程序，日常社交与生活服务应用。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "支付宝",
+   "expect": "支付宝",
+   "category": "life",
+   "zh": "移动支付与生活服务应用，付款、转账、缴费和理财。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "抖音",
+   "expect": "抖音",
+   "category": "video",
+   "zh": "短视频应用，刷视频、直播和拍摄创作。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "小红书",
+   "expect": "小红书",
+   "category": "life",
+   "zh": "生活方式分享社区，看攻略、探店和好物推荐。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "哔哩哔哩",
+   "expect": "哔哩哔哩",
+   "category": "video",
+   "zh": "视频社区，看番剧、影视和UP主投稿视频。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "高德地图",
+   "expect": "高德地图",
+   "category": "life",
+   "zh": "地图导航应用，驾车、公交和步行路线规划。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "美团",
+   "expect": "美团",
+   "category": "life",
+   "zh": "外卖、团购和本地生活服务应用。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "京东",
+   "expect": "京东",
+   "category": "life",
+   "zh": "综合电商购物应用，买数码家电和日用品。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "淘宝",
+   "expect": "淘宝",
+   "category": "life",
+   "zh": "综合电商购物应用，商品种类丰富。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "拼多多",
+   "expect": "拼多多",
+   "category": "life",
+   "zh": "拼团电商应用，主打低价团购。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "网易云音乐",
+   "expect": "网易云音乐",
+   "category": "music",
+   "zh": "在线音乐应用，歌单、播客和音乐社区。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "QQ音乐",
+   "expect": "QQ音乐",
+   "category": "music",
+   "zh": "在线音乐应用，曲库丰富，支持无损音质。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "知乎",
+   "expect": "知乎",
+   "category": "reading",
+   "zh": "问答社区，看专业回答和专栏文章。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "微博",
+   "expect": "微博",
+   "category": "chat",
+   "zh": "社交媒体应用，看热点、关注博主和发动态。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "钉钉",
+   "expect": "钉钉",
+   "category": "office",
+   "zh": "企业办公协作应用，考勤、审批和会议。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "飞书",
+   "expect": "飞书",
+   "category": "office",
+   "zh": "企业协作应用，文档、会议和即时沟通。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "WPS Office",
+   "expect": "WPS",
+   "category": "office",
+   "zh": "办公套件，编辑Word、Excel和PPT文档。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "百度网盘",
+   "expect": "百度网盘",
+   "category": "backup",
+   "zh": "云存储应用，备份和分享大文件。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "夸克",
+   "expect": "夸克",
+   "category": "browser",
+   "zh": "夸克浏览器，搜索、网盘和AI工具集合。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "ChatGPT",
+   "expect": "ChatGPT",
+   "category": "ai",
+   "zh": "OpenAI官方AI助手应用，对话、写作和问答。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "Notion",
+   "expect": "Notion",
+   "category": "notes",
+   "zh": "笔记与协作工作区，文档、数据库和项目管理。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "Spotify",
+   "expect": "Spotify",
+   "category": "music",
+   "zh": "全球流媒体音乐应用，听歌和播客。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "Telegram",
+   "expect": "Telegram",
+   "category": "chat",
+   "zh": "即时通讯应用，群组、频道和文件传输。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "WhatsApp",
+   "expect": "WhatsApp",
+   "category": "chat",
+   "zh": "全球即时通讯应用，聊天和语音视频通话。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "YouTube",
+   "expect": "YouTube",
+   "category": "video",
+   "zh": "全球视频平台，观看和上传视频。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "Netflix",
+   "expect": "Netflix",
+   "category": "video",
+   "zh": "流媒体影视应用，观看电影和剧集（需订阅）。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "Microsoft Word",
+   "expect": "Word",
+   "category": "office",
+   "zh": "微软Word移动版，查看和编辑文档。",
+   "platforms": [
+    "ios"
+   ]
+  },
+  {
+   "term": "CapCut",
+   "expect": "CapCut",
+   "category": "editing",
+   "zh": "剪映国际版，手机视频剪辑应用。",
+   "platforms": [
+    "ios"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "id": "store-华为应用市场-com-tencent-mm",
+   "name": "微信",
+   "fullName": "com.tencent.mm",
+   "author": "腾讯",
+   "avatar": "",
+   "source": "华为应用市场",
+   "category": "chat",
+   "platforms": [
+    "android"
+   ],
+   "zh": "聊天、朋友圈、支付和小程序，日常社交与生活服务应用。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://appgallery.huawei.com/app/detail?id=com.tencent.mm",
+   "downloadUrl": "https://appgallery.huawei.com/app/detail?id=com.tencent.mm",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-华为应用市场-com-eg-android-alipaygphone",
+   "name": "支付宝",
+   "fullName": "com.eg.android.AlipayGphone",
+   "author": "蚂蚁集团",
+   "avatar": "",
+   "source": "华为应用市场",
+   "category": "life",
+   "platforms": [
+    "android"
+   ],
+   "zh": "移动支付与生活服务应用，付款、转账和缴费。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://appgallery.huawei.com/app/detail?id=com.eg.android.AlipayGphone",
+   "downloadUrl": "https://appgallery.huawei.com/app/detail?id=com.eg.android.AlipayGphone",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-华为应用市场-com-autonavi-minimap",
+   "name": "高德地图",
+   "fullName": "com.autonavi.minimap",
+   "author": "高德软件",
+   "avatar": "",
+   "source": "华为应用市场",
+   "category": "life",
+   "platforms": [
+    "android"
+   ],
+   "zh": "地图导航应用，驾车、公交和步行路线规划。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://appgallery.huawei.com/app/detail?id=com.autonavi.minimap",
+   "downloadUrl": "https://appgallery.huawei.com/app/detail?id=com.autonavi.minimap",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-华为应用市场-com-ss-android-ugc-aweme",
+   "name": "抖音",
+   "fullName": "com.ss.android.ugc.aweme",
+   "author": "抖音有限公司",
+   "avatar": "",
+   "source": "华为应用市场",
+   "category": "video",
+   "platforms": [
+    "android"
+   ],
+   "zh": "短视频应用，刷视频、直播和拍摄创作。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://appgallery.huawei.com/app/detail?id=com.ss.android.ugc.aweme",
+   "downloadUrl": "https://appgallery.huawei.com/app/detail?id=com.ss.android.ugc.aweme",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-华为应用市场-tv-danmaku-bili",
+   "name": "哔哩哔哩",
+   "fullName": "tv.danmaku.bili",
+   "author": "哔哩哔哩",
+   "avatar": "",
+   "source": "华为应用市场",
+   "category": "video",
+   "platforms": [
+    "android"
+   ],
+   "zh": "视频社区，看番剧、影视和UP主投稿视频。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://appgallery.huawei.com/app/detail?id=tv.danmaku.bili",
+   "downloadUrl": "https://appgallery.huawei.com/app/detail?id=tv.danmaku.bili",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-华为应用市场-com-sankuai-meituan",
+   "name": "美团",
+   "fullName": "com.sankuai.meituan",
+   "author": "美团",
+   "avatar": "",
+   "source": "华为应用市场",
+   "category": "life",
+   "platforms": [
+    "android"
+   ],
+   "zh": "外卖、团购和本地生活服务应用。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://appgallery.huawei.com/app/detail?id=com.sankuai.meituan",
+   "downloadUrl": "https://appgallery.huawei.com/app/detail?id=com.sankuai.meituan",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-三星应用商店-com-tencent-mm",
+   "name": "微信",
+   "fullName": "com.tencent.mm",
+   "author": "腾讯",
+   "avatar": "",
+   "source": "三星应用商店",
+   "category": "chat",
+   "platforms": [
+    "android"
+   ],
+   "zh": "聊天、朋友圈、支付和小程序（三星设备内打开商店）。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "samsungapps://ProductDetail/com.tencent.mm",
+   "downloadUrl": "samsungapps://ProductDetail/com.tencent.mm",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-三星应用商店-com-eg-android-alipaygphone",
+   "name": "支付宝",
+   "fullName": "com.eg.android.AlipayGphone",
+   "author": "蚂蚁集团",
+   "avatar": "",
+   "source": "三星应用商店",
+   "category": "life",
+   "platforms": [
+    "android"
+   ],
+   "zh": "移动支付与生活服务应用（三星设备内打开商店）。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "samsungapps://ProductDetail/com.eg.android.AlipayGphone",
+   "downloadUrl": "samsungapps://ProductDetail/com.eg.android.AlipayGphone",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-三星应用商店-com-ss-android-ugc-aweme",
+   "name": "抖音",
+   "fullName": "com.ss.android.ugc.aweme",
+   "author": "抖音有限公司",
+   "avatar": "",
+   "source": "三星应用商店",
+   "category": "video",
+   "platforms": [
+    "android"
+   ],
+   "zh": "短视频应用（三星设备内打开商店）。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "samsungapps://ProductDetail/com.ss.android.ugc.aweme",
+   "downloadUrl": "samsungapps://ProductDetail/com.ss.android.ugc.aweme",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-三星应用商店-com-autonavi-minimap",
+   "name": "高德地图",
+   "fullName": "com.autonavi.minimap",
+   "author": "高德软件",
+   "avatar": "",
+   "source": "三星应用商店",
+   "category": "life",
+   "platforms": [
+    "android"
+   ],
+   "zh": "地图导航应用（三星设备内打开商店）。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "samsungapps://ProductDetail/com.autonavi.minimap",
+   "downloadUrl": "samsungapps://ProductDetail/com.autonavi.minimap",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-小米应用商店-com-ss-android-ugc-aweme",
+   "name": "抖音",
+   "fullName": "com.ss.android.ugc.aweme",
+   "author": "抖音有限公司",
+   "avatar": "",
+   "source": "小米应用商店",
+   "category": "video",
+   "platforms": [
+    "android"
+   ],
+   "zh": "短视频应用，刷视频、直播和拍摄创作。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://app.mi.com/details?id=com.ss.android.ugc.aweme",
+   "downloadUrl": "https://app.mi.com/details?id=com.ss.android.ugc.aweme",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-小米应用商店-com-xingin-xhs",
+   "name": "小红书",
+   "fullName": "com.xingin.xhs",
+   "author": "小红书",
+   "avatar": "",
+   "source": "小米应用商店",
+   "category": "life",
+   "platforms": [
+    "android"
+   ],
+   "zh": "生活方式分享社区，看攻略和好物推荐。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://app.mi.com/details?id=com.xingin.xhs",
+   "downloadUrl": "https://app.mi.com/details?id=com.xingin.xhs",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-小米应用商店-com-jingdong-app-mall",
+   "name": "京东",
+   "fullName": "com.jingdong.app.mall",
+   "author": "京东",
+   "avatar": "",
+   "source": "小米应用商店",
+   "category": "life",
+   "platforms": [
+    "android"
+   ],
+   "zh": "综合电商购物应用，买数码家电和日用品。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://app.mi.com/details?id=com.jingdong.app.mall",
+   "downloadUrl": "https://app.mi.com/details?id=com.jingdong.app.mall",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-小米应用商店-com-netease-cloudmusic",
+   "name": "网易云音乐",
+   "fullName": "com.netease.cloudmusic",
+   "author": "网易",
+   "avatar": "",
+   "source": "小米应用商店",
+   "category": "music",
+   "platforms": [
+    "android"
+   ],
+   "zh": "在线音乐应用，歌单、播客和音乐社区。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://app.mi.com/details?id=com.netease.cloudmusic",
+   "downloadUrl": "https://app.mi.com/details?id=com.netease.cloudmusic",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-小米应用商店-com-xunmeng-pinduoduo",
+   "name": "拼多多",
+   "fullName": "com.xunmeng.pinduoduo",
+   "author": "拼多多",
+   "avatar": "",
+   "source": "小米应用商店",
+   "category": "life",
+   "platforms": [
+    "android"
+   ],
+   "zh": "拼团电商应用，主打低价团购。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://app.mi.com/details?id=com.xunmeng.pinduoduo",
+   "downloadUrl": "https://app.mi.com/details?id=com.xunmeng.pinduoduo",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-应用宝-com-tencent-mm",
+   "name": "微信",
+   "fullName": "com.tencent.mm",
+   "author": "腾讯",
+   "avatar": "",
+   "source": "应用宝",
+   "category": "chat",
+   "platforms": [
+    "android"
+   ],
+   "zh": "聊天、朋友圈、支付和小程序，日常社交应用。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://sj.qq.com/appdetail/com.tencent.mm",
+   "downloadUrl": "https://sj.qq.com/appdetail/com.tencent.mm",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-应用宝-com-eg-android-alipaygphone",
+   "name": "支付宝",
+   "fullName": "com.eg.android.AlipayGphone",
+   "author": "蚂蚁集团",
+   "avatar": "",
+   "source": "应用宝",
+   "category": "life",
+   "platforms": [
+    "android"
+   ],
+   "zh": "移动支付与生活服务应用。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://sj.qq.com/appdetail/com.eg.android.AlipayGphone",
+   "downloadUrl": "https://sj.qq.com/appdetail/com.eg.android.AlipayGphone",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-应用宝-com-tencent-mobileqq",
+   "name": "QQ",
+   "fullName": "com.tencent.mobileqq",
+   "author": "腾讯",
+   "avatar": "",
+   "source": "应用宝",
+   "category": "chat",
+   "platforms": [
+    "android"
+   ],
+   "zh": "即时通讯应用，聊天、群组和文件传输。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://sj.qq.com/appdetail/com.tencent.mobileqq",
+   "downloadUrl": "https://sj.qq.com/appdetail/com.tencent.mobileqq",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-应用宝-com-tencent-tmgp-sgame",
+   "name": "王者荣耀",
+   "fullName": "com.tencent.tmgp.sgame",
+   "author": "腾讯游戏",
+   "avatar": "",
+   "source": "应用宝",
+   "category": "games",
+   "platforms": [
+    "android"
+   ],
+   "zh": "5v5团队竞技手游。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://sj.qq.com/appdetail/com.tencent.tmgp.sgame",
+   "downloadUrl": "https://sj.qq.com/appdetail/com.tencent.tmgp.sgame",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-应用宝-com-baidu-netdisk",
+   "name": "百度网盘",
+   "fullName": "com.baidu.netdisk",
+   "author": "百度",
+   "avatar": "",
+   "source": "应用宝",
+   "category": "backup",
+   "platforms": [
+    "android"
+   ],
+   "zh": "云存储应用，备份和分享大文件。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://sj.qq.com/appdetail/com.baidu.netdisk",
+   "downloadUrl": "https://sj.qq.com/appdetail/com.baidu.netdisk",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-google-play-org-telegram-messenger",
+   "name": "Telegram",
+   "fullName": "org.telegram.messenger",
+   "author": "Telegram FZ-LLC",
+   "avatar": "",
+   "source": "Google Play",
+   "category": "chat",
+   "platforms": [
+    "android"
+   ],
+   "zh": "即时通讯应用，群组、频道和文件传输。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://play.google.com/store/apps/details?id=org.telegram.messenger",
+   "downloadUrl": "https://play.google.com/store/apps/details?id=org.telegram.messenger",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-google-play-com-whatsapp",
+   "name": "WhatsApp",
+   "fullName": "com.whatsapp",
+   "author": "Meta",
+   "avatar": "",
+   "source": "Google Play",
+   "category": "chat",
+   "platforms": [
+    "android"
+   ],
+   "zh": "全球即时通讯应用，聊天和语音视频通话。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://play.google.com/store/apps/details?id=com.whatsapp",
+   "downloadUrl": "https://play.google.com/store/apps/details?id=com.whatsapp",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-google-play-com-spotify-music",
+   "name": "Spotify",
+   "fullName": "com.spotify.music",
+   "author": "Spotify AB",
+   "avatar": "",
+   "source": "Google Play",
+   "category": "music",
+   "platforms": [
+    "android"
+   ],
+   "zh": "全球流媒体音乐应用，听歌和播客。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://play.google.com/store/apps/details?id=com.spotify.music",
+   "downloadUrl": "https://play.google.com/store/apps/details?id=com.spotify.music",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-google-play-notion-id",
+   "name": "Notion",
+   "fullName": "notion.id",
+   "author": "Notion Labs",
+   "avatar": "",
+   "source": "Google Play",
+   "category": "notes",
+   "platforms": [
+    "android"
+   ],
+   "zh": "笔记与协作工作区，文档和项目管理。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://play.google.com/store/apps/details?id=notion.id",
+   "downloadUrl": "https://play.google.com/store/apps/details?id=notion.id",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-google-play-com-openai-chatgpt",
+   "name": "ChatGPT",
+   "fullName": "com.openai.chatgpt",
+   "author": "OpenAI",
+   "avatar": "",
+   "source": "Google Play",
+   "category": "ai",
+   "platforms": [
+    "android"
+   ],
+   "zh": "OpenAI官方AI助手应用，对话、写作和问答。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+   "downloadUrl": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-微软商店-9ncbcszsjrsb",
+   "name": "Spotify",
+   "fullName": "9NCBCSZSJRSB",
+   "author": "Spotify AB",
+   "avatar": "",
+   "source": "微软商店",
+   "category": "music",
+   "platforms": [
+    "windows"
+   ],
+   "zh": "全球流媒体音乐应用，听歌和播客。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://apps.microsoft.com/detail/9NCBCSZSJRSB",
+   "downloadUrl": "https://apps.microsoft.com/detail/9NCBCSZSJRSB",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-微软商店-9nksqgp7f2nh",
+   "name": "WhatsApp",
+   "fullName": "9NKSQGP7F2NH",
+   "author": "Meta",
+   "avatar": "",
+   "source": "微软商店",
+   "category": "chat",
+   "platforms": [
+    "windows"
+   ],
+   "zh": "即时通讯应用，聊天和语音视频通话。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://apps.microsoft.com/detail/9NKSQGP7F2NH",
+   "downloadUrl": "https://apps.microsoft.com/detail/9NKSQGP7F2NH",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-微软商店-9wzdncrfj3tj",
+   "name": "Netflix",
+   "fullName": "9WZDNCRFJ3TJ",
+   "author": "Netflix, Inc.",
+   "avatar": "",
+   "source": "微软商店",
+   "category": "video",
+   "platforms": [
+    "windows"
+   ],
+   "zh": "流媒体影视应用，观看电影和剧集（需订阅）。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://apps.microsoft.com/detail/9WZDNCRFJ3TJ",
+   "downloadUrl": "https://apps.microsoft.com/detail/9WZDNCRFJ3TJ",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  },
+  {
+   "id": "store-微软商店-9wzdncrfj2wl",
+   "name": "Facebook",
+   "fullName": "9WZDNCRFJ2WL",
+   "author": "Meta",
+   "avatar": "",
+   "source": "微软商店",
+   "category": "chat",
+   "platforms": [
+    "windows"
+   ],
+   "zh": "社交媒体应用，动态、群组和视频。",
+   "en": "",
+   "stars": 0,
+   "forks": 0,
+   "license": "",
+   "openSource": false,
+   "version": "以商店为准",
+   "updatedAt": "",
+   "homepage": "",
+   "repoUrl": "https://apps.microsoft.com/detail/9WZDNCRFJ2WL",
+   "downloadUrl": "https://apps.microsoft.com/detail/9WZDNCRFJ2WL",
+   "install": {},
+   "topics": [],
+   "history": [],
+   "storeEntry": true
+  }
+ ]
+}

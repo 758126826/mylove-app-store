@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Love 软件商店 · 精选开源软件目录</title>
+<meta name="description" content="My Love 软件商店：精选开源软件目录，中文说明、完整分类、版本历史、官方下载链接，每日自动同步更新。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23e75480' d='M50 88C20 62 8 44 8 28 8 14 19 6 31 6c8 0 15 4 19 11 4-7 11-11 19-11 12 0 23 8 23 22 0 16-12 34-42 60z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">♥</span>
+    <div>
+      <h1 id="siteTitle">My Love 软件商店</h1>
+      <p id="siteSub">精选开源软件 · 中文说明 · 版本历史 · 每日同步</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="seg" role="group" aria-label="Language">
+      <button data-lang="zh" class="on">中文</button>
+      <button data-lang="en">English</button>
+      <button data-lang="orig">原文</button>
+    </div>
+    <button id="themeBtn" class="icon-btn" aria-label="切换深色/浅色">🌙</button>
+    <a class="icon-btn" id="repoLink" href="https://github.com/758126826/mylove-app-store" target="_blank" rel="noopener" aria-label="GitHub 仓库">⌥</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="search-box">
+    <span aria-hidden="true">🔍</span>
+    <input id="search" type="search" autocomplete="off">
+  </div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<nav class="platforms" id="platforms" aria-label="平台"></nav>
+<nav class="categories" id="categories" aria-label="分类"></nav>
+
+<section class="toolbar">
+  <label><span id="sortLabel"></span>
+    <select id="sort">
+      <option value="score"></option>
+      <option value="stars"></option>
+      <option value="updated"></option>
+      <option value="name"></option>
+    </select>
+  </label>
+  <label><span id="sourceLabel"></span>
+    <select id="sourceFilter"><option value="all"></option></select>
+  </label>
+  <label class="check"><input type="checkbox" id="onlyOpen"> <span id="onlyOpenLabel"></span></label>
+  <label class="check"><input type="checkbox" id="onlyFav"> <span id="onlyFavLabel"></span></label>
+  <span class="result-count" id="resultCount"></span>
+</section>
+
+<main id="grid" class="grid" aria-live="polite"></main>
+<p id="empty" class="empty" hidden></p>
+
+<footer>
+  <p id="footNote"></p>
+  <p><span id="updatedNote"></span> · <a href="https://github.com/758126826/mylove-app-store" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+
+<div id="drawerWrap" class="drawer-wrap" hidden>
+  <div class="drawer-mask" id="drawerMask"></div>
+  <article class="drawer" id="drawer" role="dialog" aria-modal="true"></article>
+</div>
+
+<script src="assets/reviews.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
