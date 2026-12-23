@@ -5664,5 +5664,24 @@
   "zh": "ioBroker 智能家居集成平台，适配器生态丰富。",
   "source": "GitHub",
   "resource": true
+ },
+ {
+  "repo": "sharkdp/hyperfine",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "命令行基准测试工具，测命令运行速度，自动检测流程实测提交。",
+  "source": "GitHub",
+  "securityCheck": {
+   "date": "2026-12-23",
+   "result": "ClamAV 未检出病毒",
+   "permissions": [],
+   "trackers": [],
+   "sha256": "4af87468b6e6fba108388ed5a87dcee9915d448eb5c9088358dd85efd8adc85a"
+  }
  }
 ]
