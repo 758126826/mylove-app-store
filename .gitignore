@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 .DS_Store
+data/fdroid.json
+data/flathub.json
+data/homebrew.json
+data/scoop.json
+data/winget.json
+data/winget-index.json
+data/github.json

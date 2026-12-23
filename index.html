@@ -3,71 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Love 软件商店 · 精选开源软件目录</title>
-<meta name="description" content="My Love 软件商店：精选开源软件目录，中文说明、完整分类、版本历史、官方下载链接，每日自动同步更新。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23e75480' d='M50 88C20 62 8 44 8 28 8 14 19 6 31 6c8 0 15 4 19 11 4-7 11-11 19-11 12 0 23 8 23 22 0 16-12 34-42 60z'/%3E%3C/svg%3E">
+<title>My Love 软件商店 · 精选与全量软件目录</title>
+<meta name="description" content="My Love 软件商店：精选中文说明 + 开放源全量目录，完整分类、版本历史、官方下载、用户评价，每日自动同步。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f27d9d'/%3E%3Cstop offset='1' stop-color='%23c2185b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Cpath fill='%23fff' d='M50 80C28 62 18 49 18 36c0-9 7-15 15-15 7 0 13 4 17 10 4-6 10-10 17-10 8 0 15 6 15 15 0 13-10 26-32 44z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="My Love 软件商店更新" href="feed.xml">
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
-    <span class="logo" aria-hidden="true">♥</span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><path fill="#fff" d="M50 80C28 62 18 49 18 36c0-9 7-15 15-15 7 0 13 4 17 10 4-6 10-10 17-10 8 0 15 6 15 15 0 13-10 26-32 44z"/></svg></span>
     <div>
       <h1 id="siteTitle">My Love 软件商店</h1>
-      <p id="siteSub">精选开源软件 · 中文说明 · 版本历史 · 每日同步</p>
+      <p id="stats">正在加载目录…</p>
     </div>
   </div>
   <div class="top-actions">
-    <div class="seg" role="group" aria-label="Language">
+    <div class="seg seg-sm" role="group" aria-label="Language">
       <button data-lang="zh" class="on">中文</button>
-      <button data-lang="en">English</button>
+      <button data-lang="en">EN</button>
       <button data-lang="orig">原文</button>
     </div>
     <button id="themeBtn" class="icon-btn" aria-label="切换深色/浅色">🌙</button>
-    <a class="icon-btn" id="repoLink" href="https://github.com/758126826/mylove-app-store" target="_blank" rel="noopener" aria-label="GitHub 仓库">⌥</a>
   </div>
 </header>
 
 <section class="hero">
   <div class="search-box">
-    <span aria-hidden="true">🔍</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="search" type="search" autocomplete="off">
   </div>
-  <div class="stats" id="stats"></div>
+  <div class="tier-row">
+    <div class="seg tier-seg" role="group" aria-label="目录层级">
+      <button data-tier="curated" class="on" id="tierCurated">精选</button>
+      <button data-tier="full" id="tierFull">全部</button>
+    </div>
+    <button id="filterBtn" class="filter-btn">筛选 ▾</button>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+  <section class="filter-panel" id="filterPanel" hidden>
+    <label><span id="sortLabel"></span>
+      <select id="sort">
+        <option value="score"></option><option value="stars"></option>
+        <option value="updated"></option><option value="name"></option>
+      </select>
+    </label>
+    <label><span id="sourceLabel"></span>
+      <select id="sourceFilter"><option value="all"></option></select>
+    </label>
+    <label><span id="verifyLabel"></span>
+      <select id="verifyFilter"><option value="all"></option></select>
+    </label>
+    <label><span id="managerLabel"></span>
+      <select id="managerFilter"><option value="all"></option></select>
+    </label>
+    <label class="check"><input type="checkbox" id="onlyOpen"> <span id="onlyOpenLabel"></span></label>
+    <label class="check"><input type="checkbox" id="onlyFav"> <span id="onlyFavLabel"></span></label>
+  </section>
 </section>
 
+<section id="ownWrap" hidden>
+  <h2 class="section-title">❤ My Love 自家出品</h2>
+  <div class="own-row" id="ownRow"></div>
+</section>
+<p id="favBanner" class="fav-banner" hidden></p>
+<nav class="boards" id="boards" aria-label="榜单"></nav>
+<section id="collectionsWrap" hidden>
+  <h2 class="section-title">专题合集</h2>
+  <div class="collections" id="collections"></div>
+</section>
 <nav class="platforms" id="platforms" aria-label="平台"></nav>
-<nav class="categories" id="categories" aria-label="分类"></nav>
-
-<section class="toolbar">
-  <label><span id="sortLabel"></span>
-    <select id="sort">
-      <option value="score"></option>
-      <option value="stars"></option>
-      <option value="updated"></option>
-      <option value="name"></option>
-    </select>
-  </label>
-  <label><span id="sourceLabel"></span>
-    <select id="sourceFilter"><option value="all"></option></select>
-  </label>
-  <label><span id="verifyLabel"></span>
-    <select id="verifyFilter"><option value="all"></option></select>
-  </label>
-  <label><span id="managerLabel"></span>
-    <select id="managerFilter"><option value="all"></option></select>
-  </label>
-  <label class="check"><input type="checkbox" id="onlyOpen"> <span id="onlyOpenLabel"></span></label>
-  <label class="check"><input type="checkbox" id="onlyFav"> <span id="onlyFavLabel"></span></label>
-  <span class="result-count" id="resultCount"></span>
+<section class="cat-grid-wrap">
+  <div class="cat-grid" id="categories"></div>
+  <button id="catMore" class="cat-more" hidden></button>
 </section>
 
+<section id="featuredWrap" hidden>
+  <h2 class="section-title" id="featuredTitle">精选热门</h2>
+  <div class="featured" id="featured"></div>
+</section>
+
+<h2 class="section-title" id="listTitle">软件列表</h2>
 <main id="grid" class="grid" aria-live="polite"></main>
 <p id="empty" class="empty" hidden></p>
+<div class="load-more-wrap"><button id="loadMore" class="load-more" hidden></button></div>
 
 <footer>
   <p id="footNote"></p>
-  <p><span id="updatedNote"></span> · <a href="https://github.com/758126826/mylove-app-store" target="_blank" rel="noopener">GitHub</a></p>
+  <p><span id="updatedNote"></span> · <a href="https://github.com/758126826/mylove-app-store" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="feed.xml">RSS 更新订阅</a></p>
 </footer>
 
 <div id="drawerWrap" class="drawer-wrap" hidden>
@@ -75,6 +99,13 @@
   <article class="drawer" id="drawer" role="dialog" aria-modal="true"></article>
 </div>
 
+<div id="guide" class="guide" hidden>
+  <div class="guide-card"><h2>欢迎来到 My Love 软件商店</h2>
+  <ol><li>选平台或分类（安卓 / Windows / 游戏 / Root 模块…）</li>
+  <li>打开详情看作用、功能、版本区别和评价</li>
+  <li>点下载，去原作者或官方商店拿官方包</li></ol>
+  <button id="guideClose" class="btn">知道了</button></div>
+</div>
 <script src="assets/reviews.js"></script>
 <script src="assets/app.js"></script>
 </body>

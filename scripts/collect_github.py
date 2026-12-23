@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEEDS = os.path.join(ROOT, "data", "seeds.json")
-OUT = os.path.join(ROOT, "data", "catalog.json")
+OUT = os.path.join(ROOT, "data", "github.json")
 TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 if not TOKEN:  # 本地开发：借用 gh 已登录的凭据（只读公开数据）
     try:
@@ -65,7 +65,9 @@ def arch_of(name):
 def clean_notes(body, limit=600):
     if not body:
         return ""
-    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", body)
+    text = re.sub(r"<!--.*?-->", " ", body, flags=re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"[#>*`_~|-]{1,}", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
@@ -146,7 +148,8 @@ def main():
             "topics": (meta.get("topics") or [])[:8],
             "history": history,
             **{k: s[k] for k in ("type", "managers", "verify", "verifyNote", "compat",
-                                 "iosRange", "devices", "rootType", "needsPC") if k in s},
+                                 "iosRange", "devices", "rootType", "needsPC",
+                                 "features", "audience", "screenshots", "pinned", "type", "verify", "verifyNote", "managers", "compat") if k in s},
         })
         if i % 50 == 0:
             print(f"{i}/{len(seeds)} kept={len(items)} dropped={len(dropped)}", file=sys.stderr)

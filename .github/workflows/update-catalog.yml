@@ -1,7 +1,7 @@
 name: 每日同步目录与评价
 on:
   schedule:
-    - cron: "17 2 * * *" # 每天 UTC 02:17（北京时间 10:17）
+    - cron: "17 2 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,6 +13,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -21,13 +22,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 同步软件目录（版本/星标/历史版本）
+      - name: 精选层 GitHub 种子
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/collect_github.py
-      - name: 同步苹果 App Store 条目（官方 API）
+      - name: 苹果 App Store 官方 API
+        continue-on-error: true
         run: python3 scripts/collect_apple.py
-      - name: 合并目录（GitHub + 苹果 + 商店精选）
+      - name: 全量层 F-Droid
+        continue-on-error: true
+        run: python3 scripts/collect_fdroid.py
+      - name: 全量层 Flathub
+        continue-on-error: true
+        run: python3 scripts/collect_flathub.py
+      - name: 全量层 Homebrew
+        continue-on-error: true
+        run: python3 scripts/collect_homebrew.py
+      - name: 全量层 Scoop
+        continue-on-error: true
+        run: python3 scripts/collect_scoop.py
+      - name: 全量层 Winget 官方索引
+        continue-on-error: true
+        run: python3 scripts/collect_winget_index.py
+      - name: Winget 精选说明
+        continue-on-error: true
+        run: python3 scripts/collect_winget.py
+      - name: GitHub 自动发现轮换一批
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/discover_github.py
+      - name: 双层合并去重 + RSS
         run: python3 scripts/merge_catalog.py
       - name: 同步评价与点赞
         env:
@@ -37,13 +62,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/catalog.json data/reviews.json data/apple.json
-          if git diff --cached --quiet; then
-            echo "数据无变化"
-          else
-            git commit -m "data: 每日同步软件目录与评价 $(date -u +%F)"
-            git push
-          fi
+          git add data/catalog.json data/catalog-full.json data/reviews.json data/apple.json data/discovery.json feed.xml
+          if git diff --cached --quiet; then echo "数据无变化"; else
+            git commit -m "data: 每日同步软件目录与评价 $(date -u +%F)"; git push; fi
+      - name: 清理中间文件后部署
+        run: rm -f data/fdroid.json data/flathub.json data/homebrew.json data/scoop.json data/winget.json data/winget-index.json data/github.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

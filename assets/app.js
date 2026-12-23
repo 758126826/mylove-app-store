@@ -4,284 +4,668 @@ const PLATFORMS = [
   ["all", "全部", "All"], ["android", "安卓", "Android"], ["windows", "Windows", "Windows"],
   ["macos", "macOS", "macOS"], ["linux", "Linux", "Linux"], ["root", "Root模块", "Root Modules"],
   ["extension", "浏览器扩展", "Extensions"], ["ios", "iOS", "iOS"], ["jailbreak", "iOS越狱", "iOS Jailbreak"],
+  ["games", "🎮 游戏", "🎮 Games"],
 ];
 const PLAT_LABEL = Object.fromEntries(PLATFORMS.map(([id, zh, en]) => [id, { zh, en }]));
+/* 分类图标：渐变底衬 + 白色线性图标（My Love 模块图标语言） */
+const P = {
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>',
+  play: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 19M8.5 16.5 20 5"/>',
+  doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  note: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+  download: '<path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 19h16"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+  shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  network: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12m0 0-5.5 4.5M12 12l5.5 4.5"/>',
+  code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+  db: '<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  game: '<path d="M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5-1.2 0-2-.5-2.8-1.2H9.8C9 17.5 8.2 18 7 18a5 5 0 0 1-5-5c0-2.8 2.2-5 5-5z"/><path d="M8 11v4M6 13h4"/><path d="M16 11h.01M18.5 14h.01"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  book: '<path d="M5 4a2 2 0 0 1 2-2h13v18H7a2 2 0 0 0-2 2z"/><path d="M5 18a2 2 0 0 1 2-2h13"/>',
+  edu: '<path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/>',
+  heart: '<path d="M12 20C6 15.5 3.5 12 3.5 8.8A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 2.8c0 3.2-2.5 6.7-8.5 11.2z"/>',
+  home: '<path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/>',
+  palette: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21c4 0 3-3.5 6-3.5"/>',
+  sync: '<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>',
+  remote: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+  box: '<path d="m12 3 9 5v8l-9 5-9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  wrench: '<path d="M15 4a5 5 0 0 0-4.6 6.8L4 17.2V20h2.8l6.4-6.4A5 5 0 0 0 20 9l-3.2 3.2-2.8-.7-.7-2.8L16.5 5.5A5 5 0 0 0 15 4z"/>',
+  ban: '<circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/>',
+  bolt: '<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  unlock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.8-1.3"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+};
+const CAT_STYLE = {
+  ai: ["#8e6bf1", "#5e35b1", "spark"], chat: ["#4fc08d", "#1e8e5a", "chat"],
+  video: ["#f27d9d", "#c2185b", "play"], photo: ["#f6b352", "#e07b24", "camera"],
+  editing: ["#b388ff", "#7c4dff", "scissors"], office: ["#5b9cf5", "#2f6fd0", "doc"],
+  notes: ["#f2c14e", "#d99a16", "note"], browser: ["#4fc3f7", "#0288d1", "globe"],
+  download: ["#66bb6a", "#2e7d32", "download"], files: ["#ffb74d", "#ef6c00", "folder"],
+  system: ["#90a4ae", "#546e7a", "gear"], security: ["#4db6ac", "#00796b", "shield"],
+  network: ["#7986cb", "#3949ab", "network"], dev: ["#4dd0e1", "#00838f", "code"],
+  database: ["#ba68c8", "#8e24aa", "db"], games: ["#f06292", "#ad1457", "game"],
+  music: ["#ff8a65", "#e64a19", "music"], reading: ["#a1887f", "#6d4c41", "book"],
+  education: ["#81c784", "#388e3c", "edu"], health: ["#f48fb1", "#d81b60", "heart"],
+  life: ["#ffd54f", "#f9a825", "home"], theme: ["#ce93d8", "#ab47bc", "palette"],
+  backup: ["#64b5f6", "#1976d2", "sync"], remote: ["#9575cd", "#5e35b1", "remote"],
+  vm: ["#4fc3f7", "#0277bd", "box"], root: ["#e57373", "#c62828", "wrench"],
+  adblock: ["#81c784", "#2e7d32", "ban"], automation: ["#ffb300", "#ef6c00", "bolt"],
+  other: ["#b0bec5", "#607d8b", "grid"],
+  "jb-tool": ["#f48fb1", "#c2185b", "unlock"], "jb-manager": ["#ba68c8", "#7b1fa2", "layers"],
+  "jb-repo": ["#9575cd", "#512da8", "db"], "jb-tweak": ["#f06292", "#ad1457", "spark"],
+  "jb-sideload": ["#64b5f6", "#1565c0", "download"], "jb-signing": ["#4db6ac", "#00695c", "shield"],
+  "jb-history": ["#a1887f", "#5d4037", "book"],
+  "game-classic": ["#f06292", "#ad1457", "game"],
+  "game-indie": ["#f06292", "#ad1457", "game"],
+  "game-board": ["#f06292", "#ad1457", "game"],
+  "game-shooter": ["#f06292", "#ad1457", "game"],
+  "game-rpg": ["#f06292", "#ad1457", "game"],
+  "game-strategy": ["#f06292", "#ad1457", "game"],
+  "game-action": ["#f06292", "#ad1457", "game"],
+  "game-casual": ["#f06292", "#ad1457", "game"],
+};
+const catIcon = (catId) => {
+  const [c1, c2, icon] = CAT_STYLE[catId] || CAT_STYLE.other;
+  return `<span class="cat-ico" style="background:linear-gradient(145deg,${c1},${c2})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>`;
+};
 const I18N = {
-  zh: { title: "My Love 软件商店", sub: "精选开源软件 · 中文说明 · 版本历史 · 每日同步",
-    search: "搜索软件名 / 说明 / 作者，如：剪辑、代理、Ollama",
+  zh: { title: "My Love 软件商店", search: "搜索软件名 / 说明 / 作者，如：剪辑、代理、Ollama",
     sort: "排序", score: "综合推荐", stars: "星标最高", updated: "最近更新", name: "名称 A-Z",
-    onlyOpen: "只看开源", onlyFav: "我的收藏", download: "下载", detail: "详情", copy: "复制链接",
-    copied: "已复制", results: (n) => `共 ${n} 个软件`,
-    stats: (n, c, d) => `已收录 ${n} 个精选软件 · ${c} 个分类 · 数据同步于 ${d}`,
+    onlyOpen: "只看开源", onlyFav: "我的收藏", download: "下载", copy: "复制链接", copied: "已复制",
+    results: (n) => `共 ${n} 个`, stats: (c, t, d) => `精选 ${c} · 全部 ${t} 个软件 · 更新于 ${d}`,
     empty: "没有符合条件的软件，换个关键词或分类试试。",
-    foot: "本站只做目录与说明，安装包来自原作者官方发布页；闭源商店应用无法全量复制，历史版本以原作者保留为准。下载前请核对作者与签名，第三方包风险自查。",
-    updatedNote: "每日自动同步 GitHub 最新版本",
-    version: "最新版本", updatedAt: "更新时间", license: "许可证", source: "来源",
-    author: "作者", homepage: "官方主页", repo: "源码仓库", history: "版本历史与安装包",
-    install: "命令行安装", risk: "安全提示：安装包由原作者发布，本站不改包、不托管。Root 模块和代理类软件权限较高，只从官方仓库下载，安装前核对 SHA-256（有显示时）与签名；不确定的先看仓库说明和 Issues。",
-    pre: "预发布", noLicense: "未标注", openSource: "开源", freeware: "免费软件",
-    origDesc: "原文说明", assets: "个安装包", fav: "收藏", reviews: "用户评价", good: "好评", bad: "差评",
-    pinnedGood: "置顶好评", pinnedBad: "置顶差评", noReviews: "暂无评价，来写第一条吧。",
-    writeReview: "写评价（需 GitHub 登录）", like: "👍 点赞", sourceFilter: "来源", allSources: "全部来源", goStore: "去官方商店下载",
-    verifyFilter: "验证等级", managerFilter: "适用管理器", allLevels: "全部等级", allManagers: "全部管理器",
-    vOfficial: "①官方仓库收录", vAuthor: "②知名作者原仓", vCommunity: "③社区常用", vUnverified: "④未验证",
+    foot: "本站只做目录与说明，安装包来自原作者或官方商店；闭源商店应用无法全量复制，历史版本以原作者保留为准。下载前核对作者与签名。",
+    updatedNote: "每日自动同步最新版本", featured: "精选热门", list: "软件列表",
+    tierCurated: "精选", tierFull: "全部", filter: "筛选", loadMore: (n) => `加载更多（还剩 ${n} 个）`,
+    allCats: "全部", expandCats: "展开全部分类 ▾", collapseCats: "收起分类 ▴",
+    version: "版本", updatedAt: "更新", license: "许可证", source: "来源", author: "作者",
+    homepage: "官方主页", repo: "源码仓库", history: "版本", install: "安装方式", sources: "下载来源",
+    pre: "预发布", noLicense: "未标注", openSource: "开源", freeware: "免费",
+    origDesc: "原文说明", origTag: "原文说明", assets: "个文件", fav: "收藏",
+    reviews: "评价", good: "好评", bad: "差评", pinnedGood: "置顶好评", pinnedBad: "置顶差评",
+    noReviews: "暂无评价", noReviewsCard: "暂无评价", writeReview: "写评价",
+    reviewCount: (n) => `${n}条评价`, like: "👍 点赞", sourceFilter: "来源", allSources: "全部来源",
+    goStore: "去官方商店", verifyFilter: "验证等级", managerFilter: "适用管理器",
+    allLevels: "全部等级", allManagers: "全部管理器",
+    vOfficial: "①官方仓库", vAuthor: "②知名作者", vCommunity: "③社区常用", vUnverified: "④未验证",
     verifyBasis: "验证依据", managers: "适用管理器", iosRange: "支持 iOS", devices: "支持设备",
-    rootType: "有根/无根", needsPC: "是否需要电脑", compat: "兼容说明",
-    moduleRisk: "刷模块有变砖风险：先备份重要数据，确认与机型和系统版本兼容，模块冲突时进安全模式卸载。验证等级只代表来源可信度，不保证在你的设备上没问题。",
-    jbRisk: "越狱有变砖、丢数据和失去保修的风险：先完整备份，iOS 版本与设备不在支持范围内不要试，严格按官方教程操作。",
-    appleHistory: "苹果官方 API 只提供当前版本，不提供历史版本下载。",
-    storeHistory: "历史版本以官方商店为准，本站不提供历史安装包下载。",
-    historyNote: "历史版本来自原作者 Release；原作者删除的版本链接可能失效。",
-    storeNote: "该条目来自闭源应用商店精选：本站不托管安装包、不提供历史版本，点击按钮去官方商店下载。",
-    reviewNote: "评价与点赞保存在 GitHub Issues，每日同步到本站；点赞最高的好评与差评各置顶一条，新评价点赞超过置顶会自动替换。" },
-  en: { title: "My Love App Store", sub: "Curated open-source apps · Full descriptions · Version history · Daily sync",
-    search: "Search name / description / author, e.g. editor, proxy, Ollama",
+    rootType: "有根/无根", needsPC: "需要电脑", compat: "兼容说明",
+    tabAbout: "说明", tabVersions: "版本", tabReviews: "评价",
+    features: "主要功能", audience: "适合谁", platformsLabel: "适用平台",
+    moreInfo: "详细功能见官方主页", allAssets: "全部安装包（按平台分组）",
+    changeNote: "本版变化", fullNotes: "完整更新说明", olderVersions: "旧版本",
+    shaCopy: "校验值", shaCopied: "校验值已复制",
+    moduleRisk: "刷模块有变砖风险：先备份，确认与机型和系统版本兼容。验证等级只代表来源可信度，不保证在你的设备上没问题。",
+    jbRisk: "越狱有变砖、丢数据和失去保修的风险：先完整备份，iOS 版本与设备不在支持范围内不要试。",
+    appleHistory: "苹果官方只提供当前版本，不提供历史版本下载。",
+    storeHistory: "历史版本以官方商店为准，本站不提供历史安装包。",
+    historyNote: "旧版本来自原作者发布页，原作者删除后链接可能失效。",
+    storeNote: "闭源商店精选条目：本站不托管安装包，点击去官方商店下载。",
+    reviewNote: "评价与点赞保存在 GitHub Issues（需 GitHub 登录），每日同步到本站；点赞最高的好评与差评各置顶一条，超过自动替换。",
+    risk: "安全提示：只从官方来源下载，核对作者与校验值；Root 模块和代理类软件权限较高，不确定的先看评价与仓库说明。",
+    loadingFull: "正在加载全量目录…", searchAllNote: "搜索范围：全部软件" },
+  en: { title: "My Love App Store", search: "Search name / description / author",
     sort: "Sort", score: "Recommended", stars: "Most stars", updated: "Recently updated", name: "Name A-Z",
-    onlyOpen: "Open source only", onlyFav: "My favorites", download: "Download", detail: "Details", copy: "Copy link",
-    copied: "Copied", results: (n) => `${n} apps`,
-    stats: (n, c, d) => `${n} curated apps · ${c} categories · synced ${d}`,
+    onlyOpen: "Open source only", onlyFav: "My favorites", download: "Download", copy: "Copy link", copied: "Copied",
+    results: (n) => `${n} apps`, stats: (c, t, d) => `${c} curated · ${t} total · updated ${d}`,
     empty: "No apps match. Try another keyword or category.",
-    foot: "This site is a catalog only; binaries come from the original authors' release pages. Closed app stores cannot be fully mirrored, and old versions exist only while authors keep them. Verify author and signature before installing.",
-    updatedNote: "Synced daily from GitHub releases",
-    version: "Latest version", updatedAt: "Updated", license: "License", source: "Source",
-    author: "Author", homepage: "Homepage", repo: "Repository", history: "Version history & downloads",
-    install: "Install via command line", risk: "Safety: packages are published by the original authors; this site does not modify or host them. Root modules and proxy tools need high privileges — download only from the official repo and verify SHA-256/signature when shown.",
-    pre: "pre-release", noLicense: "Unspecified", openSource: "Open source", freeware: "Freeware",
-    origDesc: "Original description", assets: "files", fav: "Favorite", reviews: "User reviews", good: "Positive", bad: "Negative",
-    pinnedGood: "Top positive", pinnedBad: "Top negative", noReviews: "No reviews yet. Be the first.",
-    writeReview: "Write a review (GitHub login)", like: "👍 Like", sourceFilter: "Source", allSources: "All sources", goStore: "Get it on the official store",
-    verifyFilter: "Verification", managerFilter: "Manager", allLevels: "All levels", allManagers: "All managers",
-    vOfficial: "1 Official repo", vAuthor: "2 Known author", vCommunity: "3 Community", vUnverified: "4 Unverified",
-    verifyBasis: "Verification basis", managers: "Managers", iosRange: "iOS support", devices: "Devices",
+    foot: "Catalog only; binaries come from original authors or official stores. Verify author and signature before installing.",
+    updatedNote: "Synced daily", featured: "Featured", list: "Apps",
+    tierCurated: "Curated", tierFull: "All", filter: "Filter", loadMore: (n) => `Load more (${n} left)`,
+    allCats: "All", expandCats: "All categories ▾", collapseCats: "Collapse ▴",
+    version: "Version", updatedAt: "Updated", license: "License", source: "Source", author: "Author",
+    homepage: "Homepage", repo: "Repository", history: "Versions", install: "Install", sources: "Sources",
+    pre: "pre-release", noLicense: "Unspecified", openSource: "Open source", freeware: "Free",
+    origDesc: "Original", origTag: "Original text", assets: "files", fav: "Favorite",
+    reviews: "Reviews", good: "Positive", bad: "Negative", pinnedGood: "Top positive", pinnedBad: "Top negative",
+    noReviews: "No reviews yet", noReviewsCard: "No reviews", writeReview: "Write a review",
+    reviewCount: (n) => `${n} reviews`, like: "👍 Like", sourceFilter: "Source", allSources: "All sources",
+    goStore: "Official store", verifyFilter: "Verification", managerFilter: "Manager",
+    allLevels: "All levels", allManagers: "All managers",
+    vOfficial: "1 Official", vAuthor: "2 Known author", vCommunity: "3 Community", vUnverified: "4 Unverified",
+    verifyBasis: "Verification", managers: "Managers", iosRange: "iOS support", devices: "Devices",
     rootType: "Root type", needsPC: "Needs computer", compat: "Compatibility",
-    moduleRisk: "Flashing modules can brick your device: back up first and check device/Android compatibility. Verification level means source trust, not a guarantee for your device.",
-    jbRisk: "Jailbreaking risks bricking, data loss and warranty: back up fully, never try on unsupported iOS/device, follow official guides only.",
-    appleHistory: "Apple's API provides only the current version; no historical downloads.",
-    storeHistory: "Historical versions are up to the official store; this site does not provide old packages.",
-    historyNote: "History comes from author releases; deleted versions may have dead links.",
-    storeNote: "Curated entry from a closed app store: this site does not host packages or old versions; use the button to get it from the official store.",
-    reviewNote: "Reviews and likes live in GitHub Issues and sync here daily. The most-liked positive and negative reviews are pinned; a review with more likes replaces the pin automatically." },
+    tabAbout: "About", tabVersions: "Versions", tabReviews: "Reviews",
+    features: "Features", audience: "For whom", platformsLabel: "Platforms",
+    moreInfo: "See official homepage for details", allAssets: "All files by platform",
+    changeNote: "What's new", fullNotes: "Full release notes", olderVersions: "Older versions",
+    shaCopy: "Checksum", shaCopied: "Checksum copied",
+    moduleRisk: "Flashing modules can brick your device: back up first and check compatibility.",
+    jbRisk: "Jailbreaking risks bricking, data loss and warranty. Back up fully first.",
+    appleHistory: "Apple provides only the current version.",
+    storeHistory: "Historical versions are up to the official store.",
+    historyNote: "Old versions come from author releases; deleted links may break.",
+    storeNote: "Curated closed-store entry: get it from the official store.",
+    reviewNote: "Reviews live in GitHub Issues (login required) and sync daily. Most-liked positive/negative reviews are pinned and auto-replaced.",
+    risk: "Safety: download only from official sources and verify checksums.",
+    loadingFull: "Loading full catalog…", searchAllNote: "Searching all apps" },
 };
 let lang = localStorage.getItem("mlas-lang") || "zh";
 let theme = localStorage.getItem("mlas-theme") || "light";
 let favs = new Set(JSON.parse(localStorage.getItem("mlas-favs") || "[]"));
-let items = [], categories = [], generatedAt = "", reviewsData = { apps: {} };
-let state = { platform: "all", category: "all", q: "", sort: "score", onlyOpen: false, onlyFav: false, source: "all", verify: "all", manager: "all" };
-
+let curated = [], fullItems = null, categories = [], meta = {}, reviewsData = { apps: {} };
+let state = { board: "", tier: "curated", platform: "all", category: "all", q: "", sort: "score",
+  onlyOpen: false, onlyFav: false, source: "all", verify: "all", manager: "all",
+  page: 1, catsExpanded: false };
+const PAGE = 48;
 const t = () => I18N[lang === "en" ? "en" : "zh"];
-const descOf = (it) => (lang === "zh" ? it.zh : (it.en || it.zh));
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const catLabel = (c) => (lang === "en" ? c.en : c.zh);
 const platLabel = (p) => (PLAT_LABEL[p] ? (lang === "en" ? PLAT_LABEL[p].en : PLAT_LABEL[p].zh) : p);
-const fmtStars = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : "" + n);
-const fmtSize = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const score = (it) => Math.log10(it.stars + 10) * 10 + (Date.parse(it.updatedAt) > Date.now() - 180 * 864e5 ? 5 : 0);
+const fmtStars = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : "" + (n || 0));
+const fmtSize = (n) => !n ? "" : n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+const score = (it) => Math.log10((it.stars || 0) + 10) * 10 +
+  (Date.parse(it.updatedAt) > Date.now() - 180 * 864e5 ? 5 : 0) + (it.tier === "curated" ? 3 : 0);
+const isGame = (it) => (it.category || "").startsWith("game");
+const SYNONYMS = {"代理":["clash","proxy","vpn","sing-box","v2ray"],"科学上网":["clash","proxy","vpn"],
+ "翻墙":["clash","proxy"],"剪辑":["video editor","剪映","capcut"],"修图":["photo editor","gimp","醒图"],
+ "下载":["downloader","yt-dlp"],"密码":["password","bitwarden","keepass"],"笔记":["notes","obsidian","joplin"],
+ "去广告":["adblock","广告拦截"],"游戏":["game"],"weixin":["微信"],"zhifubao":["支付宝"],"taobao":["淘宝"],
+ "bilibili":["哔哩哔哩"],"wangyiyun":["网易云音乐"]};
+function descOf(it) {
+  if (lang === "en") return it.en || it.zh || "";
+  if (lang === "orig") return it.en || it.zh || "";
+  return it.zh || it.en || "";
+}
+function cleanText(s) {
+  return String(s || "")
+    .replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[#>*`_~|]{1,}/g, " ").replace(/\s+/g, " ").trim();
+}
+function reviewSummary(it) {
+  const entry = (reviewsData.apps || {})[it.id];
+  const reviews = entry ? entry.reviews : [];
+  const rated = reviews.filter((r) => r.stars);
+  const avg = rated.length ? (rated.reduce((a, r) => a + r.stars, 0) / rated.length) : 0;
+  return { entry, reviews, count: reviews.length, avg };
+}
+function rateLine(it) {
+  const { count, avg } = reviewSummary(it);
+  if (!count) return `<div class="rate-line"><span class="no-rate">☆ ${t().noReviewsCard}</span></div>`;
+  return `<div class="rate-line"><span class="st">★ ${avg ? avg.toFixed(1) : "-"}</span>
+    <span>${t().reviewCount(count)}</span></div>`;
+}
+function iconHtml(it, cls) {
+  if (it.avatar) return `<img class="avatar ${cls || ""}" src="${esc(it.avatar)}" alt="" loading="lazy"
+    onerror="this.outerHTML=window.__iconFallback('${esc(it.category)}','${cls || ""}')">`;
+  return iconFallback(it.category, cls);
+}
+window.__iconFallback = (catId, cls) => iconFallback(catId, cls);
+function iconFallback(catId, cls) {
+  const [c1, c2, icon] = CAT_STYLE[catId] || CAT_STYLE.other;
+  return `<span class="avatar initial ${cls || ""}" style="background:linear-gradient(145deg,${c1},${c2})">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>`;
+}
 
+function allItems() { return fullItems ? curated.concat(fullItems) : curated; }
+function pool() {
+  if (state.q.trim()) return allItems();
+  return state.tier === "full" ? allItems() : curated;
+}
+async function ensureFull() {
+  if (fullItems) return;
+  $("#resultCount").textContent = t().loadingFull;
+  const d = await fetch("data/catalog-full.json").then((r) => r.json());
+  fullItems = d.items;
+}
 function applyChrome() {
   document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
   document.documentElement.dataset.theme = theme;
   $("#themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
   document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
+  document.querySelectorAll("[data-tier]").forEach((b) => b.classList.toggle("on", b.dataset.tier === state.tier));
   $("#siteTitle").textContent = t().title;
-  $("#siteSub").textContent = t().sub;
+  $("#stats").textContent = t().stats(meta.curatedCount || curated.length,
+    meta.totalCount || curated.length, (meta.generatedAt || "").slice(0, 10));
   $("#search").placeholder = t().search;
+  $("#tierCurated").textContent = `${t().tierCurated} ${meta.curatedCount || curated.length}`;
+  $("#tierFull").textContent = `${t().tierFull} ${meta.totalCount || ""}`;
+  $("#filterBtn").textContent = t().filter + " ▾";
+  $("#featuredTitle").textContent = t().featured;
+  $("#listTitle").textContent = state.q.trim() ? t().searchAllNote : t().list;
   $("#sortLabel").textContent = t().sort;
   const opts = $("#sort").options;
   opts[0].textContent = t().score; opts[1].textContent = t().stars;
   opts[2].textContent = t().updated; opts[3].textContent = t().name;
   $("#onlyOpenLabel").textContent = t().onlyOpen;
+  $("#onlyFavLabel").textContent = t().onlyFav;
   $("#sourceLabel").textContent = t().sourceFilter;
   $("#verifyLabel").textContent = t().verifyFilter;
   $("#managerLabel").textContent = t().managerFilter;
-  renderSourceFilter(); renderVerifyFilter(); renderManagerFilter();
-  $("#onlyFavLabel").textContent = t().onlyFav;
   $("#empty").textContent = t().empty;
   $("#footNote").textContent = t().foot;
-  $("#updatedNote").textContent = t().updatedNote;
-  const usedCats = new Set(items.map((i) => i.category)).size;
-  $("#stats").textContent = t().stats(items.length, usedCats, (generatedAt || "").slice(0, 10));
+  $("#updatedNote").textContent = `${t().updatedNote} · ${(meta.generatedAt || "").slice(0, 10)} · ${t().tierFull} ${meta.totalCount || ""}`;
+  renderSourceFilter(); renderVerifyFilter(); renderManagerFilter();
 }
-
 function renderFilters() {
-  const platCount = (p) => p === "all" ? items.length : items.filter((i) => i.platforms.includes(p)).length;
+  const base = pool();
+  const platCount = (p) => p === "all" ? base.length : p === "games" ? base.filter(isGame).length
+    : base.filter((i) => i.platforms.includes(p)).length;
   $("#platforms").innerHTML = PLATFORMS.filter(([p]) => p === "all" || platCount(p) > 0)
     .map(([p]) => `<button class="chip ${state.platform === p ? "on" : ""}" data-plat="${p}">${esc(platLabel(p))}<b>${platCount(p)}</b></button>`).join("");
-  const inPlat = items.filter((i) => state.platform === "all" || i.platforms.includes(state.platform));
+  const inPlat = base.filter((i) => state.platform === "all" ||
+    (state.platform === "games" ? isGame(i) : i.platforms.includes(state.platform)));
   const catCount = (c) => inPlat.filter((i) => i.category === c).length;
-  const allLabel = lang === "en" ? "All categories" : "全部分类";
+  const cats = categories.filter((c) => catCount(c.id) > 0 &&
+      (state.platform === "games" ? c.id.startsWith("game") : !c.id.startsWith("game-")))
+    .sort((a, b) => catCount(b.id) - catCount(a.id));
+  const shown = state.catsExpanded ? cats : cats.slice(0, 11);
   $("#categories").innerHTML =
-    `<button class="chip ${state.category === "all" ? "on" : ""}" data-cat="all">${allLabel}<b>${inPlat.length}</b></button>` +
-    categories.filter((c) => catCount(c.id) > 0)
-      .map((c) => `<button class="chip ${state.category === c.id ? "on" : ""}" data-cat="${c.id}">${esc(catLabel(c))}<b>${catCount(c.id)}</b></button>`).join("");
-  document.querySelectorAll("[data-plat]").forEach((b) => b.onclick = () => { state.platform = b.dataset.plat; state.category = "all"; render(); });
-  document.querySelectorAll("[data-cat]").forEach((b) => b.onclick = () => { state.category = b.dataset.cat; render(); });
+    `<button class="cat-tile ${state.category === "all" ? "on" : ""}" data-cat="all">
+       ${catIcon("other")}<span class="cn">${t().allCats}</span><span class="cc">${inPlat.length}</span></button>` +
+    shown.map((c) => `<button class="cat-tile ${state.category === c.id ? "on" : ""}" data-cat="${c.id}">
+       ${catIcon(c.id)}<span class="cn">${esc(catLabel(c))}</span><span class="cc">${catCount(c.id)}</span></button>`).join("");
+  const more = $("#catMore");
+  more.hidden = cats.length <= 11;
+  more.textContent = state.catsExpanded ? t().collapseCats : t().expandCats;
+  document.querySelectorAll("[data-plat]").forEach((b) => b.onclick = () => {
+    state.platform = b.dataset.plat; state.category = "all"; state.page = 1; render(); });
+  document.querySelectorAll("[data-cat]").forEach((b) => b.onclick = () => {
+    state.category = b.dataset.cat; state.page = 1; render(); });
 }
-
 function filtered() {
   const q = state.q.trim().toLowerCase();
-  let list = items.filter((i) =>
-    (state.platform === "all" || i.platforms.includes(state.platform)) &&
+  const terms = q ? [q, ...(SYNONYMS[q] || [])] : [];
+  const colFn = activeCollection >= 0 ? COLLECTIONS[activeCollection][3] : null;
+  const list = pool().filter((i) =>
+    (!colFn || colFn(i)) &&
+    (state.platform === "all" || (state.platform === "games" ? isGame(i) : i.platforms.includes(state.platform))) &&
     (state.category === "all" || i.category === state.category) &&
     (!state.onlyOpen || i.openSource) &&
-    (state.source === "all" || i.source === state.source) &&
+    (state.source === "all" || (i.sources || [{ source: i.source }]).some((s) => s.source === state.source)) &&
     (state.verify === "all" || (i.verify || "unverified") === state.verify) &&
     (state.manager === "all" || (i.managers || []).includes(state.manager)) &&
     (!state.onlyFav || favs.has(i.id)) &&
-    (!q || [i.name, i.fullName, i.author, i.zh, i.en, ...(i.topics || [])].join(" ").toLowerCase().includes(q)));
-  const by = { score: (a, b) => score(b) - score(a), stars: (a, b) => b.stars - a.stars,
+    (!q || terms.some((term) => [i.name, i.fullName, i.author, i.zh, i.en,
+      (categories.find((c) => c.id === i.category) || {}).zh || "",
+      (categories.find((c) => c.id === i.category) || {}).en || "", ...(i.topics || [])]
+      .join(" ").toLowerCase().includes(term))));
+  const by = { score: (a, b) => score(b) - score(a), stars: (a, b) => (b.stars || 0) - (a.stars || 0),
     updated: (a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""),
     name: (a, b) => a.name.localeCompare(b.name) };
+  if (state.board === "hot") return list.sort((a,b)=>score(b)-score(a));
+  if (state.board === "updated") return list.sort(by.updated);
+  if (state.board === "new") return list.sort((a,b)=>(b.addedAt||"").localeCompare(a.addedAt||"")||score(b)-score(a));
+  if (state.board === "rated") return list.sort((a,b)=>{
+    const ra=reviewSummary(a), rb=reviewSummary(b);
+    const va=ra.count>=2?ra.avg:-1, vb=rb.count>=2?rb.avg:-1;
+    return vb-va || rb.count-ra.count;});
   return list.sort(by[state.sort]);
 }
-
 function card(it) {
   const cat = categories.find((c) => c.id === it.category);
+  const badges = [];
+  if (cat) badges.push(`<span class="tag">${esc(catLabel(cat))}</span>`);
+  badges.push(`<span class="tag plat">${esc(it.source)}</span>`);
   return `<article class="card" data-id="${esc(it.id)}">
-    <div class="card-head">
-      ${it.avatar ? `<img class="avatar" src="${esc(it.avatar)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : `<span class="avatar initial">${esc(it.name.slice(0,1))}</span>`}
-      <div><h3>${esc(it.name)}</h3><p class="author">${esc(it.author)} · ${esc(it.source)}</p></div>
+    ${isGame(it) && it.screenshots && it.screenshots[0] ? `<img class="game-cover" src="${esc(it.screenshots[0])}" alt="" loading="lazy" onerror="this.remove()">` : ""}
+    <div class="card-head">${iconHtml(it)}
+      <div class="tt"><h3>${esc(it.name)}</h3>
+      <p class="author">${esc(it.author || "")}${it.author ? " · " : ""}${it.platforms.map(platLabel).join(" / ")}</p></div>
       <button class="fav ${favs.has(it.id) ? "on" : ""}" data-fav="${esc(it.id)}" aria-label="${t().fav}">${favs.has(it.id) ? "♥" : "♡"}</button>
     </div>
     <p class="desc">${esc(descOf(it))}</p>
-    <div class="tags">
-      ${cat ? `<span class="tag">${esc(catLabel(cat))}</span>` : ""}
-      ${it.platforms.map((p) => `<span class="tag plat">${esc(platLabel(p))}</span>`).join("")}
-      ${it.verify ? `<span class="tag">${esc(verifyLabel(it.verify))}</span>` : ""}
-      <span class="tag plat">${it.openSource ? t().openSource : t().freeware}${it.license ? " · " + esc(it.license) : ""}</span>
-    </div>
+    ${rateLine(it)}
+    <div class="badges">${badges.slice(0, 2).join("")}
+      ${lang === "zh" && !it.zh && it.en ? `<span class="tag plat">${t().origTag}</span>` : ""}</div>
     <div class="meta">
-      ${it.stars ? `<span>★ ${fmtStars(it.stars)}</span><span>⑂ ${fmtStars(it.forks)}</span>` : ""}
-      <span>${esc(it.version)}</span><span>${esc(it.updatedAt)}</span>
+      ${it.stars ? `<span>★ ${fmtStars(it.stars)}</span>` : ""}
+      ${it.version ? `<span>${esc(it.version)}</span>` : ""}
+      ${it.updatedAt ? `<span>${esc(it.updatedAt)}</span>` : ""}
+      ${it.price ? `<span>${esc(it.price)}</span>` : ""}
+      ${it.ageRating ? `<span>${esc(it.ageRating)}</span>` : ""}
     </div>
     <div class="card-actions">
-      <a class="btn" href="${esc(it.downloadUrl)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${it.storeEntry ? t().goStore : t().download}</a>
-      <button class="btn ghost" data-copy="${esc(it.repoUrl)}">${t().copy}</button>
+      <a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener"
+         onclick="event.stopPropagation()">${it.storeEntry ? t().goStore : t().download}</a>
+      <button class="btn ghost" data-copy="${esc(it.repoUrl || it.downloadUrl || "")}">${t().copy}</button>
     </div>
   </article>`;
 }
-
-function render() {
-  applyChrome();
-  renderFilters();
-  const list = filtered();
-  $("#resultCount").textContent = t().results(list.length);
-  $("#grid").innerHTML = list.map(card).join("");
-  $("#empty").hidden = list.length > 0;
-  document.querySelectorAll(".card").forEach((el) => el.onclick = () => openDetail(el.dataset.id));
-  document.querySelectorAll("[data-fav]").forEach((b) => b.onclick = (e) => {
+function bindCards(scope) {
+  scope.querySelectorAll(".card").forEach((el) => el.onclick = () => openDetail(el.dataset.id));
+  scope.querySelectorAll("[data-fav]").forEach((b) => b.onclick = (e) => {
     e.stopPropagation();
     favs.has(b.dataset.fav) ? favs.delete(b.dataset.fav) : favs.add(b.dataset.fav);
     localStorage.setItem("mlas-favs", JSON.stringify([...favs]));
     render();
   });
-  document.querySelectorAll("[data-copy]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); copyText(b.dataset.copy, b); });
+  scope.querySelectorAll("[data-copy]").forEach((b) => b.onclick = (e) => {
+    e.stopPropagation(); copyText(b.dataset.copy, b); });
 }
-
-async function copyText(text, btn) {
+function render() {
+  applyChrome();
+  renderFilters();
+  const list = filtered();
+  const show = list.slice(0, state.page * PAGE);
+  $("#resultCount").textContent = t().results(list.length);
+  $("#grid").innerHTML = show.map(card).join("");
+  bindCards($("#grid"));
+  $("#empty").hidden = list.length > 0;
+  const more = $("#loadMore");
+  more.hidden = show.length >= list.length;
+  more.textContent = t().loadMore(list.length - show.length);
+  renderOwnBoardsCollections();
+  const isDefault = !state.q.trim() && state.tier === "curated" && state.platform === "all" &&
+    state.category === "all" && state.source === "all" && !state.onlyFav;
+  $("#featuredWrap").hidden = !isDefault;
+  if (isDefault) {
+    const top = [...curated].sort((a, b) => score(b) - score(a)).slice(0, 12);
+    $("#featured").innerHTML = top.map(card).join("");
+    bindCards($("#featured"));
+  }
+}
+const COLLECTIONS = [
+  ["🎒 装机必备", "新机先装这些", "#e91e63,#8e0e3f", (i) => ["system","files","browser","download"].includes(i.category)],
+  ["🔒 隐私工具", "密码与加密", "#00796b,#004d40", (i) => i.category === "security"],
+  ["🛠 Root 玩家", "模块与验证分级", "#c62828,#7f0000", (i) => i.platforms.includes("root")],
+  ["🍎 iOS 越狱入门", "工具与插件源", "#7b1fa2,#4a148c", (i) => i.platforms.includes("jailbreak")],
+  ["🎮 热门游戏", "精选游戏", "#ad1457,#6a1b4d", (i) => isGame(i)],
+  ["🆓 免费游戏", "免费畅玩", "#ef6c00,#bf360c", (i) => isGame(i) && (!i.price || /免费|Free/i.test(i.price))],
+  ["🤖 AI 工具", "本地大模型等", "#5e35b1,#311b92", (i) => i.category === "ai"],
+];
+let activeCollection = -1;
+function renderOwnBoardsCollections() {
+  const own = curated.filter((i) => i.pinned).sort((a,b)=>({"own-mylove-app":0}[a.id]??(a.id.includes("adblock")?1:2))-({"own-mylove-app":0}[b.id]??(b.id.includes("adblock")?1:2)));
+  $("#ownWrap").hidden = !own.length;
+  $("#ownRow").innerHTML = own.map((i) => `<div class="own-card" data-own="${esc(i.id)}">
+    <img src="assets/mylove-icon.png" alt=""><h3>❤ ${esc(i.name)}</h3>
+    <p>${esc(i.zh || "")}</p><p><b>${esc(i.version || "")}</b> ${i.platforms.map(platLabel).join(" / ")}</p></div>`).join("");
+  document.querySelectorAll("[data-own]").forEach((el) => el.onclick = () => openDetail(el.dataset.own));
+  const boards = [["", "全部"], ["hot", "🔥 热门榜"], ["updated", "🆕 最新更新"],
+    ["new", "✨ 新收录"], ["rated", "★ 评分最高"]];
+  $("#boards").innerHTML = boards.map(([id, label]) =>
+    `<button data-board="${id}" class="${state.board === id ? "on" : ""}">${label}</button>`).join("");
+  document.querySelectorAll("[data-board]").forEach((b) => b.onclick = () => {
+    state.board = b.dataset.board; state.page = 1; render(); });
+  $("#collectionsWrap").hidden = false;
+  $("#collections").innerHTML = COLLECTIONS.map(([name, sub, grad], idx) => {
+    const n = curated.filter(COLLECTIONS[idx][3]).length;
+    return `<button class="collection" data-col="${idx}" style="background:linear-gradient(145deg,${grad})">
+      <b>${name}</b><span>${sub} · ${n} 个</span></button>`;
+  }).join("");
+  document.querySelectorAll("[data-col]").forEach((b) => b.onclick = () => {
+    const idx = +b.dataset.col;
+    activeCollection = activeCollection === idx ? -1 : idx;
+    state.page = 1; render();
+    document.querySelector("#listTitle").scrollIntoView({ behavior: "smooth" });
+  });
+}
+async function copyText(text, btn, doneText) {
   try { await navigator.clipboard.writeText(text); } catch { prompt("", text); return; }
-  if (btn) { const old = btn.textContent; btn.textContent = t().copied; setTimeout(() => btn.textContent = old, 1200); }
+  if (btn) { const old = btn.textContent; btn.textContent = doneText || t().copied;
+    setTimeout(() => btn.textContent = old, 1200); }
 }
 
+/* ---- 详情页 ---- */
+let detailTab = "about", reviewTab = "good";
+function assetLabel(a) {
+  const n = a.name.toLowerCase();
+  const arch = /arm64|aarch64/.test(n) ? "ARM64" : /armv7|armeabi/.test(n) ? "ARMv7"
+    : /x86_64|amd64|x64|win64/.test(n) ? "64位" : /i386|i686|x86|win32/.test(n) ? "32位"
+    : /universal/.test(n) ? "通用" : (a.arch || "");
+  if (/\.apk$/.test(n)) return [`安卓安装包${arch ? " · " + arch : ""}`, "android"];
+  if (/\.(exe|msi|msix)$/.test(n)) return [`Windows ${arch || ""}安装包`.replace("  ", " "), "windows"];
+  if (/\.(dmg|pkg)$/.test(n)) return [/arm64|aarch64|apple.?silicon/.test(n)
+    ? "macOS · 苹果 M 系列芯片" : /x64|intel/.test(n) ? "macOS · Intel 芯片" : "macOS 安装包", "macos"];
+  if (/\.deb$/.test(n)) return [`Linux deb 包${arch ? " · " + arch : ""}`, "linux"];
+  if (/\.rpm$/.test(n)) return [`Linux rpm 包${arch ? " · " + arch : ""}`, "linux"];
+  if (/\.appimage$/.test(n)) return [`Linux AppImage${arch ? " · " + arch : ""}`, "linux"];
+  if (/\.(ipa|tipa)$/.test(n)) return ["iOS 安装包", "ios"];
+  if (/\.(zip|7z|tar\.gz|tgz|tar\.xz)$/.test(n)) {
+    const plat = /win/.test(n) ? "windows" : /mac|darwin/.test(n) ? "macos"
+      : /linux/.test(n) ? "linux" : /android/.test(n) ? "android" : "other";
+    return [`${plat === "other" ? "压缩包" : platLabel(plat) + " 压缩包"}${arch ? " · " + arch : ""}`, plat];
+  }
+  return ["安装文件", "other"];
+}
+function detectPlatform() {
+  const ua = navigator.userAgent || "";
+  if (/Android/i.test(ua)) return "android";
+  if (/iPhone|iPad/i.test(ua)) return "ios";
+  if (/Macintosh|Mac OS/i.test(ua)) return "macos";
+  if (/Windows/i.test(ua)) return "windows";
+  if (/Linux/i.test(ua)) return "linux";
+  return "windows";
+}
+function recommendAsset(it) {
+  const rel = (it.history || [])[0];
+  if (!rel || !rel.assets.length) return null;
+  const want = state.platform !== "all" ? state.platform : detectPlatform();
+  const scored = rel.assets.map((a) => {
+    const [label, plat] = assetLabel(a);
+    let s = plat === want ? 100 : 0;
+    if (/\.exe$|\.msi$|\.dmg$|\.apk$/.test(a.name.toLowerCase())) s += 20;
+    if (/x64|amd64|arm64/.test(a.name.toLowerCase())) s += 5;
+    if (/portable|setup|installer/.test(a.name.toLowerCase())) s += 3;
+    return { a, label, plat, s };
+  }).sort((x, y) => y.s - x.s);
+  return scored[0].s > 0 ? scored[0] : null;
+}
 function installCmds(it) {
-  const map = { winget: (v) => `winget install ${v}`, brew: (v) => `brew install --cask ${v}`, scoop: (v) => `scoop install ${v}` };
+  const map = {
+    winget: (v) => `winget install ${v}`, brew: (v) => `brew install --cask ${v}`,
+    brewFormula: (v) => `brew install ${v}`, scoop: (v) => `scoop install ${v}`,
+    flatpak: (v) => `flatpak install flathub ${v}`,
+  };
   return Object.entries(it.install || {}).filter(([k]) => map[k])
-    .map(([k, v]) => `<div class="install-cmd"><span>${esc(map[k](v))}</span><button data-cmd="${esc(map[k](v))}">${t().copy}</button></div>`).join("");
+    .map(([k, v]) => `<div class="install-cmd"><span>${esc(map[k](v))}</span>
+      <button data-cmd="${esc(map[k](v))}">${t().copy}</button></div>`).join("");
 }
-
-function openDetail(id) {
-  const it = items.find((i) => i.id === id);
-  if (!it) return;
+function featuresOf(it) {
+  if (it.features && it.features.length) return it.features;
   const cat = categories.find((c) => c.id === it.category);
-  const extraKv = [
-    it.verify ? [t().verifyBasis, verifyLabel(it.verify) + (it.verifyNote ? " · " + it.verifyNote : "")] : null,
+  const feats = [];
+  if (descOf(it)) feats.push(descOf(it));
+  if (cat) feats.push(`${catLabel(cat)}类软件，来源：${it.source}`);
+  feats.push(`适用平台：${it.platforms.map(platLabel).join(" / ")}`);
+  if (it.openSource) feats.push("开源软件，可查看源码");
+  return feats.slice(0, 5);
+}
+function changeSummary(rel) {
+  const text = cleanText(rel.notes);
+  if (!text) return "";
+  const parts = text.split(/(?<=[。！？.!?])\s+/).filter((x) => x.length > 4);
+  return parts.slice(0, 2).join(" ").slice(0, 220);
+}
+function assetRow(a) {
+  const [label] = assetLabel(a);
+  return `<div class="asset"><div class="lab"><b>${esc(label)}</b>
+      <span class="fn">${esc(a.name)}</span></div>
+    <span class="sz">${fmtSize(a.size)}</span>
+    ${a.sha256 ? `<button class="sha-btn" data-sha="${esc(a.sha256)}">${t().shaCopy}</button>` : ""}
+    <a class="dl" href="${esc(a.url)}" target="_blank" rel="noopener">${t().download}</a></div>`;
+}
+function versionsHtml(it) {
+  if (it.storeEntry) return `<p class="risk">${t().storeNote}<br>
+    ${it.source === "苹果 App Store" ? t().appleHistory : t().storeHistory}</p>`;
+  const history = it.history || [];
+  if (!history.length) return `<p class="risk">${t().historyNote}</p>`;
+  const relHtml = (rel, open) => {
+    const groups = {};
+    rel.assets.forEach((a) => { const [, plat] = assetLabel(a);
+      (groups[plat] = groups[plat] || []).push(a); });
+    const groupHtml = Object.entries(groups).map(([plat, assets]) =>
+      `<details class="asset-group" ${open && Object.keys(groups).length <= 2 ? "open" : ""}>
+        <summary>${esc(plat === "other" ? "其它文件" : platLabel(plat))}（${assets.length}）</summary>
+        ${assets.map(assetRow).join("")}</details>`).join("");
+    const summary = changeSummary(rel);
+    return `<div class="rel">
+      <div class="rel-head"><b>${esc(rel.version)}</b><time>${esc(rel.date)}</time>
+      ${rel.prerelease ? `<span class="tag">${t().pre}</span>` : ""}
+      <span class="tag plat">${rel.assets.length} ${t().assets}</span></div>
+      ${summary ? `<p class="change"><b>${t().changeNote}：</b>${esc(summary)}</p>` : ""}
+      ${rel.notes && cleanText(rel.notes).length > summary.length + 20
+        ? `<details class="fold"><summary>${t().fullNotes}</summary>
+           <p class="notes">${esc(cleanText(rel.notes))}</p></details>` : ""}
+      <h4 style="margin:12px 0 2px;font-size:14px">${t().allAssets}</h4>${groupHtml}
+    </div>`;
+  };
+  return `<p class="review-note">${t().historyNote}</p>` + relHtml(history[0], true) +
+    (history.length > 1
+      ? `<details class="fold"><summary>${t().olderVersions}（${history.length - 1}）</summary>
+         <div style="margin-top:10px">${history.slice(1).map((r) => relHtml(r, false)).join("")}</div></details>`
+      : "");
+}
+function aboutHtml(it) {
+  const cat = categories.find((c) => c.id === it.category);
+  const srcRows = (it.sources || [{ source: it.source, url: it.downloadUrl, packageId: it.fullName }])
+    .map((s) => `<div class="src-row"><b>${esc(s.source)}</b>
+      <span class="pkg">${esc(s.packageId || "")}</span>
+      ${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${t().download} →</a>` : ""}</div>`).join("");
+  return `
+    ${it.screenshots && it.screenshots.length
+      ? `<div class="shots">${it.screenshots.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : ""}
+    <h4>${t().features}</h4>
+    <ul class="d-features">${featuresOf(it).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+    ${it.audience ? `<p class="d-audience"><b>${t().audience}：</b>${esc(it.audience)}</p>` : ""}
+    <p class="full-desc">${esc(descOf(it))}</p>
+    ${lang === "zh" && it.zh && it.en ? `<p class="orig-desc">${t().origDesc}：${esc(cleanText(it.en))}</p>` : ""}
+    ${!it.features && it.homepage ? `<p class="orig-desc">${t().moreInfo}：<a href="${esc(it.homepage)}" target="_blank" rel="noopener">${esc(it.homepage)}</a></p>` : ""}
+    <h4>${t().sources}</h4>${srcRows}
+    ${installCmds(it) ? `<h4>${t().install}</h4>${installCmds(it)}` : ""}
+    ${it.type === "module" ? `<p class="risk">⚠️ ${t().moduleRisk}</p>` : ""}
+    ${it.type === "jailbreak" ? `<p class="risk">⚠️ ${t().jbRisk}</p>` : ""}
+    ${trustHtml(it)}
+    ${similarHtml(it)}
+    <p class="risk">${t().risk}</p>`;
+}
+const ANTI_LABEL = { Ads: "含广告", Tracking: "含追踪", NonFreeNet: "依赖闭源服务",
+  NonFreeDep: "依赖闭源组件", NonFreeAdd: "含闭源附加内容", UpstreamNonFree: "上游非自由",
+  KnownVuln: "已知漏洞", NoSourceSince: "源码已停止公开", DisabledAlgorithm: "使用弱加密" };
+function trustHtml(it) {
+  const badges = [];
+  if (it.verify === "official" || it.pinned) badges.push("✓ 官方仓库");
+  else if (it.verify === "author") badges.push("✓ 已验证作者");
+  else if (it.verify === "community") badges.push("社区常用");
+  const age = it.updatedAt ? (Date.now() - Date.parse(it.updatedAt)) / 864e5 : null;
+  if (age !== null && age < 180) badges.push("✓ 持续维护中");
+  if (age !== null && age > 730) badges.push('<span class="warn">⚠ 已停更超过2年</span>');
+  badges.push("来源：" + (it.sources || [{ source: it.source }]).map((x) => x.source).join(" / "));
+  const anti = (it.antiFeatures || []).map((a) => ANTI_LABEL[a] || a);
+  if (it.price && !/免费|Free/i.test(it.price)) anti.push("需付费 " + it.price);
+  return `<h4>信任与提示</h4><div class="trust">${badges.map((b) =>
+    b.startsWith("<") ? b : `<span>${esc(b)}</span>`).join("")}
+    ${anti.map((a) => `<span class="warn">⚠ ${esc(a)}</span>`).join("")}</div>
+    ${it.verifyNote ? `<p class="orig-desc">${esc(it.verifyNote)}</p>` : ""}`;
+}
+function similarHtml(it) {
+  const sim = allItems().filter((i) => i.id !== it.id && i.category === it.category)
+    .sort((a, b) => score(b) - score(a)).slice(0, 8);
+  const sameAuthor = it.author ? allItems().filter((i) => i.id !== it.id && i.author === it.author).slice(0, 8) : [];
+  const row = (title, list) => list.length ? `<h4>${title}</h4>
+    <div class="sim-row">${list.map(card).join("")}</div>` : "";
+  setTimeout(() => { const d = $("#drawer"); if (d) bindCards(d); }, 0);
+  return row("相似软件", sim) + row("同一作者的其他软件", sameAuthor);
+}
+function openDetail(id) {
+  const it = allItems().find((i) => i.id === id);
+  if (!it) return;
+  detailTab = "about"; reviewTab = "good";
+  const cat = categories.find((c) => c.id === it.category);
+  const { entry, count, avg } = reviewSummary(it);
+  const rec = recommendAsset(it);
+  const kv = [
+    it.version ? [t().version, it.version] : null,
+    it.updatedAt ? [t().updatedAt, it.updatedAt] : null,
+    it.license ? [t().license, it.license] : null,
+    [t().source, it.source],
+    it.stars ? ["★", fmtStars(it.stars)] : null,
+    it.verify ? [t().verifyBasis, verifyLabel(it.verify)] : null,
     it.managers ? [t().managers, it.managers.join(" / ")] : null,
-    it.compat ? [t().compat, it.compat] : null,
     it.iosRange ? [t().iosRange, it.iosRange] : null,
     it.devices ? [t().devices, it.devices] : null,
     it.rootType ? [t().rootType, it.rootType] : null,
     it.needsPC ? [t().needsPC, it.needsPC] : null,
+    it.compat ? [t().compat, it.compat] : null,
   ].filter(Boolean);
-  const kv = [...extraKv,
-    [t().version, it.version], [t().updatedAt, it.updatedAt],
-    [t().license, it.license || t().noLicense], [t().source, it.source],
-    [t().author, it.author], ["★ / ⑂", `${it.stars.toLocaleString()} / ${it.forks.toLocaleString()}`],
-  ].map(([k, v]) => `<div><small>${esc(k)}</small><span>${esc(v)}</span></div>`).join("");
-  const history = (it.history || []).map((rel) => `<div class="rel">
-      <div class="rel-head"><b>${esc(rel.version)}</b><time>${esc(rel.date)}</time>
-      ${rel.prerelease ? `<span class="tag">${t().pre}</span>` : ""}
-      <span class="tag plat">${rel.assets.length} ${t().assets}</span></div>
-      ${rel.notes ? `<p class="notes">${esc(rel.notes)}</p>` : ""}
-      ${rel.assets.map((a) => `<div class="asset"><span class="fn">${esc(a.name)}${a.arch ? ` · ${esc(a.arch)}` : ""}</span>
-        <span class="sz">${fmtSize(a.size)}</span>
-        <a href="${esc(a.url)}" target="_blank" rel="noopener">${t().download}</a></div>
-        ${a.sha256 ? `<div class="sha">SHA-256 ${esc(a.sha256)}</div>` : ""}`).join("")}
-    </div>`).join("");
+  const pinnedGood = entry ? pickPinned(entry.reviews, "good") : null;
+  const pinnedBad = entry ? pickPinned(entry.reviews, "bad") : null;
+  const pinMini = (r, label) => r ? `<div class="pin-mini"><b>${label} · 👍 ${r.likes}</b>
+    ${esc(r.text.slice(0, 90))}${r.text.length > 90 ? "…" : ""}</div>` : "";
   $("#drawer").innerHTML = `
     <button class="close" id="drawerClose" aria-label="Close">✕</button>
-    <div class="card-head">
-      ${it.avatar ? `<img class="avatar" src="${esc(it.avatar)}" alt="" onerror="this.style.visibility='hidden'">` : `<span class="avatar initial">${esc(it.name.slice(0,1))}</span>`}
-      <div><h2>${esc(it.name)}</h2><p class="author">${esc(it.fullName)}</p></div>
+    <div class="d-head">${iconHtml(it)}
+      <div><h2>${esc(it.name)}</h2>
+      <p class="author">${esc(it.author || "")}${it.author ? " · " : ""}${esc(it.fullName || "")}</p>
+      <div class="badges" style="margin-top:7px">
+        ${cat ? `<span class="tag">${esc(catLabel(cat))}</span>` : ""}
+        <span class="tag plat">${it.platforms.map(platLabel).join(" / ")}</span>
+        ${it.openSource ? `<span class="tag plat">${t().openSource}</span>` : ""}
+      </div></div>
     </div>
-    <p class="full-desc">${esc(descOf(it))}</p>
-    ${lang === "zh" && it.en ? `<p class="orig-desc">${t().origDesc}：${esc(it.en)}</p>` : ""}
-    <div class="tags" style="margin-top:12px">
-      ${cat ? `<span class="tag">${esc(catLabel(cat))}</span>` : ""}
-      ${it.platforms.map((p) => `<span class="tag plat">${esc(platLabel(p))}</span>`).join("")}
-      ${(it.topics || []).map((x) => `<span class="tag plat">#${esc(x)}</span>`).join("")}
-    </div>
-    <div class="kv">${kv}</div>
-    <div class="drawer-actions">
-      <a class="btn" href="${esc(it.downloadUrl)}" target="_blank" rel="noopener">${it.storeEntry ? t().goStore : t().download + " " + esc(it.version)}</a>
-      <a class="btn ghost" href="${esc(it.repoUrl)}" target="_blank" rel="noopener">${t().repo}</a>
+    <p class="d-purpose">${esc(descOf(it))}</p>
+    <div class="kv-line">${kv.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join("")}</div>
+    <div class="d-actions">
+      ${rec
+        ? `<a class="btn" href="${esc(rec.a.url)}" target="_blank" rel="noopener">${t().download} ${esc(rec.label)}${it.version ? " · " + esc(it.version) : ""}</a>`
+        : `<a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener">${it.storeEntry ? t().goStore : t().download + (it.version ? " " + esc(it.version) : "")}</a>`}
+      ${it.repoUrl ? `<a class="btn ghost" href="${esc(it.repoUrl)}" target="_blank" rel="noopener">${t().repo}</a>` : ""}
       ${it.homepage ? `<a class="btn ghost" href="${esc(it.homepage)}" target="_blank" rel="noopener">${t().homepage}</a>` : ""}
-      <button class="btn ghost" id="drawerCopy">${t().copy}</button>
+      <button class="btn ghost" id="shareBtn">分享</button>
+      <a class="btn ghost" target="_blank" rel="noopener"
+         href="https://github.com/758126826/mylove-app-store/issues/new?template=report.yml&title=${encodeURIComponent("[报告] " + it.name)}">报告错误</a>
     </div>
-    ${installCmds(it) ? `<h4>${t().install}</h4>${installCmds(it)}` : ""}
-    ${it.storeEntry ? `<p class="risk">${t().storeNote}<br>${it.source === "苹果 App Store" ? t().appleHistory : t().storeHistory}</p>` : `<h4>${t().history}</h4><p class="review-note">${t().historyNote}</p>${history}`}
-    ${it.type === "module" ? `<p class="risk">⚠️ ${t().moduleRisk}</p>` : ""}
-    ${it.type === "jailbreak" ? `<p class="risk">⚠️ ${t().jbRisk}</p>` : ""}
-    <h4>${t().reviews}</h4><div id="reviewBox">${reviewHtml(it)}</div>
-    <p class="risk">${t().risk}</p>`;
+    <div id="qrBox"></div>
+    <div class="review-bar">
+      <span class="big">${count && avg ? "★ " + avg.toFixed(1) : "☆"}</span>
+      <span class="cnt">${count ? t().reviewCount(count) : t().noReviews}</span>
+      <a class="btn" href="${esc(ReviewSource.writeUrl(it, entry))}" target="_blank" rel="noopener">${t().writeReview}</a>
+      ${pinMini(pinnedGood, t().pinnedGood)}${pinMini(pinnedBad, t().pinnedBad)}
+    </div>
+    <div class="d-tabs" role="tablist">
+      <button data-dtab="about" class="on">${t().tabAbout}</button>
+      <button data-dtab="versions">${t().tabVersions}</button>
+      <button data-dtab="reviews">${t().tabReviews}<span class="bdg">${count}</span></button>
+    </div>
+    <div id="detailBody">${aboutHtml(it)}</div>`;
   $("#drawerWrap").hidden = false;
   document.body.style.overflow = "hidden";
+  $("#drawer").scrollTop = 0;
   $("#drawerClose").onclick = closeDetail;
-  $("#drawerCopy").onclick = (e) => copyText(it.repoUrl, e.target);
-  bindReviewTabs(it);
-  document.querySelectorAll("[data-cmd]").forEach((b) => b.onclick = () => copyText(b.dataset.cmd, b));
+  history.replaceState(null, "", "#app/" + encodeURIComponent(it.id));
+  const shareBtn = $("#shareBtn");
+  if (shareBtn) shareBtn.onclick = async () => {
+    const url = location.origin + location.pathname + "#app/" + encodeURIComponent(it.id);
+    await copyText(url, shareBtn, "链接已复制");
+    $("#qrBox").innerHTML = `<p class="orig-desc">扫码打开本页：<br>
+      <img width="140" height="140" alt="二维码"
+      src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(url)}"></p>`;
+  };
+  bindDetail(it);
 }
-function closeDetail() { $("#drawerWrap").hidden = true; document.body.style.overflow = ""; }
+function bindDetail(it) {
+  document.querySelectorAll("[data-dtab]").forEach((b) => b.onclick = () => {
+    detailTab = b.dataset.dtab;
+    document.querySelectorAll("[data-dtab]").forEach((x) =>
+      x.classList.toggle("on", x.dataset.dtab === detailTab));
+    $("#detailBody").innerHTML = detailTab === "about" ? aboutHtml(it)
+      : detailTab === "versions" ? versionsHtml(it)
+      : `<div id="reviewBox">${reviewHtml(it)}</div>`;
+    bindDetail(it);
+  });
+  document.querySelectorAll("[data-cmd]").forEach((b) => b.onclick = () => copyText(b.dataset.cmd, b));
+  document.querySelectorAll("[data-sha]").forEach((b) => b.onclick = () =>
+    copyText(b.dataset.sha, b, t().shaCopied));
+  bindReviewTabs(it);
+}
+function closeDetail() { $("#drawerWrap").hidden = true; document.body.style.overflow = "";
+  history.replaceState(null, "", location.pathname); }
 $("#drawerMask").onclick = closeDetail;
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
 
-document.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => {
-  lang = b.dataset.lang; localStorage.setItem("mlas-lang", lang); render();
-});
-$("#themeBtn").onclick = () => {
-  theme = theme === "dark" ? "light" : "dark";
-  localStorage.setItem("mlas-theme", theme); applyChrome();
-};
-$("#search").oninput = (e) => { state.q = e.target.value; render(); };
-$("#sort").onchange = (e) => { state.sort = e.target.value; render(); };
-$("#verifyFilter").onchange = (e) => { state.verify = e.target.value; render(); };
-$("#managerFilter").onchange = (e) => { state.manager = e.target.value; render(); };
-$("#sourceFilter").onchange = (e) => { state.source = e.target.value; render(); };
-$("#onlyOpen").onchange = (e) => { state.onlyOpen = e.target.checked; render(); };
-$("#onlyFav").onchange = (e) => { state.onlyFav = e.target.checked; render(); };
-
-Promise.all([
-  fetch("data/catalog.json").then((r) => r.json()),
-  fetch("data/categories.json").then((r) => r.json()),
-  ReviewSource.load(),
-]).then(([catalog, cats, reviews]) => {
-  items = catalog.items; generatedAt = catalog.generatedAt; categories = cats; reviewsData = reviews;
-  render();
-}).catch((err) => { $("#empty").hidden = false; $("#empty").textContent = "数据加载失败：" + err.message; });
-
-/* ---- 评价区：好/差两栏，置顶各一条（点赞最高，自动替换） ---- */
-let reviewTab = "good";
-function reviewCard(r, pinnedLabel) {
+/* ---- 评价区 ---- */
+function reviewCard(r, pinnedLabel, kind) {
   const stars = r.stars ? "★".repeat(r.stars) + "☆".repeat(5 - r.stars) : "";
-  return `<div class="review ${pinnedLabel ? "pinned" : ""}">
+  return `<div class="review ${pinnedLabel ? "pinned-" + kind : ""}">
     ${pinnedLabel ? `<div class="pin-label">📌 ${pinnedLabel} · 👍 ${r.likes}</div>` : ""}
     <div class="review-head">
       <img class="avatar sm" src="${esc(r.avatar)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
@@ -294,65 +678,123 @@ function reviewCard(r, pinnedLabel) {
   </div>`;
 }
 function reviewHtml(it) {
-  const entry = (reviewsData.apps || {})[it.id];
+  const { entry } = reviewSummary(it);
   const reviews = entry ? entry.reviews : [];
   const good = reviews.filter((r) => r.kind === "good");
   const bad = reviews.filter((r) => r.kind === "bad");
   const kind = reviewTab;
   const pinned = pickPinned(reviews, kind);
   const rest = sortRest(reviews, kind, pinned);
-  const pinLabel = kind === "good" ? t().pinnedGood : t().pinnedBad;
-  return `<div class="review-tabs">
+  const rated = reviews.filter((r) => r.stars);
+  const bars = rated.length ? `<div class="rate-bars">${[5,4,3,2,1].map((n) => {
+    const c = rated.filter((r) => r.stars === n).length;
+    return `<div class="row"><span>${n}星</span><span class="bar"><i style="width:${Math.round(c/rated.length*100)}%"></i></span><span>${c}</span></div>`;
+  }).join("")}</div>` : "";
+  return bars + `<div class="review-tabs">
       <button data-rtab="good" class="${kind === "good" ? "on" : ""}">👍 ${t().good} ${good.length}</button>
       <button data-rtab="bad" class="${kind === "bad" ? "on" : ""}">👎 ${t().bad} ${bad.length}</button>
       <a class="btn ghost write-review" href="${esc(ReviewSource.writeUrl(it, entry))}" target="_blank" rel="noopener">${t().writeReview}</a>
     </div>
-    ${pinned ? reviewCard(pinned, pinLabel) : ""}
-    ${rest.map((r) => reviewCard(r, "")).join("")}
+    ${pinned ? reviewCard(pinned, kind === "good" ? t().pinnedGood : t().pinnedBad, kind) : ""}
+    ${rest.map((r) => reviewCard(r, "", kind)).join("")}
     ${!pinned && !rest.length ? `<p class="empty" style="padding:26px 0">${t().noReviews}</p>` : ""}
     <p class="review-note">${t().reviewNote}</p>`;
 }
 function bindReviewTabs(it) {
   document.querySelectorAll("[data-rtab]").forEach((b) => b.onclick = () => {
     reviewTab = b.dataset.rtab;
-    $("#reviewBox").innerHTML = reviewHtml(it);
-    bindReviewTabs(it);
+    const box = $("#reviewBox");
+    if (box) { box.innerHTML = reviewHtml(it); bindReviewTabs(it); }
   });
 }
-
+/* ---- 筛选器 ---- */
 function renderSourceFilter() {
   const sel = $("#sourceFilter");
-  const counts = {};
-  items.forEach((i) => counts[i.source] = (counts[i.source] || 0) + 1);
-  const cur = state.source;
-  sel.innerHTML = `<option value="all">${t().allSources} (${items.length})</option>` +
+  const counts = meta.sources || {};
+  sel.innerHTML = `<option value="all">${t().allSources} (${meta.totalCount || ""})</option>` +
     Object.entries(counts).sort((a, b) => b[1] - a[1])
       .map(([src, n]) => `<option value="${esc(src)}">${esc(src)} (${n})</option>`).join("");
-  sel.value = counts[cur] ? cur : "all";
+  sel.value = counts[state.source] ? state.source : "all";
   state.source = sel.value;
 }
-
 const VERIFY_LEVELS = ["official", "author", "community", "unverified"];
 function verifyLabel(v) {
-  return { official: t().vOfficial, author: t().vAuthor, community: t().vCommunity, unverified: t().vUnverified }[v] || v;
+  return { official: t().vOfficial, author: t().vAuthor,
+           community: t().vCommunity, unverified: t().vUnverified }[v] || v;
 }
 function renderVerifyFilter() {
   const sel = $("#verifyFilter");
   const counts = {};
-  items.forEach((i) => { const v = i.verify || "unverified"; counts[v] = (counts[v] || 0) + 1; });
-  sel.innerHTML = `<option value="all">${t().allLevels} (${items.length})</option>` +
-    VERIFY_LEVELS.filter((v) => counts[v]).map((v) => `<option value="${v}">${verifyLabel(v)} (${counts[v]})</option>`).join("");
+  curated.forEach((i) => { const v = i.verify || "unverified"; counts[v] = (counts[v] || 0) + 1; });
+  sel.innerHTML = `<option value="all">${t().allLevels}</option>` +
+    VERIFY_LEVELS.filter((v) => counts[v])
+      .map((v) => `<option value="${v}">${verifyLabel(v)} (${counts[v]})</option>`).join("");
   sel.value = counts[state.verify] ? state.verify : "all";
   state.verify = sel.value;
 }
 function renderManagerFilter() {
   const sel = $("#managerFilter");
   const counts = {};
-  items.forEach((i) => (i.managers || []).forEach((m) => counts[m] = (counts[m] || 0) + 1));
-  const total = items.filter((i) => (i.managers || []).length).length;
-  sel.innerHTML = `<option value="all">${t().allManagers} (${total})</option>` +
+  curated.forEach((i) => (i.managers || []).forEach((m) => counts[m] = (counts[m] || 0) + 1));
+  sel.innerHTML = `<option value="all">${t().allManagers}</option>` +
     Object.entries(counts).sort((a, b) => b[1] - a[1])
       .map(([m, n]) => `<option value="${esc(m)}">${esc(m)} (${n})</option>`).join("");
   sel.value = counts[state.manager] ? state.manager : "all";
   state.manager = sel.value;
 }
+/* ---- 事件 ---- */
+document.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => {
+  lang = b.dataset.lang; localStorage.setItem("mlas-lang", lang); render(); });
+document.querySelectorAll("[data-tier]").forEach((b) => b.onclick = async () => {
+  state.tier = b.dataset.tier; state.page = 1;
+  if (state.tier === "full") await ensureFull();
+  render(); });
+$("#themeBtn").onclick = () => {
+  theme = theme === "dark" ? "light" : "dark";
+  localStorage.setItem("mlas-theme", theme); applyChrome(); };
+$("#filterBtn").onclick = () => { $("#filterPanel").hidden = !$("#filterPanel").hidden; };
+$("#catMore").onclick = () => { state.catsExpanded = !state.catsExpanded; renderFilters(); };
+$("#loadMore").onclick = () => { state.page += 1; render(); };
+let searchTimer = null;
+$("#search").oninput = (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(async () => {
+    state.q = e.target.value; state.page = 1;
+    if (state.q.trim()) await ensureFull();
+    render();
+  }, 200);
+};
+$("#sort").onchange = (e) => { state.sort = e.target.value; state.page = 1; render(); };
+$("#verifyFilter").onchange = (e) => { state.verify = e.target.value; state.page = 1; render(); };
+$("#managerFilter").onchange = (e) => { state.manager = e.target.value; state.page = 1; render(); };
+$("#sourceFilter").onchange = async (e) => {
+  state.source = e.target.value; state.page = 1;
+  if (state.source !== "all") await ensureFull();
+  render(); };
+$("#onlyOpen").onchange = (e) => { state.onlyOpen = e.target.checked; state.page = 1; render(); };
+$("#onlyFav").onchange = (e) => { state.onlyFav = e.target.checked; state.page = 1; render(); };
+
+Promise.all([
+  fetch("data/catalog.json").then((r) => r.json()),
+  fetch("data/categories.json").then((r) => r.json()),
+  ReviewSource.load(),
+]).then(async ([catalog, cats, reviews]) => {
+  curated = catalog.items; meta = catalog; categories = cats; reviewsData = reviews;
+  render();
+  try {
+    const seen = JSON.parse(localStorage.getItem("mlas-seen") || "{}");
+    const updated = curated.filter((i) => favs.has(i.id) && seen[i.id] && i.version && seen[i.id] !== i.version);
+    if (updated.length) { const b = $("#favBanner"); b.hidden = false;
+      b.textContent = "🔔 你收藏的软件有新版：" + updated.map((i) => i.name + " " + seen[i.id] + " → " + i.version).join("；"); }
+    curated.forEach((i) => { if (favs.has(i.id) && i.version) seen[i.id] = i.version; });
+    localStorage.setItem("mlas-seen", JSON.stringify(seen));
+  } catch {}
+  if (!localStorage.getItem("mlas-guide") && !location.hash.startsWith("#app/")) $("#guide").hidden = false;
+  $("#guideClose").onclick = () => { $("#guide").hidden = true; localStorage.setItem("mlas-guide", "1"); };
+  const m = location.hash.match(/^#app\/(.+)$/);
+  if (m) { const id = decodeURIComponent(m[1]);
+    if (!allItems().some((i) => i.id === id)) await ensureFull();
+    openDetail(id); }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+}).catch((err) => { $("#empty").hidden = false;
+  $("#empty").textContent = "数据加载失败：" + err.message; });

@@ -178,5 +178,45 @@
   "id": "jb-history",
   "zh": "历史越狱",
   "en": "Legacy Jailbreaks"
+ },
+ {
+  "id": "game-casual",
+  "zh": "休闲益智",
+  "en": "Casual & Puzzle"
+ },
+ {
+  "id": "game-action",
+  "zh": "动作冒险",
+  "en": "Action & Adventure"
+ },
+ {
+  "id": "game-strategy",
+  "zh": "策略模拟",
+  "en": "Strategy & Simulation"
+ },
+ {
+  "id": "game-rpg",
+  "zh": "角色扮演",
+  "en": "RPG"
+ },
+ {
+  "id": "game-shooter",
+  "zh": "射击竞速",
+  "en": "Shooter & Racing"
+ },
+ {
+  "id": "game-board",
+  "zh": "棋牌桌游",
+  "en": "Board & Card"
+ },
+ {
+  "id": "game-indie",
+  "zh": "独立游戏",
+  "en": "Indie Games"
+ },
+ {
+  "id": "game-classic",
+  "zh": "开源经典",
+  "en": "Open-source Classics"
  }
 ]

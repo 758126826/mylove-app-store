@@ -1,0 +1,11 @@
+name: 报告错误 / 失效链接
+description: 软件信息错误、下载链接失效、分类不对
+title: "[报告] "
+labels: ["report"]
+body:
+  - type: input
+    id: app
+    attributes: {label: 软件名 / 详情页链接}
+  - type: textarea
+    id: problem
+    attributes: {label: 问题描述}

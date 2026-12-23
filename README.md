@@ -1,6 +1,6 @@
 # My Love 软件商店
 
-精选软件目录站：中文说明、完整分类、版本历史、官方下载链接、用户评价置顶。
+双层软件目录站：精选层（人工中文说明）+ 全量层（开放源目录全量导入），完整分类、游戏专区、版本历史、官方下载、评价置顶。界面采用 My Love 去广告模块「泡泡便当」风格适配版。
 全站运行在 GitHub 上（GitHub Pages + GitHub Actions + GitHub Issues），无自建服务器。
 
 在线访问：https://758126826.github.io/mylove-app-store/
@@ -22,8 +22,14 @@
 | 苹果 App Store | 官方 iTunes Search API 查公开元数据，按钮跳官方商店 | ✅ 已接入，每日同步 |
 | 华为应用市场 / 三星应用商店 / 小米应用商店 / 应用宝 / Google Play / 微软商店 | 无第三方全量目录 API，人工精选热门应用 + 官方详情页跳转 | ✅ 精选条目 |
 | 豌豆荚 | 无公开目录 API，且详情页链接无法核实 | ⏸ 未接入（不猜链接、不爬取） |
-| F-Droid | 官方签名索引 index-v2.json，`scripts/collect_fdroid.py` 已实现 | 🧪 脚本就绪，未并入每日任务 |
-| Flathub / Winget / Homebrew / Scoop | 各有公开元数据（Flathub API、winget-pkgs 清单、Homebrew formulae/cask API、Scoop bucket 清单）；本站已在详情页给出 winget/brew/scoop 安装命令 | ⏸ 待接入批量目录 |
+| F-Droid | 官方索引 index-v2.json（分类/中文本地化/版本/截图/Anti-Features） | ✅ 全量接入每日任务（archive 历史索引体积过大未接，主索引最近2版） |
+| Flathub | 官方 API 分类集合 | ✅ 全量接入 |
+| Winget | 微软官方 CDN 索引全量包 + winget-pkgs 精选说明 | ✅ 全量接入 |
+| Homebrew | 官方 formulae/cask API + 安装量排序 | ✅ 全量接入 |
+| Scoop | 官方 Main/Extras bucket 清单 | ✅ 全量接入 |
+| GitHub 自动发现 | 按 topic 轮换搜索，只收有 Release 安装包、非 fork、近期更新、星标≥80 | ✅ 每日轮换一批持续扩充 |
+| Steam / Epic / GOG / itch.io | 无全量目录授权，精选官方链接（Epic 限免跳官方页） | ✅ 精选条目 |
+| 豌豆荚 / OPPO / vivo / 酷安 | 无公开 API，链接无法核实（连接失败/反爬/SPA 无法验证） | ⏸ 未接入 |
 
 闭源商店不能全量复制：华为 AppGallery Connect API、三星 Galaxy Store Developer API 都只是卖家管理自己应用的接口，不能拉全商店目录。本站不爬取商店页面、不绕过限制、不抓 APK 直链再分发。详见 [NOTICE.md](NOTICE.md)。
 
@@ -48,11 +54,10 @@
 
 GitHub Actions 每日（UTC 02:17，北京时间 10:17）自动运行：
 
-1. `scripts/collect_github.py` 按 `data/seeds.json` 刷新 GitHub 条目的版本、星标、更新时间与历史版本；
-2. `scripts/collect_apple.py` 用苹果官方 API 刷新 iOS 条目（低频查询，遵守约 20 次/分钟限流）；
-3. `scripts/merge_catalog.py` 合并 GitHub + 苹果 + 商店精选条目生成 `data/catalog.json`；
-4. `scripts/collect_reviews.py` 同步评价与点赞到 `data/reviews.json`；
-5. 数据有变化则提交回仓库，并重新部署 GitHub Pages。
+1. 精选层：`collect_github.py`（人工种子）+ `collect_apple.py`（苹果官方 API，低频）+ 商店精选种子；
+2. 全量层：`collect_fdroid/flathub/homebrew/scoop/winget_index/winget.py` + `discover_github.py`（topic 轮换发现，缓存于 `data/discovery.json`）；
+3. `merge_catalog.py` 双层去重合并（同软件多来源合并、sources 列全部来源），输出 `data/catalog.json`（精选，首页加载）+ `data/catalog-full.json`（全量，点「全部」或搜索时懒加载）+ `feed.xml` RSS；
+4. `collect_reviews.py` 同步评价与点赞；数据提交回仓库并部署 Pages。单源失败不拖垮整轮（continue-on-error），合并仍用上次数据。
 
 人工字段（中文说明、分类、平台、安装命令）存放在种子清单里，采集器合并时永远保留，不被 API 数据覆盖。
 
@@ -93,3 +98,26 @@ Root 模块（Magisk / KernelSU / APatch / LSPosed）单独收录，每条标注
 ## 其他类型与路线图
 
 数据结构含 `type` 字段可扩展。已纳入：浏览器扩展、VS Code 扩展、Obsidian 插件（均为官方市场/官方仓库跳转）。路线图：F-Droid 批量目录并入每日任务、Flathub/Winget/Homebrew/Scoop 批量接入、更多模块与插件源、免登录评价后端（可选）。
+
+
+## 双层目录与游戏
+
+- **精选层**：人工种子 + 中文说明 + 闭源商店精选，首页默认，质量最高；My Love 自家出品置顶专区。
+- **全量层**：F-Droid/Flathub/Winget/Homebrew/Scoop 尽量全量 + GitHub 自动发现每日轮换扩充；搜索默认搜全部。
+- **游戏**：一级入口，子分类休闲益智/动作冒险/策略模拟/角色扮演/射击竞速/棋牌桌游/独立游戏/开源经典；来源同上加 Steam/Epic/GOG/itch.io 精选官方链接与苹果官方 API；不提供破解/盗版/私服。年龄分级仅苹果官方数据有才标注。
+
+## 已落地优化
+
+榜单（热门/最新更新/新收录/评分最高，评分榜需≥2条评价）、专题合集、截图横滑（F-Droid/苹果官方）、真实图标优先、信任标识与停更警告、负面标签（F-Droid Anti-Features/付费，有依据才标）、相似软件与同作者推荐、收藏更新提醒、RSS 订阅、搜索同义词与分类搜索、评分分布条、分享直达链接+二维码+报告错误、PWA（可加主屏幕、离线看缓存目录）、新手引导。
+
+## 路线图（未做，注明原因）
+
+- 免登录评价后端：需要自建服务器与防刷，现用 GitHub 登录评价，适配层已预留。
+- 下载量统计：本站不托管安装包，拿不到真实下载量，不编数据。
+- 个性化推荐：无账号体系与行为数据，先用榜单/专题代替。
+- 应用内直接安装：需安卓客户端，网页版只能跳官方下载。
+- 多语言全量机翻缓存：避免机翻冒充人工说明，暂只显示原文并标注。
+
+## 安全排除规则
+
+排除已知病毒/木马/勒索/挖矿、窃取个人资料的间谍/跟踪软件（stalkerware）、盗号/钓鱼工具、破解盗版、作弊外挂：合并阶段按关键词黑名单（stealer/keylogger/spyware/stalkerware/ransomware/trojan/phishing/keygen/aimbot/wallhack/cheat/盗号/窃取密码等）过滤全量层，人工种子白名单优先；只收官方来源下载。F-Droid Anti-Features（Tracking/NonFreeNet 等）如实标注。无法保证绝对零风险，详情页保留来源与风险提示，发现问题走报告错误/下架通道。

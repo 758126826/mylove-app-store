@@ -54,6 +54,9 @@ def main():
             "install": {}, "topics": [hit.get("primaryGenreName", "")],
             "history": [], "storeEntry": True,
             "rating": hit.get("averageUserRating"),
+            "screenshots": (hit.get("screenshotUrls") or [])[:5],
+            "price": hit.get("formattedPrice") or "",
+            "ageRating": hit.get("contentAdvisoryRating") or "",
         })
         time.sleep(3.2)  # 约 20 次/分钟限流内
     json.dump({"generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

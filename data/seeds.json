@@ -12,7 +12,13 @@
   "install": {
    "brew": "ollama",
    "winget": "Ollama.Ollama"
-  }
+  },
+  "features": [
+   "一条命令下载运行开源大模型",
+   "本地 API 供其它软件调用",
+   "支持 Llama、Qwen、DeepSeek 等模型"
+  ],
+  "audience": "想在本地跑 AI 的用户"
  },
  {
   "repo": "CherryHQ/cherry-studio",
@@ -23,7 +29,12 @@
    "linux"
   ],
   "zh": "桌面 AI 助手客户端，可接入多家模型服务，支持对话、知识库和智能体。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "多模型 AI 聊天客户端",
+   "知识库与助手"
+  ],
+  "audience": "AI 聊天用户"
  },
  {
   "repo": "chatboxai/chatbox",
@@ -161,7 +172,13 @@
    "linux"
   ],
   "zh": "节点式 AI 绘图工作流工具，自由组合模型、采样器和插件出图。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "节点式 AI 绘图",
+   "工作流分享",
+   "插件扩展"
+  ],
+  "audience": "AI 绘图用户"
  },
  {
   "repo": "invoke-ai/InvokeAI",
@@ -172,7 +189,12 @@
    "linux"
   ],
   "zh": "AI 绘图创作套件，提供画布、图层和模型管理等专业功能。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "AI 绘图界面",
+   "画布修图"
+  ],
+  "audience": "AI 绘图用户"
  },
  {
   "repo": "khoj-ai/khoj",
@@ -231,7 +253,13 @@
   "install": {
    "winget": "Telegram.TelegramDesktop",
    "brew": "telegram"
-  }
+  },
+  "features": [
+   "跨设备同步聊天",
+   "大文件传输",
+   "频道与群组"
+  ],
+  "audience": "Telegram 桌面用户"
  },
  {
   "repo": "DrKLO/Telegram",
@@ -249,7 +277,12 @@
    "android"
   ],
   "zh": "注重隐私的加密聊天应用，消息和通话端到端加密。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "端到端加密聊天",
+   "语音视频通话"
+  ],
+  "audience": "重视隐私用户"
  },
  {
   "repo": "simplex-chat/simplex-chat",
@@ -524,7 +557,13 @@
    "ios"
   ],
   "zh": "自建照片备份应用，像私有云相册一样自动备份和浏览手机照片。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "自建照片备份服务器",
+   "人脸识别",
+   "手机自动备份"
+  ],
+  "audience": "照片多的用户"
  },
  {
   "repo": "ente-io/ente",
@@ -626,7 +665,13 @@
   "install": {
    "winget": "OBSProject.OBSStudio",
    "brew": "obs"
-  }
+  },
+  "features": [
+   "直播推流",
+   "录屏与多场景切换",
+   "虚拟摄像头"
+  ],
+  "audience": "主播与录课用户"
  },
  {
   "repo": "mltframework/shotcut",
@@ -688,7 +733,13 @@
   "install": {
    "winget": "HandBrake.HandBrake",
    "brew": "handbrake"
-  }
+  },
+  "features": [
+   "视频转码压缩",
+   "批量队列",
+   "预设模板"
+  ],
+  "audience": "需要压缩视频的用户"
  },
  {
   "repo": "SubtitleEdit/subtitleedit",
@@ -713,7 +764,13 @@
   "install": {
    "winget": "Audacity.Audacity",
    "brew": "audacity"
-  }
+  },
+  "features": [
+   "音频录制剪辑",
+   "降噪与效果",
+   "多轨编辑"
+  ],
+  "audience": "音频剪辑用户"
  },
  {
   "repo": "LMMS/lmms",
@@ -833,7 +890,13 @@
    "ios"
   ],
   "zh": "双向链接笔记工具，以大纲和知识图谱方式整理想法。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "大纲式笔记",
+   "双向链接",
+   "本地存储"
+  ],
+  "audience": "知识管理用户"
  },
  {
   "repo": "siyuan-note/siyuan",
@@ -972,7 +1035,13 @@
   "install": {
    "winget": "Brave.Brave",
    "brew": "brave-browser"
-  }
+  },
+  "features": [
+   "内置广告拦截",
+   "隐私保护",
+   "加密钱包"
+  ],
+  "audience": "浏览器用户"
  },
  {
   "repo": "zen-browser/desktop",
@@ -1093,7 +1162,13 @@
   "install": {
    "brew": "yt-dlp",
    "scoop": "yt-dlp"
-  }
+  },
+  "features": [
+   "支持上千个网站音视频下载",
+   "选清晰度、只下音频、下载字幕",
+   "播放列表批量下载"
+  ],
+  "audience": "需要保存网络视频的用户"
  },
  {
   "repo": "localsend/localsend",
@@ -1110,7 +1185,13 @@
   "install": {
    "winget": "LocalSend.LocalSend",
    "brew": "localsend"
-  }
+  },
+  "features": [
+   "局域网内手机电脑互传文件",
+   "不用注册、不用流量",
+   "全平台支持"
+  ],
+  "audience": "经常跨设备传文件的用户"
  },
  {
   "repo": "agalwood/Motrix",
@@ -1616,7 +1697,12 @@
   "install": {
    "winget": "KeePassXCTeam.KeePassXC",
    "brew": "keepassxc"
-  }
+  },
+  "features": [
+   "本地加密密码库",
+   "不用联网"
+  ],
+  "audience": "重视安全用户"
  },
  {
   "repo": "bitwarden/clients",
@@ -1632,7 +1718,13 @@
   "install": {
    "winget": "Bitwarden.Bitwarden",
    "brew": "bitwarden"
-  }
+  },
+  "features": [
+   "密码保险库跨设备同步",
+   "自动填充",
+   "可自托管"
+  ],
+  "audience": "密码多记不住的用户"
  },
  {
   "repo": "Kunzisoft/KeePassDX",
@@ -1694,7 +1786,13 @@
    "linux"
   ],
   "zh": "自建 DNS 广告拦截服务，给全家设备统一去广告。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "全屋 DNS 去广告",
+   "家长控制",
+   "流量统计"
+  ],
+  "audience": "路由器/NAS 用户"
  },
  {
   "repo": "AdAway/AdAway",
@@ -1797,7 +1895,12 @@
   "source": "GitHub",
   "install": {
    "brew": "sing-box"
-  }
+  },
+  "features": [
+   "新一代代理核心",
+   "多协议支持"
+  ],
+  "audience": "代理进阶用户"
  },
  {
   "repo": "2dust/v2rayNG",
@@ -1806,7 +1909,12 @@
    "android"
   ],
   "zh": "安卓代理客户端，支持 V2Ray、Xray 等多种协议。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "安卓 V2Ray 客户端",
+   "订阅导入"
+  ],
+  "audience": "安卓代理用户"
  },
  {
   "repo": "2dust/v2rayN",
@@ -1835,7 +1943,13 @@
    "android"
   ],
   "zh": "安卓 Clash 客户端，支持规则分流和订阅。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "安卓 Clash 客户端",
+   "规则分流",
+   "订阅管理"
+  ],
+  "audience": "安卓代理用户"
  },
  {
   "repo": "chen08209/FlClash",
@@ -1847,7 +1961,13 @@
    "linux"
   ],
   "zh": "跨平台 Clash 客户端，界面简洁，支持订阅和规则。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "跨平台 Clash 客户端",
+   "简洁界面",
+   "订阅与规则"
+  ],
+  "audience": "多设备代理用户"
  },
  {
   "repo": "clash-verge-rev/clash-verge-rev",
@@ -1858,7 +1978,15 @@
    "linux"
   ],
   "zh": "桌面 Clash 客户端，支持订阅、规则和系统代理。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "features": [
+   "导入订阅链接，一键更新节点",
+   "规则分流：国内直连、国外走代理自动切换",
+   "系统代理与 TUN 虚拟网卡模式",
+   "节点测速与延迟排序",
+   "配置备份与 WebDAV 同步"
+  ],
+  "audience": "需要科学上网分流的桌面用户"
  },
  {
   "repo": "hiddify/hiddify-app",
@@ -2601,7 +2729,13 @@
   "install": {
    "winget": "RustDesk.RustDesk",
    "brew": "rustdesk"
-  }
+  },
+  "features": [
+   "远程控制电脑",
+   "可自建中继服务器",
+   "跨平台"
+  ],
+  "audience": "需要远程协助的用户"
  },
  {
   "repo": "input-leap/input-leap",
@@ -2672,7 +2806,13 @@
   "install": {
    "brew": "syncthing",
    "scoop": "syncthing"
-  }
+  },
+  "features": [
+   "设备间文件自动同步",
+   "不经第三方服务器",
+   "版本保留"
+  ],
+  "audience": "多设备同步文件的用户"
  },
  {
   "repo": "rclone/rclone",
@@ -3135,7 +3275,13 @@
    "Magisk"
   ],
   "verify": "official",
-  "verifyNote": "Magisk 官方仓库"
+  "verifyNote": "Magisk 官方仓库",
+  "features": [
+   "安卓 Root 管理",
+   "模块系统",
+   "隐藏 Root"
+  ],
+  "audience": "玩机用户"
  },
  {
   "repo": "tiann/KernelSU",
@@ -3151,7 +3297,12 @@
    "KernelSU"
   ],
   "verify": "official",
-  "verifyNote": "KernelSU 官方仓库"
+  "verifyNote": "KernelSU 官方仓库",
+  "features": [
+   "内核级 Root",
+   "模块管理"
+  ],
+  "audience": "玩机用户"
  },
  {
   "repo": "bmax121/APatch",
@@ -3167,7 +3318,12 @@
    "APatch"
   ],
   "verify": "official",
-  "verifyNote": "APatch 官方仓库"
+  "verifyNote": "APatch 官方仓库",
+  "features": [
+   "内核补丁 Root",
+   "模块支持"
+  ],
+  "audience": "玩机用户"
  },
  {
   "repo": "LSPosed/LSPosed",
@@ -3183,7 +3339,12 @@
    "LSPosed"
   ],
   "verify": "official",
-  "verifyNote": "LSPosed 官方仓库"
+  "verifyNote": "LSPosed 官方仓库",
+  "features": [
+   "Xposed 框架新版",
+   "模块作用域"
+  ],
+  "audience": "玩机用户"
  },
  {
   "repo": "Dr-TSNG/ZygiskNext",
@@ -3477,7 +3638,12 @@
   "iosRange": "iOS 15.0–16.x（以官方说明为准）",
   "devices": "A8–A11 芯片设备（checkm8）",
   "rootType": "rootless / rootful 可选",
-  "needsPC": "需要电脑"
+  "needsPC": "需要电脑",
+  "features": [
+   "iOS 越狱工具",
+   "支持 A8-A11 设备"
+  ],
+  "audience": "苹果越狱用户"
  },
  {
   "repo": "opa334/Dopamine",
@@ -3494,7 +3660,12 @@
   "iosRange": "iOS 15.0–16.6.1（以官方说明为准）",
   "devices": "A12 及更新芯片（arm64e）",
   "rootType": "rootless（无根）",
-  "needsPC": "不需要电脑（需侧载安装）"
+  "needsPC": "不需要电脑（需侧载安装）",
+  "features": [
+   "iOS 无根越狱",
+   "支持较新系统"
+  ],
+  "audience": "苹果越狱用户"
  },
  {
   "repo": "pwn20wndstuff/Undecimus",
@@ -3632,7 +3803,12 @@
   "iosRange": "以官方说明为准",
   "devices": "iPhone / iPad",
   "rootType": "不越狱",
-  "needsPC": "需要电脑（AltServer）"
+  "needsPC": "需要电脑（AltServer）",
+  "features": [
+   "iOS 侧载应用",
+   "免越狱安装 IPA"
+  ],
+  "audience": "苹果用户"
  },
  {
   "repo": "SideStore/SideStore",
@@ -3649,7 +3825,12 @@
   "iosRange": "以官方说明为准",
   "devices": "iPhone / iPad",
   "rootType": "不越狱",
-  "needsPC": "首次需电脑，之后设备上续签"
+  "needsPC": "首次需电脑，之后设备上续签",
+  "features": [
+   "iOS 侧载",
+   "无线刷新签名"
+  ],
+  "audience": "苹果用户"
  },
  {
   "repo": "opa334/TrollStore",
@@ -3815,5 +3996,462 @@
   "devices": "iPhone / iPad",
   "rootType": "不越狱",
   "needsPC": "需要电脑"
+ },
+ {
+  "repo": "open-webui/open-webui",
+  "category": "ai",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "本地大模型聊天网页界面。",
+  "source": "GitHub",
+  "features": [
+   "本地大模型聊天界面",
+   "多模型切换",
+   "知识库"
+  ],
+  "audience": "本地 AI 用户"
+ },
+ {
+  "repo": "pi-hole/pi-hole",
+  "category": "adblock",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "局域网 DNS 去广告。",
+  "source": "GitHub",
+  "features": [
+   "局域网 DNS 去广告",
+   "黑名单管理"
+  ],
+  "audience": "家庭网络用户"
+ },
+ {
+  "repo": "home-assistant/core",
+  "category": "automation",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "智能家居中枢，设备联动自动化。",
+  "source": "GitHub",
+  "features": [
+   "智能家居中枢",
+   "设备联动自动化",
+   "本地运行"
+  ],
+  "audience": "智能家居用户"
+ },
+ {
+  "repo": "nextcloud/server",
+  "category": "backup",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "自建云盘与文件同步。",
+  "source": "GitHub",
+  "features": [
+   "自建云盘",
+   "文件同步分享",
+   "应用扩展"
+  ],
+  "audience": "NAS 用户"
+ },
+ {
+  "repo": "jellyfin/jellyfin",
+  "category": "video",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "自建家庭影音服务器。",
+  "source": "GitHub",
+  "features": [
+   "自建家庭影音服务器",
+   "手机电视都能看",
+   "自动刮削海报"
+  ],
+  "audience": "有 NAS 的用户"
+ },
+ {
+  "repo": "calibre/calibre",
+  "category": "reading",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "电子书管理与格式转换。",
+  "source": "GitHub",
+  "features": [
+   "电子书管理转换",
+   "推送到阅读器",
+   "元数据整理"
+  ],
+  "audience": "电子书用户"
+ },
+ {
+  "repo": "krita/krita",
+  "category": "photo",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "数字绘画软件。",
+  "source": "GitHub",
+  "features": [
+   "数字绘画",
+   "笔刷丰富",
+   "漫画创作"
+  ],
+  "audience": "画师"
+ },
+ {
+  "repo": "blender/blender",
+  "category": "photo",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "3D 建模动画渲染。",
+  "source": "GitHub",
+  "features": [
+   "3D 建模动画渲染",
+   "视频剪辑",
+   "免费全功能"
+  ],
+  "audience": "3D 创作者"
+ },
+ {
+  "repo": "gimp/gimp",
+  "category": "photo",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "免费图片编辑软件。",
+  "source": "GitHub",
+  "features": [
+   "图片编辑修图",
+   "图层与滤镜",
+   "免费替代 PS 基础功能"
+  ],
+  "audience": "修图用户"
+ },
+ {
+  "repo": "qbittorrent/qbittorrent",
+  "category": "download",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "无广告种子磁力下载。",
+  "source": "GitHub",
+  "features": [
+   "磁力与种子下载",
+   "无广告",
+   "远程 Web 控制"
+  ],
+  "audience": "下载用户"
+ },
+ {
+  "repo": "joplin/joplin",
+  "category": "notes",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android",
+   "ios"
+  ],
+  "zh": "笔记同步，支持端到端加密。",
+  "source": "GitHub",
+  "features": [
+   "笔记跨设备同步",
+   "支持端到端加密",
+   "Markdown 编辑"
+  ],
+  "audience": "笔记用户"
+ },
+ {
+  "repo": "zotero/zotero",
+  "category": "education",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "文献管理与引用。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "anki/anki",
+  "category": "education",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "间隔重复记忆卡片。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "wireshark/wireshark",
+  "category": "network",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "网络抓包分析。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "rufus/rufus",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "启动 U 盘制作工具。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "greenshot/greenshot",
+  "category": "photo",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "轻量截图标注工具。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "screentogif/screentogif",
+  "category": "editing",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "录制 GIF 动图。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "everything/everything",
+  "category": "files",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "极速文件搜索。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "listary/listary",
+  "category": "files",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "文件搜索与快速跳转。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ditto-cp/ditto",
+  "category": "system",
+  "platforms": [
+   "windows"
+  ],
+  "zh": "剪贴板历史管理。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Anuken/Mindustry",
+  "category": "game-strategy",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "开源塔防加工厂建造游戏，单人战役与多人联机。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "minetest/minetest",
+  "category": "game-classic",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "开源沙盒建造游戏引擎，可玩大量社区游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "OpenTTD/OpenTTD",
+  "category": "game-strategy",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开源交通运输经营模拟，修铁路公路经营公司。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "wesnoth/wesnoth",
+  "category": "game-strategy",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开源回合制奇幻策略战棋游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "yairm210/Unciv",
+  "category": "game-strategy",
+  "platforms": [
+   "windows",
+   "linux",
+   "android"
+  ],
+  "zh": "开源文明类回合制策略游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "00-Evan/shattered-pixel-dungeon",
+  "category": "game-rpg",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "开源地牢探险角色扮演游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ppy/osu",
+  "category": "game-casual",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开源音乐节奏游戏，跟着节拍点击滑条。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ddnet/ddnet",
+  "category": "game-action",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开源多人平台跳跃竞速游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "OpenRA/OpenRA",
+  "category": "game-strategy",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开源即时战略引擎，可玩红色警戒等经典模组。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "supertux/supertux",
+  "category": "game-action",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开源横版跳跃冒险游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "supertuxkart/stk-code",
+  "category": "game-shooter",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "开源卡通卡丁车竞速游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "EndlessSkyCommunity/endless-sky",
+  "category": "game-action",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开源太空探索贸易与战斗游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "CleverRaven/Cataclysm-DDA",
+  "category": "game-rpg",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "开源末日生存角色扮演游戏。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "758126826/mylove-adblock",
+  "category": "adblock",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "My Love 自家出品去广告模块：拦截广告域名、跳过开屏广告，支持 Magisk/KernelSU/APatch。",
+  "source": "GitHub",
+  "pinned": true,
+  "type": "module",
+  "verify": "official",
+  "verifyNote": "作者本人仓库（My Love 自家出品）",
+  "managers": [
+   "Magisk",
+   "KernelSU",
+   "APatch"
+  ],
+  "features": [
+   "拦截广告与追踪域名",
+   "开屏广告跳过",
+   "云端规则每日更新",
+   "十种界面风格"
+  ],
+  "audience": "已 Root 的安卓用户"
+ },
+ {
+  "repo": "758126826/SM918B-SUSFS-Kernel",
+  "category": "system",
+  "platforms": [
+   "android"
+  ],
+  "zh": "My Love 自家内核仓库，仅限三星 S23 Ultra（SM-S918B），刷机有风险。",
+  "source": "GitHub",
+  "pinned": true,
+  "compat": "仅限三星 S23 Ultra SM-S918B"
  }
 ]
