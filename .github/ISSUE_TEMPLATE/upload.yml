@@ -1,0 +1,50 @@
+name: 上传软件
+description: 上传你的软件，自动检测病毒与数据上传风险，通过后收录
+title: "[上传] "
+labels: ["upload"]
+body:
+  - type: input
+    id: name
+    attributes: {label: 软件名}
+    validations: {required: true}
+  - type: dropdown
+    id: category
+    attributes:
+      label: 类型板块
+      options: [软件应用, 游戏, 命令行工具, 自托管服务, AI模型与提示词, 字体, 图标包, 主题壁纸, 用户脚本, 插件扩展, 机器人Bot, 脚本工具, 配置模板, 教程合集, ROM固件, Recovery恢复, 开发库框架, 数据集, 智能家居, Root模块, iOS越狱, 手机内核, 其他]
+    validations: {required: true}
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options: [安卓, Windows, macOS, Linux, iOS, Root模块, 浏览器扩展, 多平台]
+    validations: {required: true}
+  - type: textarea
+    id: desc
+    attributes: {label: 一句话说明有什么用}
+    validations: {required: true}
+  - type: input
+    id: link
+    attributes: {label: 仓库或下载链接, placeholder: "https://github.com/作者/项目"}
+    validations: {required: true}
+  - type: dropdown
+    id: opensource
+    attributes:
+      label: 是否开源
+      options: ["公开源码", "闭源"]
+    validations: {required: true}
+  - type: input
+    id: license
+    attributes: {label: 许可证, placeholder: "如 MIT / GPL-3.0 / 闭源填无"}
+  - type: input
+    id: contact
+    attributes: {label: 联系方式（可选）}
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 不是病毒/木马/窃取个人资料/盗号钓鱼/破解盗版/外挂作弊
+          required: true
+        - label: 链接是官方仓库或官方下载地址
+          required: true

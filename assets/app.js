@@ -4,7 +4,7 @@ const PLATFORMS = [
   ["all", "全部", "All"], ["android", "安卓", "Android"], ["windows", "Windows", "Windows"],
   ["macos", "macOS", "macOS"], ["linux", "Linux", "Linux"], ["root", "Root模块", "Root Modules"],
   ["extension", "浏览器扩展", "Extensions"], ["ios", "iOS", "iOS"], ["jailbreak", "iOS越狱", "iOS Jailbreak"],
-  ["games", "🎮 游戏", "🎮 Games"], ["kernel", "📱 手机内核", "📱 Phone Kernels"],
+  ["games", "游戏", "Games"], ["kernel", "手机内核", "Phone Kernels"],
 ];
 const PLAT_LABEL = Object.fromEntries(PLATFORMS.map(([id, zh, en]) => [id, { zh, en }]));
 /* 分类图标：渐变底衬 + 白色线性图标（My Love 模块图标语言） */
@@ -42,34 +42,67 @@ const P = {
   layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
 };
 const CAT_STYLE = {
-  ai: ["#8e6bf1", "#5e35b1", "spark"], chat: ["#4fc08d", "#1e8e5a", "chat"],
-  video: ["#f27d9d", "#c2185b", "play"], photo: ["#f6b352", "#e07b24", "camera"],
-  editing: ["#b388ff", "#7c4dff", "scissors"], office: ["#5b9cf5", "#2f6fd0", "doc"],
-  notes: ["#f2c14e", "#d99a16", "note"], browser: ["#4fc3f7", "#0288d1", "globe"],
-  download: ["#66bb6a", "#2e7d32", "download"], files: ["#ffb74d", "#ef6c00", "folder"],
-  system: ["#90a4ae", "#546e7a", "gear"], security: ["#4db6ac", "#00796b", "shield"],
-  network: ["#7986cb", "#3949ab", "network"], dev: ["#4dd0e1", "#00838f", "code"],
-  database: ["#ba68c8", "#8e24aa", "db"], games: ["#f06292", "#ad1457", "game"],
-  music: ["#ff8a65", "#e64a19", "music"], reading: ["#a1887f", "#6d4c41", "book"],
-  education: ["#81c784", "#388e3c", "edu"], health: ["#f48fb1", "#d81b60", "heart"],
-  life: ["#ffd54f", "#f9a825", "home"], theme: ["#ce93d8", "#ab47bc", "palette"],
-  backup: ["#64b5f6", "#1976d2", "sync"], remote: ["#9575cd", "#5e35b1", "remote"],
-  vm: ["#4fc3f7", "#0277bd", "box"], root: ["#e57373", "#c62828", "wrench"],
-  adblock: ["#81c784", "#2e7d32", "ban"], automation: ["#ffb300", "#ef6c00", "bolt"],
-  other: ["#b0bec5", "#607d8b", "grid"],
-  "jb-tool": ["#f48fb1", "#c2185b", "unlock"], "jb-manager": ["#ba68c8", "#7b1fa2", "layers"],
-  "jb-repo": ["#9575cd", "#512da8", "db"], "jb-tweak": ["#f06292", "#ad1457", "spark"],
-  "jb-sideload": ["#64b5f6", "#1565c0", "download"], "jb-signing": ["#4db6ac", "#00695c", "shield"],
-  "jb-history": ["#a1887f", "#5d4037", "book"],
-  "game-classic": ["#f06292", "#ad1457", "game"],
-  "game-indie": ["#f06292", "#ad1457", "game"],
-  "game-board": ["#f06292", "#ad1457", "game"],
-  "game-shooter": ["#f06292", "#ad1457", "game"],
-  "game-rpg": ["#f06292", "#ad1457", "game"],
-  "game-strategy": ["#f06292", "#ad1457", "game"],
-  "game-action": ["#f06292", "#ad1457", "game"],
-  "game-casual": ["#f06292", "#ad1457", "game"],
-  "kernel-samsung-galaxy-s23-ultra": ["#5b9cf5", "#2f6fd0", "bolt"],
+  "ai": ["#c9b8f2", "#8e6fd8", "spark"],
+  "chat": ["#a8dfc5", "#4da97c", "chat"],
+  "video": ["#f6b8c9", "#d96a8c", "play"],
+  "photo": ["#f8cf9f", "#dd9a4e", "camera"],
+  "editing": ["#d3bdf2", "#9a76d6", "scissors"],
+  "office": ["#aecdf2", "#6495d6", "doc"],
+  "notes": ["#f6dd9a", "#d9ae3e", "note"],
+  "browser": ["#a9dcf2", "#4ea3c9", "globe"],
+  "download": ["#b3dfb5", "#63a866", "download"],
+  "files": ["#f8cf9f", "#dd9a4e", "folder"],
+  "system": ["#c3ced4", "#7d939e", "gear"],
+  "security": ["#a5dcd2", "#4d9c8c", "shield"],
+  "network": ["#bcc4ea", "#7583c4", "network"],
+  "dev": ["#a9dde6", "#4ea3b3", "code"],
+  "database": ["#dcb8e6", "#a86bb8", "db"],
+  "games": ["#f6b8c9", "#d96a8c", "game"],
+  "music": ["#f8c3a5", "#dd8a5a", "music"],
+  "reading": ["#d8c3b8", "#a07a68", "book"],
+  "education": ["#b8dfb8", "#6aa86a", "edu"],
+  "health": ["#f6c3d4", "#d97a9c", "heart"],
+  "life": ["#f6e29a", "#d9b83e", "home"],
+  "theme": ["#e3c3ec", "#b07cc4", "palette"],
+  "backup": ["#aecdf2", "#6495d6", "sync"],
+  "remote": ["#c9b8e6", "#8e76c4", "remote"],
+  "vm": ["#a9dcf2", "#4ea3c9", "box"],
+  "root": ["#f2b3b3", "#c46a6a", "wrench"],
+  "adblock": ["#b3dfb5", "#63a866", "ban"],
+  "automation": ["#f8d9a5", "#ddaa4e", "bolt"],
+  "other": ["#ccd6da", "#8a9ba3", "grid"],
+  "jb-tool": ["#f6c3d4", "#d97a9c", "unlock"],
+  "jb-manager": ["#dcb8e6", "#a86bb8", "layers"],
+  "jb-repo": ["#c9b8e6", "#8e76c4", "db"],
+  "jb-tweak": ["#f6b8c9", "#d96a8c", "spark"],
+  "jb-sideload": ["#aecdf2", "#6495d6", "download"],
+  "jb-signing": ["#a5dcd2", "#4d9c8c", "shield"],
+  "jb-history": ["#d8c3b8", "#a07a68", "book"],
+  "kernel-samsung-galaxy-s23-ultra": ["#aecdf2", "#6495d6", "bolt"],
+  "cli": ["#b8d8c9", "#63967d", "code"],
+  "selfhost": ["#f6cfb8", "#d99668", "home"],
+  "ai-model": ["#c9b8f2", "#8e6fd8", "spark"],
+  "font": ["#f2d3b3", "#c49a63", "note"],
+  "iconpack": ["#f6c3d4", "#d97a9c", "palette"],
+  "userscript": ["#f6dd9a", "#d9ae3e", "code"],
+  "plugin": ["#bcc4ea", "#7583c4", "layers"],
+  "bot": ["#a9dde6", "#4ea3b3", "chat"],
+  "script": ["#c3d8b8", "#7d9c63", "bolt"],
+  "config": ["#d8c3b8", "#a07a68", "gear"],
+  "awesome": ["#f6e29a", "#d9b83e", "book"],
+  "rom": ["#f2b3b3", "#c46a6a", "layers"],
+  "recovery": ["#f8c3a5", "#dd8a5a", "shield"],
+  "library": ["#aecdf2", "#6495d6", "db"],
+  "dataset": ["#a5dcd2", "#4d9c8c", "db"],
+  "smarthome": ["#b3dfb5", "#63a866", "home"],
+  "game-classic": ["#f6b8c9", "#d96a8c", "game"],
+  "game-indie": ["#f6b8c9", "#d96a8c", "game"],
+  "game-board": ["#f6b8c9", "#d96a8c", "game"],
+  "game-shooter": ["#f6b8c9", "#d96a8c", "game"],
+  "game-rpg": ["#f6b8c9", "#d96a8c", "game"],
+  "game-strategy": ["#f6b8c9", "#d96a8c", "game"],
+  "game-action": ["#f6b8c9", "#d96a8c", "game"],
+  "game-casual": ["#f6b8c9", "#d96a8c", "game"],
 };
 const catIcon = (catId) => {
   const [c1, c2, icon] = CAT_STYLE[catId] || CAT_STYLE.other;
@@ -151,9 +184,11 @@ const I18N = {
 let lang = localStorage.getItem("mlas-lang") || "zh";
 let theme = localStorage.getItem("mlas-theme") || "light";
 let favs = new Set(JSON.parse(localStorage.getItem("mlas-favs") || "[]"));
+let compareSet = new Set();
+const ALTERNATIVES = [["Photoshop","GIMP"],["Illustrator","Inkscape"],["Microsoft Office","LibreOffice"],["Notion","Obsidian"],["Slack","Element"],["Zoom","Jitsi Meet"],["Dropbox","Nextcloud"],["Google 相册","Immich"],["1Password","Bitwarden"],["TeamViewer","RustDesk"],["VMware","VirtualBox"],["Premiere","Kdenlive"],["Audition","Audacity"],["Chrome","Firefox"],["Windows 媒体播放器","VLC"],["迅雷","qBittorrent"]];
 let curated = [], fullItems = null, categories = [], meta = {}, reviewsData = { apps: {} };
 let state = { board: "", tier: "curated", platform: "all", category: "all", q: "", sort: "score",
-  onlyOpen: false, onlyFav: false, source: "all", verify: "all", manager: "all",
+  onlyOpen: false, onlyFav: false, source: "all", verify: "all", manager: "all", arch: "all", size: "all", author: "",
   page: 1, catsExpanded: false };
 const PAGE = 48;
 const t = () => I18N[lang === "en" ? "en" : "zh"];
@@ -169,7 +204,7 @@ const SYNONYMS = {"代理":["clash","proxy","vpn","sing-box","v2ray"],"科学上
  "翻墙":["clash","proxy"],"剪辑":["video editor","剪映","capcut"],"修图":["photo editor","gimp","醒图"],
  "下载":["downloader","yt-dlp"],"密码":["password","bitwarden","keepass"],"笔记":["notes","obsidian","joplin"],
  "去广告":["adblock","广告拦截"],"游戏":["game"],"weixin":["微信"],"zhifubao":["支付宝"],"taobao":["淘宝"],
- "bilibili":["哔哩哔哩"],"wangyiyun":["网易云音乐"],"内核":["kernel","s23 ultra","sm-s918b","三星"],"s23u":["s23 ultra","sm-s918b"]};
+ "bilibili":["哔哩哔哩"],"wangyiyun":["网易云音乐"],"内核":["kernel","s23 ultra","sm-s918b","三星"],"s23u":["s23 ultra","sm-s918b"],"字体":["font"],"自托管":["self-hosted","docker","家庭服务器"],"提示词":["prompt","prompts"],"rom":["lineageos","刷机"],"命令行":["cli","terminal"],"图标":["icon"],"壁纸":["wallpaper","theme"],"油猴":["userscript","tampermonkey"],"机器人":["bot"],"数据集":["dataset"],"智能家居":["home assistant","smart home"],"插件":["plugin","extension"]};
 function descOf(it) {
   if (lang === "en") return it.en || it.zh || "";
   if (lang === "orig") return it.en || it.zh || "";
@@ -190,9 +225,11 @@ function reviewSummary(it) {
 }
 function rateLine(it) {
   const { count, avg } = reviewSummary(it);
-  if (!count) return `<div class="rate-line"><span class="no-rate">☆ ${t().noReviewsCard}</span></div>`;
-  return `<div class="rate-line"><span class="st">★ ${avg ? avg.toFixed(1) : "-"}</span>
-    <span>${t().reviewCount(count)}</span></div>`;
+  const parts = [];
+  if (count) parts.push(`<span class="st">★ ${avg ? avg.toFixed(1) : "-"}</span><span>本站 ${count}条评价</span>`);
+  if (it.rating) parts.push(`<span class="st">★ ${Number(it.rating).toFixed(1)}</span><span>${esc(it.source)}${it.ratingCount ? " " + fmtStars(it.ratingCount) + "人评" : ""}</span>`);
+  if (!parts.length) return `<div class="rate-line"><span class="no-rate">☆ ${t().noReviewsCard}</span></div>`;
+  return `<div class="rate-line">${parts.join('<span class="dot">·</span>')}</div>`;
 }
 function iconHtml(it, cls) {
   if (it.avatar) return `<img class="avatar ${cls || ""}" src="${esc(it.avatar)}" alt="" loading="lazy"
@@ -220,7 +257,7 @@ async function ensureFull() {
 function applyChrome() {
   document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
   document.documentElement.dataset.theme = theme;
-  $("#themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+  $("#themeBtn").textContent = theme === "dark" ? "☀" : "◐";
   document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
   document.querySelectorAll("[data-tier]").forEach((b) => b.classList.toggle("on", b.dataset.tier === state.tier));
   $("#siteTitle").textContent = t().title;
@@ -275,7 +312,7 @@ function renderFilters() {
 function filtered() {
   const q = state.q.trim().toLowerCase();
   const terms = q ? [q, ...(SYNONYMS[q] || [])] : [];
-  const colFn = activeCollection >= 0 ? COLLECTIONS[activeCollection][3] : null;
+  const colFn = activeCollection >= 0 ? COLLECTIONS[activeCollection][4] : null;
   const list = pool().filter((i) =>
     (!colFn || colFn(i)) &&
     (state.platform === "all" || (state.platform === "games" ? isGame(i) : i.platforms.includes(state.platform))) &&
@@ -285,6 +322,9 @@ function filtered() {
     (state.verify === "all" || (i.verify || "unverified") === state.verify) &&
     (state.manager === "all" || (i.managers || []).includes(state.manager)) &&
     (!state.onlyFav || favs.has(i.id)) &&
+    (!state.author || i.author === state.author) &&
+    (state.arch === "all" || assetArchs(i).includes(state.arch)) &&
+    (state.size === "all" || sizeBucket(i) === state.size) &&
     (!q || terms.some((term) => [i.name, i.fullName, i.author, i.zh, i.en,
       (categories.find((c) => c.id === i.category) || {}).zh || "",
       (categories.find((c) => c.id === i.category) || {}).en || "", ...(i.topics || [])]
@@ -292,15 +332,26 @@ function filtered() {
   const by = { score: (a, b) => score(b) - score(a), stars: (a, b) => (b.stars || 0) - (a.stars || 0),
     updated: (a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""),
     name: (a, b) => a.name.localeCompare(b.name) };
+  if (q) return list.sort((x,y)=>{
+    const s=(i)=>i.name.toLowerCase()===q?0:i.name.toLowerCase().startsWith(q)?1:i.name.toLowerCase().includes(q)?2:3;
+    return s(x)-s(y)||score(y)-score(x);});
+  if (state.board === "today") { const latest = list.reduce((m,i)=>i.updatedAt>m?i.updatedAt:m,"");
+    return list.filter((i)=>i.updatedAt===latest).sort(by.updated); }
   if (state.board === "hot") return list.sort((a,b)=>score(b)-score(a));
   if (state.board === "updated") return list.sort(by.updated);
   if (state.board === "new") return list.sort((a,b)=>(b.addedAt||"").localeCompare(a.addedAt||"")||score(b)-score(a));
   if (state.board === "rated") return list.sort((a,b)=>{
     const ra=reviewSummary(a), rb=reviewSummary(b);
-    const va=ra.count>=2?ra.avg:-1, vb=rb.count>=2?rb.avg:-1;
+    const va=ra.count>=2?ra.avg:(a.rating||-1), vb=rb.count>=2?rb.avg:(b.rating||-1);
     return vb-va || rb.count-ra.count;});
   return list.sort(by[state.sort]);
 }
+function assetArchs(it){const s=new Set();(it.history||[]).forEach(h=>(h.assets||[]).forEach(x=>{
+  const n=(x.name+" "+(x.arch||"")).toLowerCase();
+  if(/arm64|aarch64/.test(n))s.add("arm64"); if(/x86_64|amd64|x64|win64/.test(n))s.add("x64");
+  if(/armv7|armeabi/.test(n))s.add("armv7");}));return [...s];}
+function sizeBucket(it){const a=((it.history||[])[0]||{}).assets||[]; if(!a.length)return "unknown";
+  const m=Math.min(...a.map(x=>x.size||0)); return m<10485760?"s":m<104857600?"m":"l";}
 function card(it) {
   const cat = categories.find((c) => c.id === it.category);
   const badges = [];
@@ -323,10 +374,12 @@ function card(it) {
       ${it.updatedAt ? `<span>${esc(it.updatedAt)}</span>` : ""}
       ${it.price ? `<span>${esc(it.price)}</span>` : ""}
       ${it.ageRating ? `<span>${esc(it.ageRating)}</span>` : ""}
+      <span title="完整度">${it.screenshots&&it.screenshots.length?"有截图 · ":""}${it.zh?"中文说明 · ":""}${it.rating||reviewSummary(it).count?"有评分":""}</span>
     </div>
     <div class="card-actions">
       <a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener"
          onclick="event.stopPropagation()">${it.storeEntry ? t().goStore : t().download}</a>
+      <button class="btn ghost ${compareSet.has(it.id)?"on":""}" data-compare="${esc(it.id)}">对比</button>
       <button class="btn ghost" data-copy="${esc(it.repoUrl || it.downloadUrl || "")}">${t().copy}</button>
     </div>
   </article>`;
@@ -339,6 +392,12 @@ function bindCards(scope) {
     localStorage.setItem("mlas-favs", JSON.stringify([...favs]));
     render();
   });
+  scope.querySelectorAll("[data-compare]").forEach((b) => b.onclick = (e) => {
+    e.stopPropagation();
+    if (compareSet.has(b.dataset.compare)) compareSet.delete(b.dataset.compare);
+    else if (compareSet.size >= 3) { alert("最多对比 3 款"); return; }
+    else compareSet.add(b.dataset.compare);
+    renderCompareBar(); render(); });
   scope.querySelectorAll("[data-copy]").forEach((b) => b.onclick = (e) => {
     e.stopPropagation(); copyText(b.dataset.copy, b); });
 }
@@ -354,7 +413,7 @@ function render() {
   const more = $("#loadMore");
   more.hidden = show.length >= list.length;
   more.textContent = t().loadMore(list.length - show.length);
-  renderBoardsCollections();
+  renderBoardsCollections(); renderHotRecent();
   const isDefault = !state.q.trim() && state.tier === "curated" && state.platform === "all" &&
     state.category === "all" && state.source === "all" && !state.onlyFav;
   $("#featuredWrap").hidden = !isDefault;
@@ -365,26 +424,48 @@ function render() {
   }
 }
 const COLLECTIONS = [
-  ["🎒 装机必备", "新机先装这些", "#e91e63,#8e0e3f", (i) => ["system","files","browser","download"].includes(i.category)],
-  ["🔒 隐私工具", "密码与加密", "#00796b,#004d40", (i) => i.category === "security"],
-  ["🛠 Root 玩家", "模块与验证分级", "#c62828,#7f0000", (i) => i.platforms.includes("root")],
-  ["🍎 iOS 越狱入门", "工具与插件源", "#7b1fa2,#4a148c", (i) => i.platforms.includes("jailbreak")],
-  ["🎮 热门游戏", "精选游戏", "#ad1457,#6a1b4d", (i) => isGame(i)],
-  ["🆓 免费游戏", "免费畅玩", "#ef6c00,#bf360c", (i) => isGame(i) && (!i.price || /免费|Free/i.test(i.price))],
-  ["🤖 AI 工具", "本地大模型等", "#5e35b1,#311b92", (i) => i.category === "ai"],
+  ["装机必备", "新机先装这些", "#fbd3de,#f6b8c9", "box", (i) => ["system","files","browser","download"].includes(i.category)],
+  ["隐私工具", "密码与加密", "#cdeadd,#a5dcd2", "shield", (i) => i.category === "security"],
+  ["Root 玩家", "模块与验证分级", "#f6d3d3,#f2b3b3", "wrench", (i) => i.platforms.includes("root")],
+  ["iOS 越狱入门", "工具与插件源", "#e6d9f2,#d3bdf2", "unlock", (i) => i.platforms.includes("jailbreak")],
+  ["热门游戏", "精选游戏", "#fbd3de,#f6b8c9", "game", (i) => isGame(i)],
+  ["免费游戏", "免费畅玩", "#fde3c8,#f8cf9f", "game", (i) => isGame(i) && (!i.price || /免费|Free/i.test(i.price))],
+  ["AI 工具", "本地大模型等", "#e0d6f7,#c9b8f2", "spark", (i) => i.category === "ai"],
+  ["开源替代", "闭源常用软件的开源替代", "#d3ecd9,#b3dfb5", "sync", (i) => ALTERNATIVES.some(([,alt]) => i.name.toLowerCase().includes(alt.toLowerCase()))],
+  ["命令行工具", "终端效率神器", "#d6ead9,#b8d8c9", "code", (i) => i.category === "cli"],
+  ["自托管服务", "家庭服务器装这些", "#fde3d3,#f6cfb8", "home", (i) => i.category === "selfhost"],
+  ["AI模型与提示词", "模型权重与提示词", "#e0d6f7,#c9b8f2", "spark", (i) => i.category === "ai-model"],
+  ["字体", "编程与中文字体", "#f7e3c8,#f2d3b3", "note", (i) => i.category === "font"],
+  ["图标包", "图标库与图标主题", "#fbd9e3,#f6c3d4", "palette", (i) => i.category === "iconpack"],
+  ["主题壁纸", "配色主题与美化", "#ecd9f2,#dcb8e6", "palette", (i) => i.category === "theme"],
+  ["用户脚本", "油猴脚本与管理器", "#f7ecc8,#f6dd9a", "code", (i) => i.category === "userscript"],
+  ["插件扩展", "VS Code / Obsidian 插件", "#d9def2,#bcc4ea", "layers", (i) => i.category === "plugin"],
+  ["机器人Bot", "聊天机器人框架", "#d3ecf2,#a9dde6", "chat", (i) => i.category === "bot"],
+  ["脚本工具", "Shell 与终端脚本", "#e0ecd3,#c3d8b8", "bolt", (i) => i.category === "script"],
+  ["配置模板", "dotfiles 与项目模板", "#eadfd6,#d8c3b8", "gear", (i) => i.category === "config"],
+  ["教程合集", "Awesome 与学习资源", "#f7f0c8,#f6e29a", "book", (i) => i.category === "awesome"],
+  ["ROM固件", "第三方安卓系统", "#f6d3d3,#f2b3b3", "layers", (i) => i.category === "rom"],
+  ["Recovery恢复", "TWRP 等刷机恢复", "#fde0d3,#f8c3a5", "shield", (i) => i.category === "recovery"],
+  ["开发库框架", "知名框架与库", "#d3e3f7,#aecdf2", "db", (i) => i.category === "library"],
+  ["数据集", "公开数据资源", "#cdeadd,#a5dcd2", "db", (i) => i.category === "dataset"],
+  ["智能家居", "Home Assistant 生态", "#d3ecd9,#b3dfb5", "home", (i) => i.category === "smarthome"],
+  ["限免活动", "免费与限免官方入口", "#f7ecc8,#f6dd9a", "download", (i) => /免费|Free/i.test(i.price||"") || i.source==="Epic"],
+  ["手机内核", "按品牌型号分板块", "#d3e3f7,#aecdf2", "bolt", (i) => i.platforms.includes("kernel")],
 ];
 let activeCollection = -1;
 function renderBoardsCollections() {
-  const boards = [["", "全部"], ["hot", "🔥 热门榜"], ["updated", "🆕 最新更新"],
-    ["new", "✨ 新收录"], ["rated", "★ 评分最高"]];
+  const boards = [["", "全部"], ["today", "今日更新"], ["hot", "热门榜"], ["updated", "最新更新"],
+    ["new", "最近上架"], ["rated", "评分最高"]];
   $("#boards").innerHTML = boards.map(([id, label]) =>
     `<button data-board="${id}" class="${state.board === id ? "on" : ""}">${label}</button>`).join("");
   document.querySelectorAll("[data-board]").forEach((b) => b.onclick = () => {
     state.board = b.dataset.board; state.page = 1; render(); });
   $("#collectionsWrap").hidden = false;
-  $("#collections").innerHTML = COLLECTIONS.map(([name, sub, grad], idx) => {
-    const n = curated.filter(COLLECTIONS[idx][3]).length;
-    return `<button class="collection" data-col="${idx}" style="background:linear-gradient(145deg,${grad})">
+  $("#collections").innerHTML = COLLECTIONS.map(([name, sub, grad, icon], idx) => {
+    const n = curated.filter(COLLECTIONS[idx][4]).length;
+    if (!n) return "";
+    return `<button class="collection ${activeCollection===idx?"on":""}" data-col="${idx}" style="background:linear-gradient(145deg,${grad})">
+      <span class="col-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>
       <b>${name}</b><span>${sub} · ${n} 个</span></button>`;
   }).join("");
   document.querySelectorAll("[data-col]").forEach((b) => b.onclick = () => {
@@ -581,6 +662,11 @@ function openDetail(id) {
     it.rootType ? [t().rootType, it.rootType] : null,
     it.needsPC ? [t().needsPC, it.needsPC] : null,
     it.compat ? [t().compat, it.compat] : null,
+    it.fileSize ? ["大小", fmtSize(it.fileSize)] : null,
+    it.minOs ? ["系统要求", "iOS " + it.minOs + " 以上"] : null,
+    assetArchs(it).length ? ["架构", assetArchs(it).join(" / ").replace("x64","64位").replace("arm64","ARM64")] : null,
+    it.ageRating ? ["年龄分级", it.ageRating] : null,
+    it.price ? ["价格", it.price] : null,
   ].filter(Boolean);
   const pinnedGood = entry ? pickPinned(entry.reviews, "good") : null;
   const pinnedBad = entry ? pickPinned(entry.reviews, "bad") : null;
@@ -590,7 +676,7 @@ function openDetail(id) {
     <button class="close" id="drawerClose" aria-label="Close">✕</button>
     <div class="d-head">${iconHtml(it)}
       <div><h2>${esc(it.name)}</h2>
-      <p class="author">${esc(it.author || "")}${it.author ? " · " : ""}${esc(it.fullName || "")}</p>
+      <p class="author">${it.author ? `<button class="author-link" id="authorBtn">${esc(it.author)}</button>` : ""}${it.author ? " · " : ""}${esc(it.fullName || "")}</p>
       <div class="badges" style="margin-top:7px">
         ${cat ? `<span class="tag">${esc(catLabel(cat))}</span>` : ""}
         <span class="tag plat">${it.platforms.map(platLabel).join(" / ")}</span>
@@ -598,6 +684,8 @@ function openDetail(id) {
       </div></div>
     </div>
     <p class="d-purpose">${esc(descOf(it))}</p>
+    ${(()=>{const alt=ALTERNATIVES.find(([,x])=>it.name.toLowerCase().includes(x.toLowerCase()));
+      return alt?`<p class="alt-note">开源替代：可替代 ${esc(alt[0])}（人工核实对照）</p>`:"";})()}
     <div class="kv-line">${kv.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join("")}</div>
     <div class="d-actions">
       ${rec
@@ -606,15 +694,23 @@ function openDetail(id) {
       ${it.repoUrl ? `<a class="btn ghost" href="${esc(it.repoUrl)}" target="_blank" rel="noopener">${t().repo}</a>` : ""}
       ${it.homepage ? `<a class="btn ghost" href="${esc(it.homepage)}" target="_blank" rel="noopener">${t().homepage}</a>` : ""}
       <button class="btn ghost" id="shareBtn">分享</button>
+      <button class="btn ghost" id="favGroupBtn">收藏分组</button>
+      ${it.funding ? `<a class="btn ghost" href="${esc(it.funding)}" target="_blank" rel="noopener">捐赠作者</a>` : ""}
       <a class="btn ghost" target="_blank" rel="noopener"
          href="https://github.com/758126826/mylove-app-store/issues/new?template=report.yml&title=${encodeURIComponent("[报告] " + it.name)}">报告错误</a>
     </div>
     <div id="qrBox"></div>
     <div class="review-bar">
       <span class="big">${count && avg ? "★ " + avg.toFixed(1) : "☆"}</span>
-      <span class="cnt">${count ? t().reviewCount(count) : t().noReviews}</span>
+      <span class="cnt">口碑速览 · ${count ? "本站 " + t().reviewCount(count) : t().noReviews}</span>
       <a class="btn" href="${esc(ReviewSource.writeUrl(it, entry))}" target="_blank" rel="noopener">${t().writeReview}</a>
       ${pinMini(pinnedGood, t().pinnedGood)}${pinMini(pinnedBad, t().pinnedBad)}
+      ${it.rating ? `<div class="pin-mini"><b>${esc(it.source)} ★ ${Number(it.rating).toFixed(1)}</b>${it.ratingCount ? " · " + fmtStars(it.ratingCount) + " 人评分" : ""}（外部商店评分）</div>` : ""}
+      ${(it.extReviews||[]).map(r=>`<div class="ext-review"><b>${"★".repeat(r.stars)}</b> ${esc(r.title||"")}
+        <p>${esc(r.text)}…</p><span>${esc(r.source)} · ${esc(r.author)} · ${esc(r.date)}</span></div>`).join("")}
+      ${it.extReviews && it.extReviews.length ? `<div class="pin-mini">外部评论摘录同步于 ${esc(it.extReviewsAt||"")}，<a target="_blank" rel="noopener" href="${esc(it.downloadUrl||it.repoUrl||"#")}">去原商店看全部评价</a></div>` : ""}
+      ${it.storeEntry && !(it.extReviews||[]).length ? `<div class="pin-mini"><a target="_blank" rel="noopener" href="${esc(it.downloadUrl||it.repoUrl||"#")}">去原商店看评价</a>（该商店无官方评论接口，不搬运）</div>` : ""}
+      ${it.securityCheck ? `<div class="pin-mini"><b>安全检测</b> ${esc(it.securityCheck.date||"")} · ${esc(it.securityCheck.result||"")}${it.securityCheck.permissions&&it.securityCheck.permissions.length?" · 敏感权限："+esc(it.securityCheck.permissions.join("、")):""}${it.securityCheck.trackers&&it.securityCheck.trackers.length?" · 追踪标注："+esc(it.securityCheck.trackers.join("、")):""}（静态检测，不承诺绝对安全）</div>` : ""}
     </div>
     <div class="d-tabs" role="tablist">
       <button data-dtab="about" class="on">${t().tabAbout}</button>
@@ -626,7 +722,17 @@ function openDetail(id) {
   document.body.style.overflow = "hidden";
   $("#drawer").scrollTop = 0;
   $("#drawerClose").onclick = closeDetail;
+  const ab=$("#authorBtn"); if(ab) ab.onclick=()=>{state.author=it.author;state.page=1;closeDetail();render();
+    document.querySelector("#listTitle").scrollIntoView({behavior:"smooth"});};
+  try{const bh=JSON.parse(localStorage.getItem("mlas-browse")||"[]").filter(x=>x!==it.id);
+    bh.unshift(it.id);localStorage.setItem("mlas-browse",JSON.stringify(bh.slice(0,12)));}catch{}
   history.replaceState(null, "", "#app/" + encodeURIComponent(it.id));
+  const fg=$("#favGroupBtn"); if(fg) fg.onclick=()=>{
+    const groups=JSON.parse(localStorage.getItem("mlas-fav-groups")||"{}");
+    const g=prompt("给收藏分组命名（如：装机必备 / 游戏 / 工作）", groups[it.id]||"");
+    if(g===null)return; groups[it.id]=g.trim(); favs.add(it.id);
+    localStorage.setItem("mlas-fav-groups",JSON.stringify(groups));
+    localStorage.setItem("mlas-favs",JSON.stringify([...favs])); alert("已加入收藏分组："+(g.trim()||"未分组")); };
   const shareBtn = $("#shareBtn");
   if (shareBtn) shareBtn.onclick = async () => {
     const url = location.origin + location.pathname + "#app/" + encodeURIComponent(it.id);
@@ -737,6 +843,79 @@ function renderManagerFilter() {
   sel.value = counts[state.manager] ? state.manager : "all";
   state.manager = sel.value;
 }
+function renderHotRecent(){
+  const counts=JSON.parse(localStorage.getItem("mlas-search-counts")||"{}");
+  const local=Object.entries(counts).sort((x,y)=>y[1]-x[1]).slice(0,5).map(x=>x[0]);
+  const hot=[...new Set([...local,"微信","剪辑","代理","字体","自托管","游戏","去广告","AI"])].slice(0,8);
+  $("#hotRow").innerHTML=`<span class="hot-lab">${local.length?"本地热搜":"热门搜索"}</span>`+
+    hot.map(w=>`<button data-hot="${esc(w)}">${esc(w)}</button>`).join("");
+  document.querySelectorAll("[data-hot]").forEach(b=>b.onclick=()=>{
+    $("#search").value=b.dataset.hot; $("#search").dispatchEvent(new Event("input"));});
+  const bh=JSON.parse(localStorage.getItem("mlas-browse")||"[]");
+  const items=bh.map(id=>curated.find(i=>i.id===id)).filter(Boolean).slice(0,6);
+  $("#recentRow").innerHTML=items.length?`<span class="hot-lab">最近浏览</span>`+
+    items.map(i=>`<button data-recent="${esc(i.id)}">${esc(i.name)}</button>`).join(""):"";
+  document.querySelectorAll("[data-recent]").forEach(b=>b.onclick=()=>openDetail(b.dataset.recent));
+  $("#searchHints").innerHTML=[...new Set([...hot,...curated.slice(0,200).map(i=>i.name),
+    ...categories.map(c=>c.zh)])].map(w=>`<option value="${esc(w)}">`).join("");
+}
+/* ---- 对比 / 装机清单 ---- */
+function renderCompareBar(){
+  const bar=$("#compareBar"); if(!bar) return;
+  bar.hidden = compareSet.size===0;
+  bar.innerHTML = `<span>已选 ${compareSet.size}/3 款对比</span>
+    <button class="btn" id="compareGo" ${compareSet.size<2?"disabled":""}>开始对比</button>
+    <button class="btn ghost" id="compareClear">清空</button>`;
+  const go=$("#compareGo"); if(go) go.onclick=openCompare;
+  const cl=$("#compareClear"); if(cl) cl.onclick=()=>{compareSet.clear();renderCompareBar();render();};
+}
+function openCompare(){
+  const items=[...compareSet].map(id=>allItems().find(i=>i.id===id)).filter(Boolean);
+  const rows=[["作用",i=>descOf(i)],["平台",i=>i.platforms.map(platLabel).join(" / ")],
+    ["分类",i=>(categories.find(c=>c.id===i.category)||{}).zh||i.category],
+    ["版本",i=>i.version||"-"],["更新",i=>i.updatedAt||"-"],
+    ["大小",i=>{const x=((i.history||[])[0]||{}).assets||[];return x.length?fmtSize(Math.min(...x.map(y=>y.size||0))):"-";}],
+    ["评分",i=>{const r=reviewSummary(i);return r.count?("★ "+r.avg.toFixed(1)+" · "+r.count+"条"):"暂无评价";}],
+    ["星标",i=>i.stars?fmtStars(i.stars):"-"],["许可证",i=>i.license||"-"],["来源",i=>i.source]];
+  $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="Close">✕</button>
+    <h2 style="margin-bottom:12px">软件对比</h2>
+    <div class="cmp-wrap"><table class="cmp"><tr><th></th>${items.map(i=>`<th>${iconHtml(i)}<div>${esc(i.name)}</div></th>`).join("")}</tr>
+    ${rows.map(([k,f])=>`<tr><th>${k}</th>${items.map(i=>`<td>${esc(f(i))}</td>`).join("")}</tr>`).join("")}
+    <tr><th>下载</th>${items.map(i=>`<td><a class="btn" target="_blank" rel="noopener" href="${esc(i.downloadUrl||i.repoUrl||"#")}">下载</a></td>`).join("")}</tr>
+    </table></div>`;
+  $("#drawerWrap").hidden=false; document.body.style.overflow="hidden";
+  $("#drawerClose").onclick=closeDetail;
+}
+function exportScript(){
+  const items=allItems().filter(i=>favs.has(i.id));
+  if(!items.length){alert("先收藏软件（点卡片上的爱心），再导出装机清单");return;}
+  const favGroups=JSON.parse(localStorage.getItem("mlas-fav-groups")||"{}");
+  const lines=["# My Love 软件商店 · 装机清单", "# 收藏分组: "+[...new Set(items.map(i=>favGroups[i.id]||"未分组"))].join(" / "),"# 生成于 "+new Date().toISOString().slice(0,10),""];
+  const grp=(title,fn)=>{const ls=items.map(fn).filter(Boolean);
+    if(ls.length)lines.push("# ---- "+title+" ----",...ls,"");};
+  grp("Windows (winget)",i=>i.install&&i.install.winget?`winget install --id ${i.install.winget} -e`:null);
+  grp("macOS (brew)",i=>i.install&&i.install.brew?`brew install ${i.install.brew}`:null);
+  grp("Windows (scoop)",i=>i.install&&i.install.scoop?`scoop install ${i.install.scoop}`:null);
+  grp("Linux (flatpak)",i=>i.install&&i.install.flatpak?`flatpak install -y flathub ${i.install.flatpak}`:null);
+  const noCmd=items.filter(i=>!(i.install&&(i.install.winget||i.install.brew||i.install.scoop||i.install.flatpak)));
+  if(noCmd.length)lines.push("# ---- 手动下载 ----",...noCmd.map(i=>`# ${i.name}: ${i.downloadUrl||i.repoUrl||""}`),"");
+  const text=lines.join("\n");
+  const share=location.origin+location.pathname+"#fav="+[...favs].map(encodeURIComponent).join(",");
+  $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="Close">✕</button>
+    <h2 style="margin-bottom:10px">装机清单（${items.length} 款收藏）</h2>
+    <p class="orig-desc">按平台分组的安装命令，没有命令的给出手动下载链接。分享链接打开后自动导入收藏。</p>
+    <textarea id="exportText" class="export-text" readonly>${esc(text)}</textarea>
+    <div class="d-actions"><button class="btn" id="exportCopy">复制脚本</button>
+    <button class="btn ghost" id="exportDl">下载脚本文件</button>
+    <button class="btn ghost" id="exportShare">复制分享链接</button></div>`;
+  $("#drawerWrap").hidden=false; document.body.style.overflow="hidden";
+  $("#drawerClose").onclick=closeDetail;
+  $("#exportCopy").onclick=(e)=>copyText(text,e.target,"已复制");
+  $("#exportShare").onclick=(e)=>copyText(share,e.target,"链接已复制");
+  $("#exportDl").onclick=()=>{const b=new Blob([text],{type:"text/plain"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);
+    a.download="mylove-install-list.txt";a.click();URL.revokeObjectURL(a.href);};
+}
 /* ---- 事件 ---- */
 document.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => {
   lang = b.dataset.lang; localStorage.setItem("mlas-lang", lang); render(); });
@@ -755,6 +934,8 @@ $("#search").oninput = (e) => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(async () => {
     state.q = e.target.value; state.page = 1;
+    if (state.q.trim().length>=2){try{const c=JSON.parse(localStorage.getItem("mlas-search-counts")||"{}");
+      c[state.q.trim()]=(c[state.q.trim()]||0)+1;localStorage.setItem("mlas-search-counts",JSON.stringify(c));}catch{}}
     if (state.q.trim()) await ensureFull();
     render();
   }, 200);
@@ -767,8 +948,24 @@ $("#sourceFilter").onchange = async (e) => {
   if (state.source !== "all") await ensureFull();
   render(); };
 $("#onlyOpen").onchange = (e) => { state.onlyOpen = e.target.checked; state.page = 1; render(); };
+$("#archFilter").onchange = (e) => { state.arch = e.target.value; state.page = 1; render(); };
+$("#sizeFilter").onchange = (e) => { state.size = e.target.value; state.page = 1; render(); };
+$("#exportBtn").onclick = async () => { await ensureFull().catch(()=>{}); exportScript(); };
+$("#fontBtn").onclick = () => { const on=document.body.classList.toggle("large-font");
+  localStorage.setItem("mlas-large-font", on?"1":""); };
+if (localStorage.getItem("mlas-large-font")) document.body.classList.add("large-font");
 $("#onlyFav").onchange = (e) => { state.onlyFav = e.target.checked; state.page = 1; render(); };
 
+const aboutLink=$("#aboutLink"); if(aboutLink) aboutLink.onclick=(e)=>{e.preventDefault();
+  $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="Close">✕</button>
+  <h2 style="margin-bottom:12px">帮助 / 关于</h2><div class="full-desc">
+  <p><b>收录规则</b>：开放源全量同步，闭源商店只做精选官方链接；病毒木马、窃取个人资料、盗号钓鱼、破解盗版、外挂作弊一律不收。含追踪/广告的如实标注，不承诺绝对安全。</p>
+  <p><b>评价</b>：本站评价用 GitHub 登录，好评差评各置顶点赞最高一条；外部商店评论只用官方接口摘录并标注出处。</p>
+  <p><b>上传软件</b>：点页脚“上传软件”提交，自动检测病毒与数据上传风险，公开源码且检测通过可自动同意，闭源或敏感权限多转人工确认。</p>
+  <p><b>下架/纠错</b>：详情页“报告错误”或仓库 Issue，权利人可申请下架。</p>
+  <p><b>联系</b>：GitHub 仓库 Issues。</p></div>`;
+  $("#drawerWrap").hidden=false;document.body.style.overflow="hidden";
+  $("#drawerClose").onclick=closeDetail;};
 Promise.all([
   fetch("data/catalog.json").then((r) => r.json()),
   fetch("data/categories.json").then((r) => r.json()),
@@ -780,14 +977,22 @@ Promise.all([
     const seen = JSON.parse(localStorage.getItem("mlas-seen") || "{}");
     const updated = curated.filter((i) => favs.has(i.id) && seen[i.id] && i.version && seen[i.id] !== i.version);
     if (updated.length) { const b = $("#favBanner"); b.hidden = false;
-      b.textContent = "🔔 你收藏的软件有新版：" + updated.map((i) => i.name + " " + seen[i.id] + " → " + i.version).join("；"); }
+      b.textContent = "你收藏的软件有新版：" + updated.map((i) => i.name + " " + seen[i.id] + " → " + i.version).join("；"); }
     curated.forEach((i) => { if (favs.has(i.id) && i.version) seen[i.id] = i.version; });
     localStorage.setItem("mlas-seen", JSON.stringify(seen));
   } catch {}
+  const fm = location.hash.match(/^#fav=(.+)$/);
+  if (fm) { fm[1].split(",").map(decodeURIComponent).forEach((id)=>favs.add(id));
+    localStorage.setItem("mlas-favs", JSON.stringify([...favs]));
+    state.onlyFav = true; $("#onlyFav").checked = true; render(); }
   const m = location.hash.match(/^#app\/(.+)$/);
   if (m) { const id = decodeURIComponent(m[1]);
     if (!allItems().some((i) => i.id === id)) await ensureFull();
     openDetail(id); }
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(() => {});
+    navigator.serviceWorker.addEventListener("message", (e) => {
+      if (e.data && e.data.type === "sw-updated" && sessionStorage.getItem("mlas-sw")) {
+        const b=$("#favBanner"); b.hidden=false; b.textContent="商店已更新到新版，刷新页面即可使用最新功能。";
+      } sessionStorage.setItem("mlas-sw","1"); }); }
 }).catch((err) => { $("#empty").hidden = false;
   $("#empty").textContent = "数据加载失败：" + err.message; });

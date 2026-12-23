@@ -144,7 +144,7 @@
  },
  {
   "repo": "mudler/LocalAI",
-  "category": "ai",
+  "category": "ai-model",
   "platforms": [
    "linux",
    "windows",
@@ -551,7 +551,7 @@
  },
  {
   "repo": "immich-app/immich",
-  "category": "photo",
+  "category": "selfhost",
   "platforms": [
    "android",
    "ios"
@@ -830,7 +830,7 @@
  },
  {
   "repo": "Stirling-Tools/Stirling-PDF",
-  "category": "office",
+  "category": "selfhost",
   "platforms": [
    "windows",
    "macos",
@@ -1106,7 +1106,7 @@
  },
  {
   "repo": "violentmonkey/violentmonkey",
-  "category": "browser",
+  "category": "userscript",
   "platforms": [
    "extension"
   ],
@@ -3232,7 +3232,7 @@
  },
  {
   "repo": "home-assistant/android",
-  "category": "automation",
+  "category": "smarthome",
   "platforms": [
    "android"
   ],
@@ -4030,7 +4030,7 @@
  },
  {
   "repo": "home-assistant/core",
-  "category": "automation",
+  "category": "smarthome",
   "platforms": [
    "linux"
   ],
@@ -4045,7 +4045,7 @@
  },
  {
   "repo": "nextcloud/server",
-  "category": "backup",
+  "category": "selfhost",
   "platforms": [
    "linux"
   ],
@@ -4060,7 +4060,7 @@
  },
  {
   "repo": "jellyfin/jellyfin",
-  "category": "video",
+  "category": "selfhost",
   "platforms": [
    "windows",
    "macos",
@@ -4454,5 +4454,1215 @@
   "source": "GitHub",
   "pinned": true,
   "compat": "仅限三星 S23 Ultra SM-S918B"
+ },
+ {
+  "repo": "sharkdp/bat",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "带语法高亮和 Git 标记的 cat 替代，终端里看代码文件更清楚。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "sharkdp/fd",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "快速易用的文件查找命令，替代 find，默认忽略隐藏与 gitignore 文件。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "BurntSushi/ripgrep",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "极快的文本搜索命令，在代码目录里搜关键词秒出结果。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "junegunn/fzf",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "终端模糊搜索神器，搜文件、历史命令、进程都能交互选择。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "eza-community/eza",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "现代 ls 替代，彩色图标显示文件列表与 Git 状态。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "starship/starship",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "跨 Shell 的终端提示符美化，显示 Git 分支、语言版本等信息。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "jqlang/jq",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "命令行处理 JSON 数据，筛选、提取、格式化接口返回。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ajeetdsouza/zoxide",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "智能 cd，记住常去目录，敲几个字母直达。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "dandavison/delta",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Git diff 美化工具，代码增删对比带高亮更易读。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ducaale/xh",
+  "category": "cli",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "友好的 HTTP 请求命令，调试接口比 curl 更直观。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "dani-garcia/vaultwarden",
+  "category": "selfhost",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "自托管密码管理器服务端，兼容 Bitwarden 客户端，数据在自己服务器。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "portainer/portainer",
+  "category": "selfhost",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "Docker 容器图形管理面板，网页上启停、看日志、管镜像。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "louislam/uptime-kuma",
+  "category": "selfhost",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "自托管网站/服务可用性监控，宕机及时通知。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "paperless-ngx/paperless-ngx",
+  "category": "selfhost",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "自托管文档管理系统，扫描件 OCR 识别后可全文搜索归档。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "searxng/searxng",
+  "category": "selfhost",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "自托管元搜索引擎，聚合多家结果且不追踪用户。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "linkwarden/linkwarden",
+  "category": "selfhost",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "自托管书签收藏管理，网页存档防链接失效。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mealie-recipes/mealie",
+  "category": "selfhost",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "自托管菜谱管理，收藏食谱、排菜单、生成购物清单。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "f/prompts.chat",
+  "category": "ai-model",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "ChatGPT 提示词合集站，各种角色与场景的现成提示词。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "deepseek-ai/DeepSeek-R1",
+  "category": "ai-model",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "DeepSeek 开源推理大模型，权重与技术报告公开。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "QwenLM/Qwen3",
+  "category": "ai-model",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "通义千问 Qwen3 开源大模型系列，多尺寸可选本地部署。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "openai/whisper",
+  "category": "ai-model",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "OpenAI 开源语音识别模型，音频转文字支持多语言。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "lllyasviel/Fooocus",
+  "category": "ai-model",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开箱即用的 AI 绘画界面，基于 Stable Diffusion，操作简单。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "Comfy-Org/ComfyUI",
+  "category": "ai-model",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "节点式 AI 绘画工作流工具，灵活拼装生图流程。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ryanoasis/nerd-fonts",
+  "category": "font",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "给编程字体补齐图标符号，终端与编辑器图标不缺字。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "adobe-fonts/source-han-sans",
+  "category": "font",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "思源黑体，Adobe 与 Google 合作的开源中文字体。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "lxgw/LxgwWenKai",
+  "category": "font",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "霞鹜文楷，开源中文楷体风格字体，阅读书写都舒服。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "rsms/inter",
+  "category": "font",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Inter 界面字体，屏幕小字号也清晰，网页常用。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "JetBrains/JetBrainsMono",
+  "category": "font",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "JetBrains 出品编程等宽字体，字母区分度高。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "microsoft/cascadia-code",
+  "category": "font",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "微软 Cascadia Code 终端编程字体，支持连字。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "be5invis/Sarasa-Gothic",
+  "category": "font",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "更纱黑体，中英等宽对齐的编程与界面字体。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "JulietaUla/Montserrat",
+  "category": "font",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Montserrat 几何无衬线英文字体，海报标题常用。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "simple-icons/simple-icons",
+  "category": "iconpack",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "各品牌 Logo 的 SVG 图标库，做网站与文档常用。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "lucide-icons/lucide",
+  "category": "iconpack",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Lucide 线性图标库，风格统一、数量多、开源免费。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "twbs/icons",
+  "category": "iconpack",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Bootstrap 官方图标库，网页界面常用。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "FortAwesome/Font-Awesome",
+  "category": "iconpack",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Font Awesome 图标字体与 SVG 库，网站图标老牌选择。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "primer/octicons",
+  "category": "iconpack",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "GitHub 官方 Octicons 图标库。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "google/material-design-icons",
+  "category": "iconpack",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux",
+   "android"
+  ],
+  "zh": "Google Material 官方图标库，安卓与网页通用。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "tabler/tabler-icons",
+  "category": "iconpack",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Tabler 线性图标库，五千多枚免费 SVG 图标。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "PapirusDevelopmentTeam/papirus-icon-theme",
+  "category": "iconpack",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "Linux 桌面 Papirus 图标主题，覆盖应用广。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "catppuccin/catppuccin",
+  "category": "theme",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Catppuccin 粉彩配色主题，覆盖编辑器终端等众多软件。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "dracula/dracula-theme",
+  "category": "theme",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Dracula 暗色主题，编辑器与终端的经典配色。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "vinceliuice/WhiteSur-gtk-theme",
+  "category": "theme",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "Linux 仿 macOS 白色主题，让 GNOME 桌面更精致。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "rose-pine/rose-pine-theme",
+  "category": "theme",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Rosé Pine 柔和配色主题，护眼低饱和。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "adsbypasser/adsbypasser",
+  "category": "userscript",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "跳过短链接广告等待页，直接到达目标链接。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "hoothin/UserScripts",
+  "category": "userscript",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "常用用户脚本合集，网页增强与去广告等。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "scriptscat/scriptcat",
+  "category": "userscript",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "脚本猫用户脚本管理器，兼容油猴脚本并支持后台脚本。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "xcanwin/KeepChatGPT",
+  "category": "userscript",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "增强 ChatGPT 网页体验的油猴脚本。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "gitkraken/vscode-gitlens",
+  "category": "plugin",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "VS Code 的 Git 增强插件，看每行代码是谁何时改的。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ritwickdey/vscode-live-server",
+  "category": "plugin",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "VS Code 本地开发服务器插件，改网页自动刷新预览。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "blacksmithgu/obsidian-dataview",
+  "category": "plugin",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "Obsidian 数据查询插件，把笔记当数据库列表展示。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "SilentVoid13/Templater",
+  "category": "plugin",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "Obsidian 高级模板插件，自动生成日记与笔记结构。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "zsviczian/obsidian-excalidraw-plugin",
+  "category": "plugin",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "Obsidian 手绘白板插件，在笔记里画图做思维导图。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "kepano/obsidian-minimal",
+  "category": "plugin",
+  "platforms": [
+   "extension"
+  ],
+  "zh": "Obsidian Minimal 主题，极简排版与配色。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "python-telegram-bot/python-telegram-bot",
+  "category": "bot",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "Python 写 Telegram 机器人的主流框架。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "aiogram/aiogram",
+  "category": "bot",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "异步 Python Telegram Bot 框架，性能好。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "Rapptz/discord.py",
+  "category": "bot",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "Python 写 Discord 机器人的官方风格库。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "nonebot/nonebot2",
+  "category": "bot",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "国产跨平台聊天机器人框架，插件生态丰富。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "koishijs/koishi",
+  "category": "bot",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "跨平台聊天机器人框架，一套代码接多个平台。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "AstrBotDevs/AstrBot",
+  "category": "bot",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "接入大模型的聊天机器人平台，支持多消息平台。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "langbot-app/LangBot",
+  "category": "bot",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "把大模型接入微信/QQ 等平台的机器人框架。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "NapNeko/NapCatQQ",
+  "category": "bot",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "基于 NTQQ 的 QQ 机器人协议端，供机器人框架连接。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "nvm-sh/nvm",
+  "category": "script",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Node.js 版本管理脚本，多版本切换安装。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "ohmyzsh/ohmyzsh",
+  "category": "script",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Zsh 配置框架，海量主题与插件美化终端。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "romkatv/powerlevel10k",
+  "category": "script",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Zsh 终端主题，速度快、信息显示丰富。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "gpakosz/.tmux",
+  "category": "script",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "tmux 终端复用配置，开箱好用的快捷键与状态栏。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "koalaman/shellcheck",
+  "category": "script",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Shell 脚本静态检查工具，提前发现脚本 bug。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "mvdan/sh",
+  "category": "script",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Shell 脚本格式化与解析工具，统一脚本风格。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "jorgebucaran/fisher",
+  "category": "script",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Fish Shell 插件管理器，安装卸载插件一条命令。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "mathiasbynens/dotfiles",
+  "category": "config",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "经典 dotfiles 配置合集，macOS 终端与系统设置参考。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "holman/dotfiles",
+  "category": "config",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "组织清晰的 dotfiles 模板，适合借鉴结构。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "thoughtbot/dotfiles",
+  "category": "config",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "thoughtbot 的 dotfiles，vim/tmux/git 配置参考。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "hagopj13/node-express-boilerplate",
+  "category": "config",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "Node.js + Express 后端项目模板，含认证与测试结构。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "alan2207/bulletproof-react",
+  "category": "config",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "React 项目架构模板，目录与最佳实践示范。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "fastapi/full-stack-fastapi-template",
+  "category": "config",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "FastAPI 全栈项目模板，前后端与 Docker 一应俱全。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "cookiecutter/cookiecutter",
+  "category": "config",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "项目脚手架生成工具，用模板一键生成新项目。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "sindresorhus/awesome",
+  "category": "awesome",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Awesome 合集的总入口，各领域精选资源清单。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "awesome-selfhosted/awesome-selfhosted",
+  "category": "awesome",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "自托管软件大全，家庭服务器装什么查这里。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "ripienaar/free-for-dev",
+  "category": "awesome",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开发者免费服务清单，云服务与工具免费额度汇总。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "public-apis/public-apis",
+  "category": "awesome",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "免费公开 API 大全，做项目找接口用。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "EbookFoundation/free-programming-books",
+  "category": "awesome",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "免费编程书籍与课程合集，多语言含中文。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "nilbuild/developer-roadmap",
+  "category": "awesome",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "开发者学习路线图，前后端与运维技能树。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "yangshun/tech-interview-handbook",
+  "category": "awesome",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "技术面试准备手册，算法与系统设计复习。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "CyC2018/CS-Notes",
+  "category": "awesome",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "计算机基础学习笔记，算法网络操作系统面试向。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "Snailclimb/JavaGuide",
+  "category": "awesome",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Java 学习与面试指南，中文系统教程。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "jaywcjlove/awesome-mac",
+  "category": "awesome",
+  "platforms": [
+   "macos"
+  ],
+  "zh": "macOS 优秀软件合集，中文整理分类齐全。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "LineageOS/android",
+  "category": "rom",
+  "platforms": [
+   "android"
+  ],
+  "zh": "LineageOS 安卓开源系统源码，给老手机续命的第三方 ROM。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "crdroidandroid/android",
+  "category": "rom",
+  "platforms": [
+   "android"
+  ],
+  "zh": "crDroid 第三方 ROM 源码，功能丰富更新勤。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "GrapheneOS/platform_manifest",
+  "category": "rom",
+  "platforms": [
+   "android"
+  ],
+  "zh": "GrapheneOS 隐私强化安卓系统源码，仅支持 Pixel。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "Evolution-X/manifest",
+  "category": "rom",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Evolution X 第三方 ROM，类原生加实用功能。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "TeamWin/android_bootable_recovery",
+  "category": "recovery",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "TWRP 官方恢复环境源码，刷机备份的经典 Recovery。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "PitchBlackRecoveryProject/android_bootable_recovery",
+  "category": "recovery",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "PitchBlack 黑色主题 Recovery，基于 TWRP 增强。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "react/react",
+  "category": "library",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "React 前端界面库，组件化构建网页应用。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "vuejs/core",
+  "category": "library",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Vue.js 渐进式前端框架，中文文档友好。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "django/django",
+  "category": "library",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Django Python Web 框架，自带后台与 ORM。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "pallets/flask",
+  "category": "library",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Flask 轻量 Python Web 框架，小项目上手快。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "fastapi/fastapi",
+  "category": "library",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "FastAPI 现代 Python 接口框架，自动生成文档。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "laravel/laravel",
+  "category": "library",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Laravel PHP Web 框架，生态完整。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "pytorch/pytorch",
+  "category": "library",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "PyTorch 深度学习框架，AI 训练与研究主流。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "tensorflow/tensorflow",
+  "category": "library",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "TensorFlow 机器学习框架，Google 开源。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "sveltejs/svelte",
+  "category": "library",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Svelte 前端框架，编译时生成高效代码。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "awesomedata/awesome-public-datasets",
+  "category": "dataset",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "公开数据集大全，各领域数据资源索引。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "plotly/datasets",
+  "category": "dataset",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Plotly 示例数据集，做图表练习直接用。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "vega/vega-datasets",
+  "category": "dataset",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "Vega 可视化示例数据集。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "fivethirtyeight/data",
+  "category": "dataset",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "FiveThirtyEight 新闻数据开放集，适合数据分析练习。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "wainshine/Chinese-Names-Corpus",
+  "category": "dataset",
+  "platforms": [
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "中文姓名语料库，生成测试数据与 NLP 练习。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "Koenkk/zigbee2mqtt",
+  "category": "smarthome",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "让 Zigbee 设备脱离原厂网关接入智能家居系统。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "blakeblackshear/frigate",
+  "category": "smarthome",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "本地 AI 监控录像系统，人车识别不依赖云端。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "esphome/esphome",
+  "category": "smarthome",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "用 YAML 配置 ESP 芯片做智能家居传感器固件。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "openhab/openhab-core",
+  "category": "smarthome",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "openHAB 智能家居平台核心，兼容设备众多。",
+  "source": "GitHub",
+  "resource": true
+ },
+ {
+  "repo": "domoticz/domoticz",
+  "category": "smarthome",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "轻量智能家居控制系统，老牌开源方案。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "zwave-js/zwave-js-ui",
+  "category": "smarthome",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "Z-Wave 设备管理界面，接入 Home Assistant。",
+  "source": "GitHub"
+ },
+ {
+  "repo": "ioBroker/ioBroker",
+  "category": "smarthome",
+  "platforms": [
+   "linux"
+  ],
+  "zh": "ioBroker 智能家居集成平台，适配器生态丰富。",
+  "source": "GitHub",
+  "resource": true
  }
 ]

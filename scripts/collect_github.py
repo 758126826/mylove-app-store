@@ -77,7 +77,7 @@ def clean_notes(body, limit=600):
 def main():
     seeds = json.load(open(SEEDS, encoding="utf-8"))
     valid_cats = {c["id"] for c in json.load(open(os.path.join(ROOT, "data", "categories.json"), encoding="utf-8"))}
-    valid_plats = {"android", "windows", "macos", "linux", "root", "extension", "ios", "jailbreak"}
+    valid_plats = {"android", "windows", "macos", "linux", "root", "extension", "ios", "jailbreak", "kernel"}
     items, dropped = [], []
     for i, s in enumerate(seeds, 1):
         repo = s["repo"]
@@ -119,11 +119,24 @@ def main():
                     "url": rel.get("html_url", ""),
                     "assets": assets[:12],
                 })
+        # 人工种子已核实：无安装包资产的资源型/自托管项目保留，下载跳仓库
         if not history:
-            dropped.append((repo, "no installable release assets"))
-            continue
+            pass
         lic = (meta.get("license") or {}).get("spdx_id") or ""
-        latest = history[0]
+        funding = ""
+        try:
+            import base64
+            fc = api(f"/repos/{repo}/contents/.github/FUNDING.yml")
+            if fc and fc.get("content"):
+                txt = base64.b64decode(fc["content"]).decode("utf-8", "ignore")
+                m = re.search(r"custom:\s*\[?\s*['\"]?(https?://[^\s'\",\]]+)", txt)
+                if m: funding = m.group(1)
+                else:
+                    m = re.search(r"github:\s*\[?\s*['\"]?([A-Za-z0-9-]+)", txt)
+                    if m: funding = "https://github.com/sponsors/" + m.group(1)
+        except Exception:
+            funding = ""
+        latest = history[0] if history else {"version": (releases[0].get("tag_name") if releases else "") or "持续更新", "date": (meta.get("pushed_at") or "")[:10], "url": meta["html_url"]}
         items.append({
             "id": repo.lower().replace("/", "-"),
             "name": meta["name"],
@@ -147,9 +160,10 @@ def main():
             "install": s.get("install", {}),
             "topics": (meta.get("topics") or [])[:8],
             "history": history,
+            **({"funding": funding} if funding else {}),
             **{k: s[k] for k in ("type", "managers", "verify", "verifyNote", "compat",
                                  "iosRange", "devices", "rootType", "needsPC",
-                                 "features", "audience", "screenshots", "pinned", "type", "verify", "verifyNote", "managers", "compat") if k in s},
+                                 "features", "audience", "screenshots", "pinned", "securityCheck", "type", "verify", "verifyNote", "managers", "compat") if k in s},
         })
         if i % 50 == 0:
             print(f"{i}/{len(seeds)} kept={len(items)} dropped={len(dropped)}", file=sys.stderr)

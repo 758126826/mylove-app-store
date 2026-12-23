@@ -1,0 +1,61 @@
+name: 上传软件自动检测
+on:
+  issues:
+    types: [opened, labeled]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  check:
+    if: contains(github.event.issue.labels.*.name, 'upload') && (github.event_name == 'issues' || contains(github.event.comment.body, '重新检测'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: 安装 ClamAV
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq clamav clamav-freshclam yara || true
+          sudo freshclam || true
+      - name: 静态检测（不执行用户程序）
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          SAFE_BROWSING_KEY: ${{ secrets.SAFE_BROWSING_KEY }}
+        run: python3 scripts/check_upload.py
+      - name: 回帖检测报告
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: gh issue comment ${{ github.event.issue.number }} --body-file report.md
+      - name: 自动同意入精选种子
+        if: success()
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          python3 - <<'PY'
+          import json, datetime
+          v=json.load(open('verdict.json'))
+          if v['verdict']=='approve' and v['repo']:
+              seeds=json.load(open('data/seeds.json'))
+              if not any(s['repo'].lower()==v['repo'].lower() for s in seeds):
+                  seeds.append({"repo":v['repo'],"category":v['category'],"platforms":v['platforms'],
+                    "zh":v['desc'] or v['name'],"source":"GitHub",
+                    "securityCheck":{"date":datetime.date.today().isoformat(),
+                      "result":v['clamav'],"permissions":v['permissions'],"trackers":v['trackers'],"sha256":v['sha256']}})
+                  json.dump(seeds,open('data/seeds.json','w'),ensure_ascii=False,indent=1)
+                  print('seed added')
+          PY
+          if git diff --quiet data/seeds.json; then echo "no seed change"; else
+            git config user.name "mylove-store-bot"; git config user.email "bot@mylove.local"
+            git add data/seeds.json && git commit -m "上传软件自动检测通过入种子" && git push
+          fi
+      - name: 人工确认/拒绝处理
+        env: {GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}
+        run: |
+          V=$(python3 -c "import json;print(json.load(open('verdict.json'))['verdict'])")
+          if [ "$V" = "manual" ]; then gh issue edit ${{ github.event.issue.number }} --add-label needs-review || true; fi
+          if [ "$V" = "reject" ]; then gh issue close ${{ github.event.issue.number }} --reason "not planned" || true; fi
+          if [ "$V" = "approve" ]; then gh issue close ${{ github.event.issue.number }} --reason completed || true; fi

@@ -31,6 +31,10 @@ QUERIES = [
     "topic:proxy", "topic:downloader", "topic:backup", "topic:remote-desktop",
     "topic:game-engine", "topic:emulator", "topic:pdf", "topic:markdown-editor",
     "topic:terminal", "topic:system-monitor", "topic:photo-editor", "topic:game", "topic:open-source-game", "topic:emulator",
+    "topic:cli", "topic:self-hosted", "topic:docker", "topic:fonts", "topic:icon-pack",
+    "topic:userscript", "topic:telegram-bot", "topic:dotfiles", "topic:awesome-list",
+    "topic:custom-rom", "topic:home-assistant", "topic:dataset", "topic:prompt-engineering",
+    "topic:smart-home", "topic:vscode-extension", "topic:obsidian-plugin",
 ]
 INSTALLABLE = re.compile(
     r"\.(apk|aab|ipa|tipa|exe|msi|msix|dmg|pkg|deb|rpm|appimage|flatpak|zip|7z|tar\.gz|tgz|tar\.xz|crx|xpi|vsix)$", re.I)

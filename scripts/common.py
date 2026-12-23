@@ -26,6 +26,18 @@ def write_items(name, items):
 
 # 关键词 -> 本站分类（按顺序匹配，先具体后宽泛）
 KEYWORD_RULES = [
+    ("userscript", r"userscript|tampermonkey|violentmonkey|油猴|用户脚本"),
+    ("font", r"\bfont\b|typeface|字体|nerd font"),
+    ("iconpack", r"icon pack|icon theme|icons library|图标包|图标库"),
+    ("selfhost", r"self-hosted|selfhosted|自托管|家庭服务器"),
+    ("smarthome", r"home assistant|smart home|智能家居|zigbee|zwave"),
+    ("rom", r"custom rom|lineageos|第三方rom|刷机包"),
+    ("recovery", r"twrp|custom recovery|orangefox"),
+    ("awesome", r"awesome list|awesome-|教程合集|学习资源"),
+    ("dataset", r"dataset|数据集|corpus|语料"),
+    ("bot", r"telegram bot|discord bot|chatbot framework|机器人框架"),
+    ("cli", r"command.?line|cli tool|命令行"),
+    ("config", r"dotfiles|boilerplate|starter template|项目模板"),
     ("adblock", r"ad.?block|adblocker|去广告"),
     ("ai", r"\b(ai|llm|gpt|chatbot|machine learning|neural|ollama|stable diffusion|image generation)\b|人工智能|大模型"),
     ("chat", r"messaging|chat|messenger|messaging|telegram|whatsapp|signal|discord|matrix|irc|email|mail client|社交|聊天"),

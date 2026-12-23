@@ -39,6 +39,8 @@ def merge_key(it):
     full = (it.get("fullName") or "").lower()
     if full.count(".") >= 2 and "/" not in full:  # 包名 com.example.app
         return "pkg:" + full
+    if "/" in full:  # GitHub 仓库以 owner/repo 为准，避免同名 android/dotfiles 误合并
+        return "repo:" + full
     n = norm_name(it.get("name"))
     if len(n) >= 4 and n not in GENERIC:
         return "name:" + n
@@ -78,7 +80,7 @@ def absorb(dst, src):
         dst["updatedAt"] = src["updatedAt"]
     dst["stars"] = max(dst.get("stars") or 0, src.get("stars") or 0)
     dst["openSource"] = bool(dst.get("openSource") or src.get("openSource"))
-    for k in ("screenshots","antiFeatures","price","ageRating","pinned","features","audience"):
+    for k in ("screenshots","antiFeatures","price","ageRating","pinned","features","audience","funding","rating","ratingCount","extReviews","extReviewsAt","fileSize","minOs","securityCheck"):
         if not dst.get(k) and src.get(k):
             dst[k]=src[k]
     for t in src.get("topics") or []:
@@ -107,6 +109,7 @@ def main():
                         and not i.get("storeEntry")]
     else:
         github_items = github.get("items", [])
+    blocklist = set(load("blocklist.json", []))
     curated_raw = (github_items
                    + load("apple.json", {"items": []}).get("items", [])
                    + load("store-seeds.json", {"entries": []}).get("entries", []))
@@ -145,6 +148,8 @@ def main():
 
     curated, by_key, by_id, dropped, merged_count = [], {}, {}, 0, 0
     for raw in curated_raw:
+        if raw.get("id") in blocklist:
+            dropped += 1; continue
         if not raw.get("platforms") or not raw.get("source") or not raw.get("id"):
             dropped += 1
             continue
@@ -209,6 +214,15 @@ def main():
     json.dump({**meta, "count": len(full), "items": [trim(i) for i in full]},
               open(os.path.join(DATA, "catalog-full.json"), "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
+    # 全量按分类分片（懒加载）
+    import collections as _c
+    shards = _c.defaultdict(list)
+    for it in full: shards[it["category"]].append(trim(dict(it)))
+    os.makedirs(os.path.join(DATA, "shards"), exist_ok=True)
+    for cat_id, lst in shards.items():
+        json.dump({"count": len(lst), "items": lst},
+                  open(os.path.join(DATA, "shards", cat_id + ".json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, separators=(",", ":"))
     # RSS 更新订阅（精选层最近更新 50 条）
     import xml.sax.saxutils as xu
     recent = sorted(curated, key=lambda i: i.get("updatedAt") or "", reverse=True)[:50]

@@ -29,6 +29,9 @@ jobs:
       - name: 苹果 App Store 官方 API
         continue-on-error: true
         run: python3 scripts/collect_apple.py
+      - name: 苹果高赞评论 RSS
+        continue-on-error: true
+        run: python3 scripts/collect_apple_reviews.py
       - name: 全量层 F-Droid
         continue-on-error: true
         run: python3 scripts/collect_fdroid.py
@@ -52,6 +55,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/discover_github.py
+      - name: 精选条目哈希复检与坏链巡检
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: |
+          python3 scripts/recheck_curated.py
+          python3 scripts/check_links.py
       - name: 双层合并去重 + RSS
         run: python3 scripts/merge_catalog.py
       - name: 同步评价与点赞

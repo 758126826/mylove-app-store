@@ -223,5 +223,85 @@
   "id": "kernel-samsung-galaxy-s23-ultra",
   "zh": "三星 Galaxy S23 Ultra",
   "en": "Samsung Galaxy S23 Ultra"
+ },
+ {
+  "id": "cli",
+  "zh": "命令行工具",
+  "en": "CLI Tools"
+ },
+ {
+  "id": "selfhost",
+  "zh": "自托管服务",
+  "en": "Self-hosted"
+ },
+ {
+  "id": "ai-model",
+  "zh": "AI模型与提示词",
+  "en": "AI Models & Prompts"
+ },
+ {
+  "id": "font",
+  "zh": "字体",
+  "en": "Fonts"
+ },
+ {
+  "id": "iconpack",
+  "zh": "图标包",
+  "en": "Icon Packs"
+ },
+ {
+  "id": "userscript",
+  "zh": "用户脚本",
+  "en": "Userscripts"
+ },
+ {
+  "id": "plugin",
+  "zh": "插件扩展",
+  "en": "Plugins"
+ },
+ {
+  "id": "bot",
+  "zh": "机器人Bot",
+  "en": "Bots"
+ },
+ {
+  "id": "script",
+  "zh": "脚本工具",
+  "en": "Scripts"
+ },
+ {
+  "id": "config",
+  "zh": "配置模板",
+  "en": "Configs & Templates"
+ },
+ {
+  "id": "awesome",
+  "zh": "教程合集",
+  "en": "Tutorials & Awesome"
+ },
+ {
+  "id": "rom",
+  "zh": "ROM固件",
+  "en": "ROM Firmware"
+ },
+ {
+  "id": "recovery",
+  "zh": "Recovery恢复",
+  "en": "Recovery"
+ },
+ {
+  "id": "library",
+  "zh": "开发库框架",
+  "en": "Libraries & Frameworks"
+ },
+ {
+  "id": "dataset",
+  "zh": "数据集",
+  "en": "Datasets"
+ },
+ {
+  "id": "smarthome",
+  "zh": "智能家居",
+  "en": "Smart Home"
  }
 ]
