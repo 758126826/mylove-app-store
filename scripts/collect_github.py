@@ -24,7 +24,7 @@ if not TOKEN:  # 本地开发：借用 gh 已登录的凭据（只读公开数�
         TOKEN = ""
 
 INSTALLABLE = re.compile(
-    r"\.(apk|aab|exe|msi|msix|dmg|pkg|deb|rpm|appimage|flatpak|snap|zip|7z|tar\.gz|tgz|tar\.xz|tar\.bz2|crx|xpi|vsix)$",
+    r"\.(apk|aab|ipa|tipa|exe|msi|msix|dmg|pkg|deb|rpm|appimage|flatpak|snap|zip|7z|tar\.gz|tgz|tar\.xz|tar\.bz2|crx|xpi|vsix)$",
     re.I)
 SKIP_ASSET = re.compile(r"(source|src|symbols|debug|checksum|sha256|sha512|md5|\.sig$|\.asc$|\.pem$)", re.I)
 
@@ -75,7 +75,7 @@ def clean_notes(body, limit=600):
 def main():
     seeds = json.load(open(SEEDS, encoding="utf-8"))
     valid_cats = {c["id"] for c in json.load(open(os.path.join(ROOT, "data", "categories.json"), encoding="utf-8"))}
-    valid_plats = {"android", "windows", "macos", "linux", "root", "extension", "ios"}
+    valid_plats = {"android", "windows", "macos", "linux", "root", "extension", "ios", "jailbreak"}
     items, dropped = [], []
     for i, s in enumerate(seeds, 1):
         repo = s["repo"]
@@ -145,6 +145,8 @@ def main():
             "install": s.get("install", {}),
             "topics": (meta.get("topics") or [])[:8],
             "history": history,
+            **{k: s[k] for k in ("type", "managers", "verify", "verifyNote", "compat",
+                                 "iosRange", "devices", "rootType", "needsPC") if k in s},
         })
         if i % 50 == 0:
             print(f"{i}/{len(seeds)} kept={len(items)} dropped={len(dropped)}", file=sys.stderr)

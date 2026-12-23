@@ -1704,7 +1704,13 @@
    "root"
   ],
   "zh": "安卓 hosts 广告拦截应用，需要 Root，拦截应用内广告域名。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "Magisk"
+  ],
+  "verify": "author",
+  "verifyNote": "老牌开源去广告应用原仓"
  },
  {
   "repo": "blokadaorg/blokada",
@@ -3123,7 +3129,13 @@
    "root"
   ],
   "zh": "安卓 Root 解决方案，系统less 修改系统并加载模块。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "Magisk"
+  ],
+  "verify": "official",
+  "verifyNote": "Magisk 官方仓库"
  },
  {
   "repo": "tiann/KernelSU",
@@ -3133,7 +3145,13 @@
    "root"
   ],
   "zh": "基于内核的 Root 方案，权限管理更细粒度。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "KernelSU"
+  ],
+  "verify": "official",
+  "verifyNote": "KernelSU 官方仓库"
  },
  {
   "repo": "bmax121/APatch",
@@ -3143,7 +3161,13 @@
    "root"
   ],
   "zh": "内核补丁式 Root 方案，兼容性强的玩机工具。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "APatch"
+  ],
+  "verify": "official",
+  "verifyNote": "APatch 官方仓库"
  },
  {
   "repo": "LSPosed/LSPosed",
@@ -3153,7 +3177,13 @@
    "root"
   ],
   "zh": "Xposed 框架的现代实现，加载模块修改应用行为。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "LSPosed"
+  ],
+  "verify": "official",
+  "verifyNote": "LSPosed 官方仓库"
  },
  {
   "repo": "Dr-TSNG/ZygiskNext",
@@ -3163,7 +3193,15 @@
    "root"
   ],
   "zh": "独立的 Zygisk 实现，让 KernelSU 等也能加载 Zygisk 模块。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "Magisk",
+   "KernelSU",
+   "APatch"
+  ],
+  "verify": "author",
+  "verifyNote": "知名作者原仓，持续更新"
  },
  {
   "repo": "PerformanC/ReZygisk",
@@ -3173,7 +3211,15 @@
    "root"
   ],
   "zh": "开源 Zygisk 实现，为 Root 环境提供模块注入能力。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "Magisk",
+   "KernelSU",
+   "APatch"
+  ],
+  "verify": "author",
+  "verifyNote": "知名作者原仓，持续更新"
  },
  {
   "repo": "5ec1cff/TrickyStore",
@@ -3183,7 +3229,15 @@
    "root"
   ],
   "zh": "管理密钥认证的模块，用于通过完整性相关检测。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "Magisk",
+   "KernelSU",
+   "APatch"
+  ],
+  "verify": "author",
+  "verifyNote": "知名作者原仓，持续更新"
  },
  {
   "repo": "sidex15/susfs4ksu-module",
@@ -3193,7 +3247,13 @@
    "root"
   ],
   "zh": "配合 SUSFS 内核隐藏 Root 痕迹的 KernelSU 模块。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "KernelSU"
+  ],
+  "verify": "community",
+  "verifyNote": "社区常用，配合 SUSFS 内核"
  },
  {
   "repo": "Mahmud0808/Iconify",
@@ -3203,7 +3263,13 @@
    "root"
   ],
   "zh": "深度美化安卓系统界面的模块，改状态栏和锁屏样式。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "LSPosed"
+  ],
+  "verify": "community",
+  "verifyNote": "社区常用美化模块"
  },
  {
   "repo": "siavash79/PixelXpert",
@@ -3241,5 +3307,513 @@
   ],
   "zh": "体重记录应用，连接蓝牙体脂秤，图表追踪体重变化。",
   "source": "GitHub"
+ },
+ {
+  "repo": "KOWX712/PlayIntegrityFix",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "修复 Root 后 Play 完整性检测的模块，持续维护的分支。",
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "Magisk",
+   "KernelSU",
+   "APatch"
+  ],
+  "verify": "author",
+  "verifyNote": "知名维护者原仓，持续更新"
+ },
+ {
+  "repo": "osm0sis/PlayIntegrityFork",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "Play 完整性修复模块的 Fork 版，配置更灵活。",
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "Magisk",
+   "KernelSU",
+   "APatch"
+  ],
+  "verify": "author",
+  "verifyNote": "osm0sis 原仓，社区常用"
+ },
+ {
+  "repo": "KOWX712/Tricky-Addon-Update-Target-List",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "TrickyStore 配套模块，自动更新目标应用列表。",
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "Magisk",
+   "KernelSU",
+   "APatch"
+  ],
+  "verify": "author",
+  "verifyNote": "TrickyStore 生态配套，持续更新"
+ },
+ {
+  "repo": "JingMatrix/LSPosed",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "LSPosed 的持续维护分支（现名 Vector），加载 Xposed 模块。",
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "LSPosed"
+  ],
+  "verify": "author",
+  "verifyNote": "社区主流维护分支，星标高"
+ },
+ {
+  "repo": "LSPosed/CorePatch",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "禁用 APK 签名校验的 LSPosed 模块，覆盖安装不同签名应用。",
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "LSPosed"
+  ],
+  "verify": "official",
+  "verifyNote": "LSPosed 官方组织仓库"
+ },
+ {
+  "repo": "VR-25/acc",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "高级充电控制模块，限制充电上限保护电池。",
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "Magisk",
+   "KernelSU",
+   "APatch"
+  ],
+  "verify": "author",
+  "verifyNote": "老牌作者原仓"
+ },
+ {
+  "repo": "gloeyisk/universal-gms-doze",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "让 Google 服务进入 Doze 省电的模块，减少后台耗电。",
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "Magisk",
+   "KernelSU",
+   "APatch"
+  ],
+  "verify": "community",
+  "verifyNote": "社区常用省电模块"
+ },
+ {
+  "repo": "KernelSU-Next/KernelSU-Next",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "KernelSU 的社区延续分支，支持更多设备与新内核。",
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "KernelSU"
+  ],
+  "verify": "author",
+  "verifyNote": "社区主流分支，持续更新"
+ },
+ {
+  "repo": "SukiSU-Ultra/SukiSU-Ultra",
+  "category": "root",
+  "platforms": [
+   "android",
+   "root"
+  ],
+  "zh": "SukiSU 内核 Root 方案，支持 SUSFS 等特性。",
+  "source": "GitHub",
+  "type": "module",
+  "managers": [
+   "KernelSU"
+  ],
+  "verify": "author",
+  "verifyNote": "社区主流分支，持续更新"
+ },
+ {
+  "repo": "palera1n/palera1n",
+  "category": "jb-tool",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "基于 checkm8 的越狱工具，支持较新 iOS 的老芯片设备。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "official",
+  "verifyNote": "palera1n 官方仓库",
+  "iosRange": "iOS 15.0–16.x（以官方说明为准）",
+  "devices": "A8–A11 芯片设备（checkm8）",
+  "rootType": "rootless / rootful 可选",
+  "needsPC": "需要电脑"
+ },
+ {
+  "repo": "opa334/Dopamine",
+  "category": "jb-tool",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "无根越狱工具，支持 A12 及更新芯片的多个 iOS 版本。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "official",
+  "verifyNote": "作者 opa334 原仓",
+  "iosRange": "iOS 15.0–16.6.1（以官方说明为准）",
+  "devices": "A12 及更新芯片（arm64e）",
+  "rootType": "rootless（无根）",
+  "needsPC": "不需要电脑（需侧载安装）"
+ },
+ {
+  "repo": "pwn20wndstuff/Undecimus",
+  "category": "jb-history",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "unc0ver 越狱工具，支持 iOS 11–14.8，已属历史工具。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "author",
+  "verifyNote": "作者原仓，已停更归档",
+  "iosRange": "iOS 11.0–14.8（以官方说明为准）",
+  "devices": "以官方说明为准",
+  "rootType": "rootful（有根）",
+  "needsPC": "需侧载安装"
+ },
+ {
+  "repo": "Odyssey-Team/Taurine",
+  "category": "jb-history",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "Taurine 越狱工具，支持 iOS 14–14.8.1，已属历史工具。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "author",
+  "verifyNote": "Odyssey 团队原仓，已停更",
+  "iosRange": "iOS 14.0–14.8.1（以官方说明为准）",
+  "devices": "以官方说明为准",
+  "rootType": "rootful（有根）",
+  "needsPC": "需侧载安装"
+ },
+ {
+  "repo": "roothide/Bootstrap",
+  "category": "jb-tool",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "利用 TrollStore 的引导工具，在未越狱设备上运行部分插件。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "author",
+  "verifyNote": "roothide 团队原仓",
+  "iosRange": "以官方说明为准",
+  "devices": "以官方说明为准",
+  "rootType": "roothide（类无根）",
+  "needsPC": "需要 TrollStore"
+ },
+ {
+  "repo": "SerotoninApp/Serotonin",
+  "category": "jb-tool",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "半越狱工具，配合 Bootstrap 在 iOS 16 上运行插件。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "community",
+  "verifyNote": "社区项目，持续维护中",
+  "iosRange": "iOS 16.0–16.6.1（以官方说明为准）",
+  "devices": "以官方说明为准",
+  "rootType": "rootless（无根）",
+  "needsPC": "需要 TrollStore"
+ },
+ {
+  "repo": "Sileo/Sileo",
+  "category": "jb-manager",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "现代越狱包管理器，安装和管理插件源与插件。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "official",
+  "verifyNote": "Sileo 官方仓库",
+  "iosRange": "随越狱环境",
+  "devices": "越狱设备",
+  "rootType": "rootless / rootful",
+  "needsPC": "不需要"
+ },
+ {
+  "repo": "wstyres/Zebra",
+  "category": "jb-manager",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "轻量越狱包管理器，管理插件源和已装插件。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "official",
+  "verifyNote": "Zebra 团队仓库",
+  "iosRange": "随越狱环境",
+  "devices": "越狱设备",
+  "rootType": "rootless / rootful",
+  "needsPC": "不需要"
+ },
+ {
+  "repo": "jjolano/shadow",
+  "category": "jb-tweak",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "隐藏越狱痕迹的插件，让检测越狱的应用正常运行。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "author",
+  "verifyNote": "作者原仓，持续更新",
+  "iosRange": "随越狱环境",
+  "devices": "越狱设备",
+  "rootType": "rootless / rootful",
+  "needsPC": "不需要"
+ },
+ {
+  "repo": "altstoreio/AltStore",
+  "category": "jb-sideload",
+  "platforms": [
+   "ios",
+   "jailbreak",
+   "windows",
+   "macos"
+  ],
+  "zh": "侧载工具，用自己的 Apple ID 给 iPhone 安装 IPA 应用。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "official",
+  "verifyNote": "AltStore 官方仓库",
+  "iosRange": "以官方说明为准",
+  "devices": "iPhone / iPad",
+  "rootType": "不越狱",
+  "needsPC": "需要电脑（AltServer）"
+ },
+ {
+  "repo": "SideStore/SideStore",
+  "category": "jb-sideload",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "在设备上直接侧载 IPA 的工具，无需电脑续签。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "official",
+  "verifyNote": "SideStore 官方仓库",
+  "iosRange": "以官方说明为准",
+  "devices": "iPhone / iPad",
+  "rootType": "不越狱",
+  "needsPC": "首次需电脑，之后设备上续签"
+ },
+ {
+  "repo": "opa334/TrollStore",
+  "category": "jb-sideload",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "利用系统漏洞永久安装 IPA 的工具，应用不过期。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "official",
+  "verifyNote": "作者 opa334 原仓",
+  "iosRange": "iOS 14.0–16.6.1 及 17.0（以官方说明为准）",
+  "devices": "以官方说明为准",
+  "rootType": "不越狱",
+  "needsPC": "视安装方式而定"
+ },
+ {
+  "repo": "LiveContainer/LiveContainer",
+  "category": "jb-sideload",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "在单个应用内运行其他 IPA 的侧载容器工具。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "author",
+  "verifyNote": "作者原仓，星标高",
+  "iosRange": "以官方说明为准",
+  "devices": "iPhone / iPad",
+  "rootType": "不越狱",
+  "needsPC": "需侧载安装"
+ },
+ {
+  "repo": "tihmstar/tsschecker",
+  "category": "jb-signing",
+  "platforms": [
+   "ios",
+   "jailbreak",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "保存设备 SHSH 证书的工具，为将来降级做准备。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "author",
+  "verifyNote": "tihmstar 原仓",
+  "iosRange": "保存当前可签版本证书",
+  "devices": "iPhone / iPad",
+  "rootType": "不越狱",
+  "needsPC": "需要电脑"
+ },
+ {
+  "repo": "airsquared/blobsaver",
+  "category": "jb-signing",
+  "platforms": [
+   "ios",
+   "jailbreak",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "图形界面保存 SHSH 证书工具，自动定时保存。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "author",
+  "verifyNote": "作者原仓",
+  "iosRange": "保存当前可签版本证书",
+  "devices": "iPhone / iPad",
+  "rootType": "不越狱",
+  "needsPC": "需要电脑"
+ },
+ {
+  "repo": "futurerestore/futurerestore",
+  "category": "jb-signing",
+  "platforms": [
+   "ios",
+   "jailbreak",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "用已保存 SHSH 恢复/降级 iOS 的工具，需对应漏洞配合。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "author",
+  "verifyNote": "futurerestore 团队原仓",
+  "iosRange": "以官方说明为准",
+  "devices": "以官方说明为准",
+  "rootType": "不越狱",
+  "needsPC": "需要电脑"
+ },
+ {
+  "repo": "Samgisaninja/SuccessionRestore",
+  "category": "jb-signing",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "在越狱设备上恢复系统到干净状态的工具。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "author",
+  "verifyNote": "作者原仓",
+  "iosRange": "以官方说明为准",
+  "devices": "越狱设备",
+  "rootType": "rootful",
+  "needsPC": "不需要"
+ },
+ {
+  "repo": "straight-tamago/misaka",
+  "category": "jb-tool",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "利用漏洞做系统美化修改的工具，无需完整越狱。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "community",
+  "verifyNote": "社区常用，星标高",
+  "iosRange": "以官方说明为准",
+  "devices": "以官方说明为准",
+  "rootType": "不越狱",
+  "needsPC": "需侧载安装"
+ },
+ {
+  "repo": "Lrdsnow/PureKFD",
+  "category": "jb-tool",
+  "platforms": [
+   "ios",
+   "jailbreak"
+  ],
+  "zh": "基于 KFD 漏洞的系统修改工具，安装美化插件包。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "community",
+  "verifyNote": "社区项目",
+  "iosRange": "以官方说明为准",
+  "devices": "以官方说明为准",
+  "rootType": "不越狱",
+  "needsPC": "需侧载安装"
+ },
+ {
+  "repo": "leminlimez/Nugget",
+  "category": "jb-tool",
+  "platforms": [
+   "ios",
+   "jailbreak",
+   "windows",
+   "macos",
+   "linux"
+  ],
+  "zh": "通过备份修改 iOS 系统设置的工具，如灵动岛和壁纸。",
+  "source": "GitHub",
+  "type": "jailbreak",
+  "verify": "author",
+  "verifyNote": "作者原仓，星标高",
+  "iosRange": "以官方说明为准",
+  "devices": "iPhone / iPad",
+  "rootType": "不越狱",
+  "needsPC": "需要电脑"
  }
 ]

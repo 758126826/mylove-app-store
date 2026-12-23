@@ -3,7 +3,7 @@ const $ = (s) => document.querySelector(s);
 const PLATFORMS = [
   ["all", "全部", "All"], ["android", "安卓", "Android"], ["windows", "Windows", "Windows"],
   ["macos", "macOS", "macOS"], ["linux", "Linux", "Linux"], ["root", "Root模块", "Root Modules"],
-  ["extension", "浏览器扩展", "Extensions"], ["ios", "iOS", "iOS"],
+  ["extension", "浏览器扩展", "Extensions"], ["ios", "iOS", "iOS"], ["jailbreak", "iOS越狱", "iOS Jailbreak"],
 ];
 const PLAT_LABEL = Object.fromEntries(PLATFORMS.map(([id, zh, en]) => [id, { zh, en }]));
 const I18N = {
@@ -23,6 +23,15 @@ const I18N = {
     origDesc: "原文说明", assets: "个安装包", fav: "收藏", reviews: "用户评价", good: "好评", bad: "差评",
     pinnedGood: "置顶好评", pinnedBad: "置顶差评", noReviews: "暂无评价，来写第一条吧。",
     writeReview: "写评价（需 GitHub 登录）", like: "👍 点赞", sourceFilter: "来源", allSources: "全部来源", goStore: "去官方商店下载",
+    verifyFilter: "验证等级", managerFilter: "适用管理器", allLevels: "全部等级", allManagers: "全部管理器",
+    vOfficial: "①官方仓库收录", vAuthor: "②知名作者原仓", vCommunity: "③社区常用", vUnverified: "④未验证",
+    verifyBasis: "验证依据", managers: "适用管理器", iosRange: "支持 iOS", devices: "支持设备",
+    rootType: "有根/无根", needsPC: "是否需要电脑", compat: "兼容说明",
+    moduleRisk: "刷模块有变砖风险：先备份重要数据，确认与机型和系统版本兼容，模块冲突时进安全模式卸载。验证等级只代表来源可信度，不保证在你的设备上没问题。",
+    jbRisk: "越狱有变砖、丢数据和失去保修的风险：先完整备份，iOS 版本与设备不在支持范围内不要试，严格按官方教程操作。",
+    appleHistory: "苹果官方 API 只提供当前版本，不提供历史版本下载。",
+    storeHistory: "历史版本以官方商店为准，本站不提供历史安装包下载。",
+    historyNote: "历史版本来自原作者 Release；原作者删除的版本链接可能失效。",
     storeNote: "该条目来自闭源应用商店精选：本站不托管安装包、不提供历史版本，点击按钮去官方商店下载。",
     reviewNote: "评价与点赞保存在 GitHub Issues，每日同步到本站；点赞最高的好评与差评各置顶一条，新评价点赞超过置顶会自动替换。" },
   en: { title: "My Love App Store", sub: "Curated open-source apps · Full descriptions · Version history · Daily sync",
@@ -41,6 +50,15 @@ const I18N = {
     origDesc: "Original description", assets: "files", fav: "Favorite", reviews: "User reviews", good: "Positive", bad: "Negative",
     pinnedGood: "Top positive", pinnedBad: "Top negative", noReviews: "No reviews yet. Be the first.",
     writeReview: "Write a review (GitHub login)", like: "👍 Like", sourceFilter: "Source", allSources: "All sources", goStore: "Get it on the official store",
+    verifyFilter: "Verification", managerFilter: "Manager", allLevels: "All levels", allManagers: "All managers",
+    vOfficial: "1 Official repo", vAuthor: "2 Known author", vCommunity: "3 Community", vUnverified: "4 Unverified",
+    verifyBasis: "Verification basis", managers: "Managers", iosRange: "iOS support", devices: "Devices",
+    rootType: "Root type", needsPC: "Needs computer", compat: "Compatibility",
+    moduleRisk: "Flashing modules can brick your device: back up first and check device/Android compatibility. Verification level means source trust, not a guarantee for your device.",
+    jbRisk: "Jailbreaking risks bricking, data loss and warranty: back up fully, never try on unsupported iOS/device, follow official guides only.",
+    appleHistory: "Apple's API provides only the current version; no historical downloads.",
+    storeHistory: "Historical versions are up to the official store; this site does not provide old packages.",
+    historyNote: "History comes from author releases; deleted versions may have dead links.",
     storeNote: "Curated entry from a closed app store: this site does not host packages or old versions; use the button to get it from the official store.",
     reviewNote: "Reviews and likes live in GitHub Issues and sync here daily. The most-liked positive and negative reviews are pinned; a review with more likes replaces the pin automatically." },
 };
@@ -48,7 +66,7 @@ let lang = localStorage.getItem("mlas-lang") || "zh";
 let theme = localStorage.getItem("mlas-theme") || "light";
 let favs = new Set(JSON.parse(localStorage.getItem("mlas-favs") || "[]"));
 let items = [], categories = [], generatedAt = "", reviewsData = { apps: {} };
-let state = { platform: "all", category: "all", q: "", sort: "score", onlyOpen: false, onlyFav: false, source: "all" };
+let state = { platform: "all", category: "all", q: "", sort: "score", onlyOpen: false, onlyFav: false, source: "all", verify: "all", manager: "all" };
 
 const t = () => I18N[lang === "en" ? "en" : "zh"];
 const descOf = (it) => (lang === "zh" ? it.zh : (it.en || it.zh));
@@ -73,7 +91,9 @@ function applyChrome() {
   opts[2].textContent = t().updated; opts[3].textContent = t().name;
   $("#onlyOpenLabel").textContent = t().onlyOpen;
   $("#sourceLabel").textContent = t().sourceFilter;
-  renderSourceFilter();
+  $("#verifyLabel").textContent = t().verifyFilter;
+  $("#managerLabel").textContent = t().managerFilter;
+  renderSourceFilter(); renderVerifyFilter(); renderManagerFilter();
   $("#onlyFavLabel").textContent = t().onlyFav;
   $("#empty").textContent = t().empty;
   $("#footNote").textContent = t().foot;
@@ -104,6 +124,8 @@ function filtered() {
     (state.category === "all" || i.category === state.category) &&
     (!state.onlyOpen || i.openSource) &&
     (state.source === "all" || i.source === state.source) &&
+    (state.verify === "all" || (i.verify || "unverified") === state.verify) &&
+    (state.manager === "all" || (i.managers || []).includes(state.manager)) &&
     (!state.onlyFav || favs.has(i.id)) &&
     (!q || [i.name, i.fullName, i.author, i.zh, i.en, ...(i.topics || [])].join(" ").toLowerCase().includes(q)));
   const by = { score: (a, b) => score(b) - score(a), stars: (a, b) => b.stars - a.stars,
@@ -124,6 +146,7 @@ function card(it) {
     <div class="tags">
       ${cat ? `<span class="tag">${esc(catLabel(cat))}</span>` : ""}
       ${it.platforms.map((p) => `<span class="tag plat">${esc(platLabel(p))}</span>`).join("")}
+      ${it.verify ? `<span class="tag">${esc(verifyLabel(it.verify))}</span>` : ""}
       <span class="tag plat">${it.openSource ? t().openSource : t().freeware}${it.license ? " · " + esc(it.license) : ""}</span>
     </div>
     <div class="meta">
@@ -169,7 +192,16 @@ function openDetail(id) {
   const it = items.find((i) => i.id === id);
   if (!it) return;
   const cat = categories.find((c) => c.id === it.category);
-  const kv = [
+  const extraKv = [
+    it.verify ? [t().verifyBasis, verifyLabel(it.verify) + (it.verifyNote ? " · " + it.verifyNote : "")] : null,
+    it.managers ? [t().managers, it.managers.join(" / ")] : null,
+    it.compat ? [t().compat, it.compat] : null,
+    it.iosRange ? [t().iosRange, it.iosRange] : null,
+    it.devices ? [t().devices, it.devices] : null,
+    it.rootType ? [t().rootType, it.rootType] : null,
+    it.needsPC ? [t().needsPC, it.needsPC] : null,
+  ].filter(Boolean);
+  const kv = [...extraKv,
     [t().version, it.version], [t().updatedAt, it.updatedAt],
     [t().license, it.license || t().noLicense], [t().source, it.source],
     [t().author, it.author], ["★ / ⑂", `${it.stars.toLocaleString()} / ${it.forks.toLocaleString()}`],
@@ -205,7 +237,9 @@ function openDetail(id) {
       <button class="btn ghost" id="drawerCopy">${t().copy}</button>
     </div>
     ${installCmds(it) ? `<h4>${t().install}</h4>${installCmds(it)}` : ""}
-    ${it.storeEntry ? `<p class="risk">${t().storeNote}</p>` : `<h4>${t().history}</h4>${history}`}
+    ${it.storeEntry ? `<p class="risk">${t().storeNote}<br>${it.source === "苹果 App Store" ? t().appleHistory : t().storeHistory}</p>` : `<h4>${t().history}</h4><p class="review-note">${t().historyNote}</p>${history}`}
+    ${it.type === "module" ? `<p class="risk">⚠️ ${t().moduleRisk}</p>` : ""}
+    ${it.type === "jailbreak" ? `<p class="risk">⚠️ ${t().jbRisk}</p>` : ""}
     <h4>${t().reviews}</h4><div id="reviewBox">${reviewHtml(it)}</div>
     <p class="risk">${t().risk}</p>`;
   $("#drawerWrap").hidden = false;
@@ -228,6 +262,8 @@ $("#themeBtn").onclick = () => {
 };
 $("#search").oninput = (e) => { state.q = e.target.value; render(); };
 $("#sort").onchange = (e) => { state.sort = e.target.value; render(); };
+$("#verifyFilter").onchange = (e) => { state.verify = e.target.value; render(); };
+$("#managerFilter").onchange = (e) => { state.manager = e.target.value; render(); };
 $("#sourceFilter").onchange = (e) => { state.source = e.target.value; render(); };
 $("#onlyOpen").onchange = (e) => { state.onlyOpen = e.target.checked; render(); };
 $("#onlyFav").onchange = (e) => { state.onlyFav = e.target.checked; render(); };
@@ -294,4 +330,29 @@ function renderSourceFilter() {
       .map(([src, n]) => `<option value="${esc(src)}">${esc(src)} (${n})</option>`).join("");
   sel.value = counts[cur] ? cur : "all";
   state.source = sel.value;
+}
+
+const VERIFY_LEVELS = ["official", "author", "community", "unverified"];
+function verifyLabel(v) {
+  return { official: t().vOfficial, author: t().vAuthor, community: t().vCommunity, unverified: t().vUnverified }[v] || v;
+}
+function renderVerifyFilter() {
+  const sel = $("#verifyFilter");
+  const counts = {};
+  items.forEach((i) => { const v = i.verify || "unverified"; counts[v] = (counts[v] || 0) + 1; });
+  sel.innerHTML = `<option value="all">${t().allLevels} (${items.length})</option>` +
+    VERIFY_LEVELS.filter((v) => counts[v]).map((v) => `<option value="${v}">${verifyLabel(v)} (${counts[v]})</option>`).join("");
+  sel.value = counts[state.verify] ? state.verify : "all";
+  state.verify = sel.value;
+}
+function renderManagerFilter() {
+  const sel = $("#managerFilter");
+  const counts = {};
+  items.forEach((i) => (i.managers || []).forEach((m) => counts[m] = (counts[m] || 0) + 1));
+  const total = items.filter((i) => (i.managers || []).length).length;
+  sel.innerHTML = `<option value="all">${t().allManagers} (${total})</option>` +
+    Object.entries(counts).sort((a, b) => b[1] - a[1])
+      .map(([m, n]) => `<option value="${esc(m)}">${esc(m)} (${n})</option>`).join("");
+  sel.value = counts[state.manager] ? state.manager : "all";
+  state.manager = sel.value;
 }
