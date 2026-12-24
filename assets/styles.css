@@ -1057,3 +1057,124 @@ html[data-theme="dark"] .cat-ico,html[data-theme="dark"] .avatar.initial,html[da
   .collection b{font-size:13.5px}
   .collection small{font-size:11px}
 }
+
+/* ===== 干净键帽（Young 定）：砍掉边缘反光/倒角内环/镜面弧光/底部反光 =====
+   只留三件：饱和渐变面 + 顶部一道柔和高光 + 底部同色厚边底座与柔和投影。
+   图形白色轻投影。按下下沉、放大尺寸、无黑边保留。克制，像真键帽照片。 */
+.btn-ico::before,.util-ico::before,.col-ico::before,.cat-ico::before,
+.avatar.initial::before,.logo::before,
+.btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,
+.avatar.initial::after,.logo::after{display:none!important;content:none!important}
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.logo,.search-box>svg,
+.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico,
+.boards .btn-ico,.isr-tiles .btn-ico,.fav .btn-ico{
+  border:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),
+             inset 0 -4px 0 rgba(0,0,0,.22),
+             0 4px 0 rgba(0,0,0,.16),
+             0 8px 14px rgba(0,0,0,.14)}
+.btn-ico{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),
+             inset 0 -3px 0 rgba(0,0,0,.22),
+             0 3px 0 rgba(0,0,0,.15),
+             0 6px 10px rgba(0,0,0,.13)}
+.btn-ico svg,.util-ico svg,.col-ico svg,.cat-ico svg,.avatar.initial svg{
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+/* 按下下沉：底座变薄、投影收缩 */
+button:active .btn-ico,button:active .util-ico,button:active .col-ico,
+button:active .cat-ico,.top-actions .icon-btn:active .btn-ico,
+.drawer .close:active .btn-ico,.fav:active .btn-ico{
+  transform:translateY(3px);filter:brightness(.97);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),
+             inset 0 -1.5px 0 rgba(0,0,0,.24),
+             0 1px 0 rgba(0,0,0,.16),
+             0 3px 6px rgba(0,0,0,.13)}
+.util-tile:active .util-ico,.collection:active .col-ico,.cat-tile:active .cat-ico{transform:none}
+/* 白色键帽按钮/卡片同步克制：淡环+粉灰底座+柔影，无多层光影 */
+.util-tile,.collection,.cat-tile,.chip,.filter-btn,.col-more,.load-more,.cat-more,
+.card,.own-card,.seg,.boards,.search-box,.filter-panel,.review-bar,.rel,.review,.icon-style-row{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),
+             inset 0 -3px 0 rgba(194,24,91,.08),
+             0 4px 0 rgba(216,164,182,.45),
+             0 8px 14px rgba(194,24,91,.08)}
+.card-actions .btn,.d-actions .btn{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),
+             inset 0 -4px 0 rgba(0,0,0,.22),
+             0 4px 0 rgba(120,10,55,.35),
+             0 8px 14px rgba(194,24,91,.20)}
+.card-actions .btn.ghost,.seg button,.boards button,.d-tabs button{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),
+             inset 0 -3px 0 rgba(194,24,91,.08),
+             0 3px 0 rgba(216,164,182,.45),
+             0 6px 10px rgba(194,24,91,.08)}
+.util-tile:active,.collection:active,.cat-tile:active,.chip:active,.filter-btn:active,
+.col-more:active,.load-more:active,.cat-more:active,.card-actions .btn:active,
+.d-actions .btn:active,.icon-style-row:active,.seg button:active,.boards button:active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+             inset 0 -1.5px 0 rgba(0,0,0,.12),
+             0 1px 0 rgba(216,164,182,.5),
+             0 3px 6px rgba(194,24,91,.08)}
+/* 深色：同样的干净三件，投影沉一点 */
+html[data-theme="dark"] .btn-ico,html[data-theme="dark"] .util-ico,html[data-theme="dark"] .col-ico,
+html[data-theme="dark"] .cat-ico,html[data-theme="dark"] .avatar.initial,html[data-theme="dark"] .logo{
+  border:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),
+             inset 0 -4px 0 rgba(0,0,0,.38),
+             0 4px 0 rgba(0,0,0,.45),
+             0 8px 14px rgba(0,0,0,.40)}
+html[data-theme="dark"] .util-tile,html[data-theme="dark"] .collection,html[data-theme="dark"] .cat-tile,
+html[data-theme="dark"] .chip,html[data-theme="dark"] .filter-btn,html[data-theme="dark"] .col-more,
+html[data-theme="dark"] .card,html[data-theme="dark"] .seg,html[data-theme="dark"] .boards,
+html[data-theme="dark"] .search-box,html[data-theme="dark"] .icon-style-row{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),
+             inset 0 -3px 0 rgba(0,0,0,.30),
+             0 4px 0 rgba(0,0,0,.45),
+             0 8px 14px rgba(0,0,0,.40)}
+
+/* ===== 真丝质感（Young 定）：细密斜纹织纹 + 柔和宽幅光泽带 =====
+   真丝特征：经纬细纹、光泽随角度流动的宽幅明暗带、各向异性高光（沿织纹方向拉长）。
+   克制真实：纹理极细低对比，光泽带柔和无白边，不要塑料不要边缘反光。 */
+.btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,
+.avatar.initial::after,.logo::after,
+.card-actions .btn::after,.d-actions .btn::after{
+  content:""!important;display:block!important;position:absolute;inset:0;
+  border-radius:inherit;pointer-events:none;z-index:2;
+  background:
+    /* 真丝光泽带：宽幅柔和明暗流动，斜向 */
+    linear-gradient(115deg,transparent 18%,rgba(255,255,255,.16) 38%,rgba(255,255,255,.30) 50%,rgba(255,255,255,.14) 62%,transparent 82%),
+    /* 经线细纹 */
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
+    /* 纬线细纹（与经线交叉成织纹） */
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px)}
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.logo,
+.card-actions .btn,.d-actions .btn{position:relative;overflow:hidden;isolation:isolate}
+.btn-ico svg,.util-ico svg,.col-ico svg,.cat-ico svg,.avatar.initial svg{position:relative;z-index:1}
+/* 按下时光泽带微移，像真丝受压光泽变化 */
+button:active .btn-ico::after,button:active .util-ico::after,
+button:active .col-ico::after,button:active .cat-ico::after{
+  background:
+    linear-gradient(115deg,transparent 26%,rgba(255,255,255,.13) 45%,rgba(255,255,255,.24) 56%,rgba(255,255,255,.11) 68%,transparent 88%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px)}
+/* 深色：真丝光泽略收 */
+html[data-theme="dark"] .btn-ico::after,html[data-theme="dark"] .util-ico::after,
+html[data-theme="dark"] .col-ico::after,html[data-theme="dark"] .cat-ico::after,
+html[data-theme="dark"] .avatar.initial::after,html[data-theme="dark"] .logo::after{
+  background:
+    linear-gradient(115deg,transparent 18%,rgba(255,255,255,.11) 38%,rgba(255,255,255,.20) 50%,rgba(255,255,255,.09) 62%,transparent 82%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px)}
+
+/* ===== 真实纹理（Young 更正）：取消真丝斜纹，改实体键帽表面质感 =====
+   细微噪点颗粒（SVG 分形噪点，极低透明）+ 自然光影过渡（上亮下深柔和）。
+   克制不塑料，无边缘反光。 */
+.btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,
+.avatar.initial::after,.logo::after,
+.card-actions .btn::after,.d-actions .btn::after{
+  content:""!important;display:block!important;position:absolute;inset:0;
+  border-radius:inherit;pointer-events:none;z-index:2;opacity:.5;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E")}
+button:active .btn-ico::after,button:active .util-ico::after,
+button:active .col-ico::after,button:active .cat-ico::after{opacity:.42}
+html[data-theme="dark"] .btn-ico::after,html[data-theme="dark"] .util-ico::after,
+html[data-theme="dark"] .col-ico::after,html[data-theme="dark"] .cat-ico::after,
+html[data-theme="dark"] .avatar.initial::after,html[data-theme="dark"] .logo::after{opacity:.38}
