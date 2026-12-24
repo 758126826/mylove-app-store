@@ -1,1 +1,664 @@
-{"checkedAt":"","total":0,"okCount":0,"failCount":0,"links":{},"failed":{},"note":"Actions批量核实后填充"}
+{
+ "checkedAt": "2026-12-24T09:38:49.490230+00:00",
+ "total": 93,
+ "okCount": 2,
+ "failCount": 91,
+ "links": {
+  "微信": {
+   "package": "com.tencent.mm",
+   "name": "微信",
+   "url": "https://dldir1v6.qq.com/weixin/android/weixin8034android2340_1.apk",
+   "size": 230383783,
+   "contentType": "application/vnd.android.package-archive",
+   "officialPage": "https://weixin.qq.com/"
+  },
+  "招商银行": {
+   "package": "cmb.pb",
+   "name": "招商银行",
+   "url": "https://download.cc.cmbimg.com/client/cmblife_website.apk",
+   "size": 125828721,
+   "contentType": "application/vnd.android.package-archive",
+   "officialPage": "https://www.cmbchina.com/"
+  }
+ },
+ "failed": {
+  "QQ": {
+   "package": "com.tencent.mobileqq",
+   "name": "QQ",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://im.qq.com/index/"
+  },
+  "支付宝": {
+   "package": "com.eg.android.AlipayGphone",
+   "name": "支付宝",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://mobile.alipay.com/index.htm"
+  },
+  "抖音": {
+   "package": "com.ss.android.ugc.aweme",
+   "name": "抖音",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.douyin.com/"
+  },
+  "快手": {
+   "package": "com.smile.gifmaker",
+   "name": "快手",
+   "failed": true,
+   "reason": "官网抓取失败:URLError",
+   "officialPage": "https://www.kuaishou.com/"
+  },
+  "哔哩哔哩": {
+   "package": "tv.danmaku.bili",
+   "name": "哔哩哔哩",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.bilibili.com/"
+  },
+  "美团": {
+   "package": "com.sankuai.meituan",
+   "name": "美团",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.meituan.com/"
+  },
+  "高德地图": {
+   "package": "com.autonavi.minimap",
+   "name": "高德地图",
+   "failed": true,
+   "reason": "官网抓取失败:URLError",
+   "officialPage": "https://mobile.amap.com/"
+  },
+  "百度地图": {
+   "package": "com.baidu.BaiduMap",
+   "name": "百度地图",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://map.baidu.com/"
+  },
+  "铁路12306": {
+   "package": "com.MobileTicket",
+   "name": "铁路12306",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.12306.cn/index/"
+  },
+  "12306": {
+   "package": "com.MobileTicket",
+   "name": "12306",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.12306.cn/index/"
+  },
+  "原神": {
+   "package": "com.miHoYo.Yuanshen",
+   "name": "原神",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://ys.mihoyo.com/"
+  },
+  "和平精英": {
+   "package": "com.tencent.tmgp.pubgmhd",
+   "name": "和平精英",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://gp.qq.com/"
+  },
+  "UC浏览器": {
+   "package": "com.UCMobile",
+   "name": "UC浏览器",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.uc.cn/"
+  },
+  "剪映": {
+   "package": "com.lemon.lv",
+   "name": "剪映",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.capcut.cn/"
+  },
+  "醒图": {
+   "package": "com.xt.retouch",
+   "name": "醒图",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.xingtu.cn/"
+  },
+  "美图秀秀": {
+   "package": "com.mt.mtxx.mtxx",
+   "name": "美图秀秀",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://xiuxiu.meitu.com/"
+  },
+  "云闪付": {
+   "package": "com.unionpay",
+   "name": "云闪付",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.unionpay.com/"
+  },
+  "学习强国": {
+   "package": "cn.xuexi.android",
+   "name": "学习强国",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.xuexi.cn/"
+  },
+  "有道词典": {
+   "package": "com.youdao.dict",
+   "name": "有道词典",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://cidian.youdao.com/"
+  },
+  "百词斩": {
+   "package": "com.jiongji.andriod.card",
+   "name": "百词斩",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.baicizhan.com/"
+  },
+  "Keep": {
+   "package": "com.gotokeep.keep",
+   "name": "Keep",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.gotokeep.com/"
+  },
+  "微信读书": {
+   "package": "com.tencent.weread",
+   "name": "微信读书",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://weread.qq.com/"
+  },
+  "番茄小说": {
+   "package": "com.dragon.read",
+   "name": "番茄小说",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://fanqienovel.com/"
+  },
+  "喜马拉雅": {
+   "package": "com.ximalaya.ting.android",
+   "name": "喜马拉雅",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.ximalaya.com/"
+  },
+  "斗鱼": {
+   "package": "air.tv.douyu.android",
+   "name": "斗鱼",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.douyu.com/"
+  },
+  "虎牙直播": {
+   "package": "com.duowan.kiwi",
+   "name": "虎牙直播",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.huya.com/"
+  },
+  "得物": {
+   "package": "com.shizhuang.duapp",
+   "name": "得物",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.dewu.com/"
+  },
+  "唯品会": {
+   "package": "com.achievo.vipshop",
+   "name": "唯品会",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.vip.com/"
+  },
+  "苏宁易购": {
+   "package": "com.suning.mobile.ebuy",
+   "name": "苏宁易购",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.suning.com/"
+  },
+  "转转": {
+   "package": "com.wuba.zhuanzhuan",
+   "name": "转转",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.zhuanzhuan.com/"
+  },
+  "58同城": {
+   "package": "com.wuba",
+   "name": "58同城",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.58.com/"
+  },
+  "BOSS直聘": {
+   "package": "com.hpbr.bosszhipin",
+   "name": "BOSS直聘",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.zhipin.com/"
+  },
+  "豆瓣": {
+   "package": "com.douban.frodo",
+   "name": "豆瓣",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.douban.com/"
+  },
+  "大众点评": {
+   "package": "com.dianping.v1",
+   "name": "大众点评",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.dianping.com/"
+  },
+  "哈啰": {
+   "package": "com.jingyao.easybike",
+   "name": "哈啰",
+   "failed": true,
+   "reason": "官网抓取失败:URLError",
+   "officialPage": "https://www.hellobike.com/"
+  },
+  "菜鸟": {
+   "package": "com.cainiao.wireless",
+   "name": "菜鸟",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.cainiao.com/"
+  },
+  "芒果TV": {
+   "package": "com.hunantv.imgo.activity",
+   "name": "芒果TV",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.mgtv.com/"
+  },
+  "咪咕视频": {
+   "package": "com.cmvideo.miguvideo",
+   "name": "咪咕视频",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.miguvideo.com/"
+  },
+  "央视频": {
+   "package": "cn.cntv.yangshipin.app.androidp",
+   "name": "央视频",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.yangshipin.cn/"
+  },
+  "学习通": {
+   "package": "com.chaoxing.mobile",
+   "name": "学习通",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.chaoxing.com/"
+  },
+  "全民K歌": {
+   "package": "com.tencent.karaoke",
+   "name": "全民K歌",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://kg.qq.com/"
+  },
+  "汽水音乐": {
+   "package": "com.luna.music",
+   "name": "汽水音乐",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.qishui.com/"
+  },
+  "Telegram": {
+   "package": "org.telegram.messenger",
+   "name": "Telegram",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://telegram.org/android"
+  },
+  "Firefox": {
+   "package": "org.mozilla.firefox",
+   "name": "Firefox",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.mozilla.org/zh-CN/firefox/android/"
+  },
+  "Zoom": {
+   "package": "us.zoom.videomeetings",
+   "name": "Zoom",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://zoom.us/download"
+  },
+  "Notion": {
+   "package": "notion.id",
+   "name": "Notion",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.notion.com/desktop"
+  },
+  "崩坏：星穹铁道": {
+   "package": "com.miHoYo.hkrpg",
+   "name": "崩坏：星穹铁道",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://sr.mihoyo.com/"
+  },
+  "明日方舟": {
+   "package": "com.hypergryph.arknights",
+   "name": "明日方舟",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://ak.hypergryph.com/"
+  },
+  "百度网盘": {
+   "package": "com.baidu.netdisk",
+   "name": "百度网盘",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://pan.baidu.com/"
+  },
+  "微博": {
+   "package": "com.sina.weibo",
+   "name": "微博",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://weibo.com/"
+  },
+  "小红书": {
+   "package": "com.xingin.xhs",
+   "name": "小红书",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.xiaohongshu.com/"
+  },
+  "淘宝": {
+   "package": "com.taobao.taobao",
+   "name": "淘宝",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.taobao.com/"
+  },
+  "京东": {
+   "package": "com.jingdong.app.mall",
+   "name": "京东",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.jd.com/"
+  },
+  "拼多多": {
+   "package": "com.xunmeng.pinduoduo",
+   "name": "拼多多",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.pinduoduo.com/"
+  },
+  "饿了么": {
+   "package": "me.ele",
+   "name": "饿了么",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.ele.me/"
+  },
+  "网易云音乐": {
+   "package": "com.netease.cloudmusic",
+   "name": "网易云音乐",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://music.163.com/"
+  },
+  "QQ音乐": {
+   "package": "com.tencent.qqmusic",
+   "name": "QQ音乐",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://y.qq.com/"
+  },
+  "知乎": {
+   "package": "com.zhihu.android",
+   "name": "知乎",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.zhihu.com/"
+  },
+  "今日头条": {
+   "package": "com.ss.android.article.news",
+   "name": "今日头条",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.toutiao.com/"
+  },
+  "钉钉": {
+   "package": "com.alibaba.android.rimet",
+   "name": "钉钉",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.dingtalk.com/"
+  },
+  "飞书": {
+   "package": "com.ss.android.lark",
+   "name": "飞书",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.feishu.cn/"
+  },
+  "WPS Office": {
+   "package": "cn.wps.moffice_eng",
+   "name": "WPS Office",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.wps.cn/"
+  },
+  "腾讯视频": {
+   "package": "com.tencent.qqlive",
+   "name": "腾讯视频",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://v.qq.com/"
+  },
+  "爱奇艺": {
+   "package": "com.qiyi.video",
+   "name": "爱奇艺",
+   "failed": true,
+   "reason": "直链核实未通过",
+   "officialPage": "https://www.iqiyi.com/"
+  },
+  "优酷": {
+   "package": "com.youku.phone",
+   "name": "优酷",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.youku.com/"
+  },
+  "携程": {
+   "package": "ctrip.android.view",
+   "name": "携程",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.ctrip.com/"
+  },
+  "携程旅行": {
+   "package": "ctrip.android.view",
+   "name": "携程旅行",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.ctrip.com/"
+  },
+  "滴滴出行": {
+   "package": "com.sdu.didi.psnger",
+   "name": "滴滴出行",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.didiglobal.com/"
+  },
+  "闲鱼": {
+   "package": "com.taobao.idlefish",
+   "name": "闲鱼",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.goofish.com/"
+  },
+  "王者荣耀": {
+   "package": "com.tencent.tmgp.sgame",
+   "name": "王者荣耀",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://pvp.qq.com/"
+  },
+  "夸克": {
+   "package": "com.quark.browser",
+   "name": "夸克",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.quark.cn/"
+  },
+  "中国工商银行": {
+   "package": "com.icbc",
+   "name": "中国工商银行",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.icbc.com.cn/"
+  },
+  "建设银行": {
+   "package": "com.chinamworld.main",
+   "name": "建设银行",
+   "failed": true,
+   "reason": "官网抓取失败:URLError",
+   "officialPage": "https://www.ccb.com/"
+  },
+  "美团外卖": {
+   "package": "com.sankuai.meituan.takeoutnew",
+   "name": "美团外卖",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.meituan.com/"
+  },
+  "蛋仔派对": {
+   "package": "com.netease.party",
+   "name": "蛋仔派对",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://party.163.com/"
+  },
+  "金铲铲之战": {
+   "package": "com.tencent.jkchess",
+   "name": "金铲铲之战",
+   "failed": true,
+   "reason": "官网抓取失败:URLError",
+   "officialPage": "https://jcc.qq.com/"
+  },
+  "中国大学MOOC": {
+   "package": "com.netease.edu.ucmooc",
+   "name": "中国大学MOOC",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.icourse163.org/"
+  },
+  "Canva可画": {
+   "package": "cn.canva.editor",
+   "name": "Canva可画",
+   "failed": true,
+   "reason": "官网抓取失败:HTTPError",
+   "officialPage": "https://www.canva.cn/"
+  },
+  "WhatsApp": {
+   "package": "com.whatsapp",
+   "name": "WhatsApp",
+   "failed": true,
+   "reason": "官网抓取失败:HTTPError",
+   "officialPage": "https://www.whatsapp.com/android"
+  },
+  "Spotify": {
+   "package": "com.spotify.music",
+   "name": "Spotify",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.spotify.com/download/android/"
+  },
+  "Chrome": {
+   "package": "com.android.chrome",
+   "name": "Chrome",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.google.com/chrome/"
+  },
+  "YouTube": {
+   "package": "com.google.android.youtube",
+   "name": "YouTube",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.youtube.com/"
+  },
+  "Instagram": {
+   "package": "com.instagram.android",
+   "name": "Instagram",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.instagram.com/"
+  },
+  "X": {
+   "package": "com.twitter.android",
+   "name": "X",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://x.com/"
+  },
+  "Gmail": {
+   "package": "com.google.android.gm",
+   "name": "Gmail",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://mail.google.com/"
+  },
+  "Google Maps": {
+   "package": "com.google.android.apps.maps",
+   "name": "Google Maps",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.google.com/maps"
+  },
+  "Netflix": {
+   "package": "com.netflix.mediaclient",
+   "name": "Netflix",
+   "failed": true,
+   "reason": "官网抓取失败:IncompleteRead",
+   "officialPage": "https://www.netflix.com/"
+  },
+  "ChatGPT": {
+   "package": "com.openai.chatgpt",
+   "name": "ChatGPT",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://chatgpt.com/"
+  },
+  "Microsoft Word": {
+   "package": "com.microsoft.office.word",
+   "name": "Microsoft Word",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.microsoft.com/zh-cn/microsoft-365/word"
+  },
+  "Microsoft Excel": {
+   "package": "com.microsoft.office.excel",
+   "name": "Microsoft Excel",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.microsoft.com/zh-cn/microsoft-365/excel"
+  },
+  "手机淘宝特价版": {
+   "package": "com.taobao.litetao",
+   "name": "手机淘宝特价版",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.taobao.com/"
+  }
+ },
+ "note": "开发者官网官方APK直链，HEAD核实可下载；核实不到的保留官方商店链接。iOS为苹果系统限制，只能App Store。"
+}
