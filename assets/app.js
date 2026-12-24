@@ -39,77 +39,104 @@ const P = {
   bolt: '<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>',
   grid: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   unlock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.8-1.3"/>',
+  filter: '<path d="M4 5h16l-6.2 7.2V19l-3.6 2v-8.8z"/>',
+  copy: '<rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+  qr: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20 17v3h-3"/>',
+  share: '<circle cx="6" cy="12" r="2.6"/><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="m8.4 10.8 6.8-4M8.4 13.2l6.8 4"/>',
+  flag: '<path d="M5 21V4"/><path d="M5 4h13l-2.6 4L18 12H5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 3H4.4z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+  moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/>',
+  half: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="#fff" stroke="none"/>',
+  type: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+  upload: '<path d="M12 15V4m0 0 4 4m-4-4-4 4"/><path d="M4 19h16"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  x: '<path d="m6 6 12 12M18 6 6 18"/>',
+  star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  flame: '<path d="M12 3c1 3.5 5 5.4 5 9.5a5 5 0 0 1-10 0c0-2 1-3.6 2.2-5 .4 1.2 1.1 2 2.1 2.4C11 7.6 11.3 5.2 12 3z"/>',
+  phone: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 18h3"/>',
+  monitor: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',
+  puzzle: '<path d="M10 4a2 2 0 1 1 4 0h6v6a2 2 0 1 0 0 4v6h-6a2 2 0 1 0-4 0H4v-6a2 2 0 1 0 0-4V4z"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
 };
 const CAT_STYLE = {
-  "ai": ["#c9b8f2", "#8e6fd8", "spark"],
-  "chat": ["#a8dfc5", "#4da97c", "chat"],
-  "video": ["#f6b8c9", "#d96a8c", "play"],
-  "photo": ["#f8cf9f", "#dd9a4e", "camera"],
-  "editing": ["#d3bdf2", "#9a76d6", "scissors"],
-  "office": ["#aecdf2", "#6495d6", "doc"],
-  "notes": ["#f6dd9a", "#d9ae3e", "note"],
-  "browser": ["#a9dcf2", "#4ea3c9", "globe"],
-  "download": ["#b3dfb5", "#63a866", "download"],
-  "files": ["#f8cf9f", "#dd9a4e", "folder"],
-  "system": ["#c3ced4", "#7d939e", "gear"],
-  "security": ["#a5dcd2", "#4d9c8c", "shield"],
-  "network": ["#bcc4ea", "#7583c4", "network"],
-  "dev": ["#a9dde6", "#4ea3b3", "code"],
-  "database": ["#dcb8e6", "#a86bb8", "db"],
-  "games": ["#f6b8c9", "#d96a8c", "game"],
-  "music": ["#f8c3a5", "#dd8a5a", "music"],
-  "reading": ["#d8c3b8", "#a07a68", "book"],
-  "education": ["#b8dfb8", "#6aa86a", "edu"],
-  "health": ["#f6c3d4", "#d97a9c", "heart"],
-  "life": ["#f6e29a", "#d9b83e", "home"],
-  "theme": ["#e3c3ec", "#b07cc4", "palette"],
-  "backup": ["#aecdf2", "#6495d6", "sync"],
-  "remote": ["#c9b8e6", "#8e76c4", "remote"],
-  "vm": ["#a9dcf2", "#4ea3c9", "box"],
-  "root": ["#f2b3b3", "#c46a6a", "wrench"],
-  "adblock": ["#b3dfb5", "#63a866", "ban"],
-  "automation": ["#f8d9a5", "#ddaa4e", "bolt"],
-  "other": ["#ccd6da", "#8a9ba3", "grid"],
-  "jb-tool": ["#f6c3d4", "#d97a9c", "unlock"],
-  "jb-manager": ["#dcb8e6", "#a86bb8", "layers"],
-  "jb-repo": ["#c9b8e6", "#8e76c4", "db"],
-  "jb-tweak": ["#f6b8c9", "#d96a8c", "spark"],
-  "jb-sideload": ["#aecdf2", "#6495d6", "download"],
-  "jb-signing": ["#a5dcd2", "#4d9c8c", "shield"],
-  "jb-history": ["#d8c3b8", "#a07a68", "book"],
-  "kernel-samsung-galaxy-s23-ultra": ["#aecdf2", "#6495d6", "bolt"],
-  "cli": ["#b8d8c9", "#63967d", "code"],
-  "selfhost": ["#f6cfb8", "#d99668", "home"],
-  "ai-model": ["#c9b8f2", "#8e6fd8", "spark"],
-  "font": ["#f2d3b3", "#c49a63", "note"],
-  "iconpack": ["#f6c3d4", "#d97a9c", "palette"],
-  "userscript": ["#f6dd9a", "#d9ae3e", "code"],
-  "plugin": ["#bcc4ea", "#7583c4", "layers"],
-  "bot": ["#a9dde6", "#4ea3b3", "chat"],
-  "script": ["#c3d8b8", "#7d9c63", "bolt"],
-  "config": ["#d8c3b8", "#a07a68", "gear"],
-  "awesome": ["#f6e29a", "#d9b83e", "book"],
-  "rom": ["#f2b3b3", "#c46a6a", "layers"],
-  "recovery": ["#f8c3a5", "#dd8a5a", "shield"],
-  "library": ["#aecdf2", "#6495d6", "db"],
-  "dataset": ["#a5dcd2", "#4d9c8c", "db"],
-  "smarthome": ["#b3dfb5", "#63a866", "home"],
-  "shizuku": ["#a9dcf2", "#4ea3c9", "bolt"],
-  "game-classic": ["#f6b8c9", "#d96a8c", "game"],
-  "game-indie": ["#f6b8c9", "#d96a8c", "game"],
-  "game-board": ["#f6b8c9", "#d96a8c", "game"],
-  "game-shooter": ["#f6b8c9", "#d96a8c", "game"],
-  "game-rpg": ["#f6b8c9", "#d96a8c", "game"],
-  "game-strategy": ["#f6b8c9", "#d96a8c", "game"],
-  "game-action": ["#f6b8c9", "#d96a8c", "game"],
-  "game-casual": ["#f6b8c9", "#d96a8c", "game"],
+  "ai": ["#c4b5fd", "#7c3aed", "spark"],
+  "chat": ["#86efac", "#16a34a", "chat"],
+  "video": ["#f9a8c9", "#e75480", "play"],
+  "photo": ["#ff9a3d", "#e65100", "camera"],
+  "editing": ["#c4b5fd", "#7c3aed", "scissors"],
+  "office": ["#7dd3fc", "#1e88e5", "doc"],
+  "notes": ["#fcd34d", "#d97706", "note"],
+  "browser": ["#7dd3fc", "#0284c7", "globe"],
+  "download": ["#86efac", "#16a34a", "download"],
+  "files": ["#ff9a3d", "#e65100", "folder"],
+  "system": ["#a5b4fc", "#6366f1", "gear"],
+  "security": ["#5eead4", "#0d9488", "shield"],
+  "network": ["#a5b4fc", "#6366f1", "network"],
+  "dev": ["#67e8f9", "#0891b2", "code"],
+  "database": ["#e9d5ff", "#9333ea", "db"],
+  "games": ["#f9a8c9", "#e75480", "game"],
+  "music": ["#fdba74", "#ea580c", "music"],
+  "reading": ["#fcd34d", "#b45309", "book"],
+  "education": ["#86efac", "#15803d", "edu"],
+  "health": ["#f9a8c9", "#db2777", "heart"],
+  "life": ["#fde68a", "#ca8a04", "home"],
+  "theme": ["#e9d5ff", "#9333ea", "palette"],
+  "backup": ["#7dd3fc", "#1e88e5", "sync"],
+  "remote": ["#c4b5fd", "#7c3aed", "remote"],
+  "vm": ["#7dd3fc", "#0284c7", "box"],
+  "root": ["#fca5a5", "#dc2626", "wrench"],
+  "adblock": ["#86efac", "#16a34a", "ban"],
+  "automation": ["#fcd34d", "#d97706", "bolt"],
+  "other": ["#a5b4fc", "#6366f1", "grid"],
+  "jb-tool": ["#f9a8c9", "#db2777", "unlock"],
+  "jb-manager": ["#e9d5ff", "#9333ea", "layers"],
+  "jb-repo": ["#c4b5fd", "#7c3aed", "db"],
+  "jb-tweak": ["#f9a8c9", "#e75480", "spark"],
+  "jb-sideload": ["#7dd3fc", "#1e88e5", "download"],
+  "jb-signing": ["#5eead4", "#0d9488", "shield"],
+  "jb-history": ["#fcd34d", "#b45309", "book"],
+  "kernel-samsung-galaxy-s23-ultra": ["#7dd3fc", "#1e88e5", "bolt"],
+  "cli": ["#5eead4", "#0f766e", "code"],
+  "selfhost": ["#fdba74", "#ea580c", "home"],
+  "ai-model": ["#c4b5fd", "#7c3aed", "spark"],
+  "font": ["#fcd34d", "#b45309", "note"],
+  "iconpack": ["#f9a8c9", "#db2777", "palette"],
+  "userscript": ["#fcd34d", "#d97706", "code"],
+  "plugin": ["#a5b4fc", "#6366f1", "layers"],
+  "bot": ["#67e8f9", "#0891b2", "chat"],
+  "script": ["#86efac", "#65a30d", "bolt"],
+  "config": ["#fcd34d", "#b45309", "gear"],
+  "awesome": ["#fde68a", "#ca8a04", "book"],
+  "rom": ["#fca5a5", "#dc2626", "layers"],
+  "recovery": ["#fdba74", "#ea580c", "shield"],
+  "library": ["#7dd3fc", "#1e88e5", "db"],
+  "dataset": ["#5eead4", "#0d9488", "db"],
+  "smarthome": ["#86efac", "#16a34a", "home"],
+  "shizuku": ["#7dd3fc", "#0284c7", "bolt"],
+  "game-classic": ["#f9a8c9", "#e75480", "game"],
+  "game-indie": ["#f9a8c9", "#e75480", "game"],
+  "game-board": ["#f9a8c9", "#e75480", "game"],
+  "game-shooter": ["#f9a8c9", "#e75480", "game"],
+  "game-rpg": ["#f9a8c9", "#e75480", "game"],
+  "game-strategy": ["#f9a8c9", "#e75480", "game"],
+  "game-action": ["#f9a8c9", "#e75480", "game"],
+  "game-casual": ["#f9a8c9", "#e75480", "game"],
 };
 const catIcon = (catId) => {
   const [c1, c2, icon] = CAT_STYLE[catId] || CAT_STYLE.other;
-  return `<span class="cat-ico" style="background:linear-gradient(145deg,${c1},${c2})">
+  return `<span class="cat-ico" style="background:linear-gradient(145deg,${c1},${c2} 58%,${c2})">
     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>`;
 };
+const TONES = { orange:"#ff9a3d,#e65100 55%,#c2185b", violet:"#c4b5fd,#7c3aed 60%,#5b21b6",
+  blue:"#7dd3fc,#1e88e5 60%,#1565c0", pink:"#f9a8c9,#e75480 60%,#c2185b",
+  teal:"#5eead4,#0d9488 60%,#0f766e", green:"#86efac,#16a34a 60%,#15803d",
+  amber:"#fcd34d,#d97706 60%,#b45309", slate:"#a5b4fc,#6366f1 60%,#4338ca",
+  red:"#fca5a5,#dc2626 60%,#991b1b", cyan:"#67e8f9,#0891b2 60%,#155e75" };
+const btnIco = (icon, tone) =>
+  `<span class="btn-ico" style="background:linear-gradient(145deg,${TONES[tone] || TONES.pink})" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>`;
 const I18N = {
   zh: { title: "My Love 软件商店", search: "搜索软件，如：剪辑、代理、Ollama",
     sort: "排序", score: "综合推荐", rating: "评分最高", stars: "热度最高（星标）", updated: "最近更新", name: "名称 A-Z",
@@ -266,7 +293,7 @@ function iconHtml(it, cls) {
 window.__iconFallback = (catId, cls) => iconFallback(catId, cls);
 function iconFallback(catId, cls) {
   const [c1, c2, icon] = CAT_STYLE[catId] || CAT_STYLE.other;
-  return `<span class="avatar initial ${cls || ""}" style="background:linear-gradient(145deg,${c1},${c2})">
+  return `<span class="avatar initial ${cls || ""}" style="background:linear-gradient(145deg,${c1},${c2} 58%,${c2})">
     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>`;
 }
 
@@ -333,7 +360,8 @@ function applyChrome() {
   document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
   document.documentElement.dataset.theme = theme;
   const tb = $("#themeBtn");
-  tb.textContent = themeMode === "auto" ? "◐" : theme === "dark" ? "☀" : "☾";
+  tb.innerHTML = btnIco(themeMode === "auto" ? "half" : theme === "dark" ? "sun" : "moon",
+    themeMode === "auto" ? "slate" : theme === "dark" ? "amber" : "violet");
   tb.title = themeMode === "auto" ? "跟随系统（点按固定浅色）"
     : themeMode === "light" ? "浅色（点按固定深色）" : "深色（点按跟随系统）";
   tb.setAttribute("aria-label", "主题：" + tb.title);
@@ -345,7 +373,7 @@ function applyChrome() {
   $("#search").placeholder = t().search;
   $("#tierCurated").textContent = `${t().tierCurated} ${meta.curatedCount || curated.length}`;
   $("#tierFull").textContent = `${t().tierFull} ${meta.totalCount || ""}`;
-  $("#filterBtn").textContent = t().filter + " ▾";
+  $("#filterBtn").innerHTML = btnIco("filter", "violet") + t().filter + " ▾";
   $("#featuredTitle").textContent = t().featured;
   $("#listTitle").textContent = state.q.trim() ? t().searchAllNote : t().list;
   $("#sortLabel").textContent = t().sort;
@@ -375,7 +403,7 @@ function applyChrome() {
   if (oz) oz.textContent = t().onlyZhLabel;
   const or4 = document.querySelector("#onlyRating4")?.closest("label")?.querySelector("span");
   if (or4) or4.textContent = t().rating4Label;
-  const eb = $("#exportBtn"); if (eb) eb.textContent = t().exportList;
+  const eb = $("#exportBtn"); if (eb) eb.innerHTML = btnIco("download", "green") + t().exportList;
   const optMap = { priceFilter: lang === "en" ? ["All prices","Free / open","Paid"] : ["全部价格","免费/开源","付费"],
     recentFilter: lang === "en" ? ["Any time","Updated <3mo","Updated <1yr"] : ["不限时间","3个月内更新","1年内更新"],
     archFilter: lang === "en" ? ["All arch","64-bit x64","ARM64","ARMv7"] : ["全部架构","64位 x64","ARM64","ARMv7"],
@@ -390,7 +418,10 @@ function renderFilters() {
   const platCount = (p) => p === "all" ? base.length : p === "games" ? base.filter(isGame).length
     : base.filter((i) => i.platforms.includes(p)).length;
   $("#platforms").innerHTML = PLATFORMS.filter(([p]) => p === "all" || platCount(p) > 0)
-    .map(([p]) => `<button class="chip ${state.platform === p ? "on" : ""}" data-plat="${p}">${esc(platLabel(p))}<b>${platCount(p)}</b></button>`).join("");
+    .map(([p]) => { const pi = { all:["grid","pink"], android:["phone","green"], windows:["monitor","blue"],
+      macos:["monitor","slate"], linux:["code","amber"], root:["wrench","red"], extension:["puzzle","violet"],
+      ios:["phone","cyan"], jailbreak:["unlock","pink"], games:["game","orange"], kernel:["bolt","blue"] }[p] || ["grid","pink"];
+    return `<button class="chip ${state.platform === p ? "on" : ""}" data-plat="${p}">${btnIco(pi[0], pi[1])}${esc(platLabel(p))}<b>${platCount(p)}</b></button>`; }).join("");
   const inPlat = base.filter((i) => state.platform === "all" ||
     (state.platform === "games" ? isGame(i) : i.platforms.includes(state.platform)));
   const catCount = (c) => inPlat.filter((i) => i.category === c).length;
@@ -482,7 +513,7 @@ function card(it) {
     <div class="card-head">${iconHtml(it)}
       <div class="tt"><h3><a class="detail-link" title="${esc(it.name)}" href="apps/${encodeURIComponent(it.id)}/" data-detail="${esc(it.id)}">${esc(it.name)}</a></h3>
       <p class="author">${esc(it.author || "")}${it.author ? " · " : ""}${it.platforms.map(platLabel).join(" / ")}</p></div>
-      <button class="fav ${favs.has(it.id) ? "on" : ""}" data-fav="${esc(it.id)}" aria-label="${t().fav}">${favs.has(it.id) ? "♥" : "♡"}</button>
+      <button class="fav ${favs.has(it.id) ? "on" : ""}" data-fav="${esc(it.id)}" aria-label="${t().fav}">${btnIco("heart", favs.has(it.id) ? "pink" : "slate")}</button>
     </div>
     <p class="desc">${esc(descOf(it))}</p>
     ${rateLine(it)}
@@ -498,12 +529,12 @@ function card(it) {
     </div>
     <div class="card-actions">
       <a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener"
-         onclick="event.stopPropagation()" data-dl="${esc(it.id)}">${it.storeEntry ? t().goStore : t().download}</a>
-      <a class="btn ghost" href="apps/${encodeURIComponent(it.id)}/" data-detail="${esc(it.id)}">${t().detail}</a>
-      <button class="btn ghost ${compareSet.has(it.id)?"on":""}" data-compare="${esc(it.id)}">${t().compare}</button>
-      <button class="btn ghost ${basket.has(it.id)?"on":""}" data-basket="${esc(it.id)}">${basket.has(it.id)?"已在篮":"+" + t().basket}</button>
-      <button class="btn ghost ${follows[it.id]?"on":""}" data-follow="${esc(it.id)}">${follows[it.id]?t().followed:t().follow}</button>
-      <button class="btn ghost" data-copy="${esc(it.repoUrl || it.downloadUrl || "")}">${t().copy}</button>
+         onclick="event.stopPropagation()" data-dl="${esc(it.id)}">${btnIco("download","pink")}${it.storeEntry ? t().goStore : t().download}</a>
+      <a class="btn ghost" href="apps/${encodeURIComponent(it.id)}/" data-detail="${esc(it.id)}">${btnIco("doc","blue")}${t().detail}</a>
+      <button class="btn ghost ${compareSet.has(it.id)?"on":""}" data-compare="${esc(it.id)}">${btnIco("layers","violet")}${t().compare}</button>
+      <button class="btn ghost ${basket.has(it.id)?"on":""}" data-basket="${esc(it.id)}">${btnIco("box","orange")}${basket.has(it.id)?"已在篮":t().basket}</button>
+      <button class="btn ghost ${follows[it.id]?"on":""}" data-follow="${esc(it.id)}">${btnIco("bell","teal")}${follows[it.id]?t().followed:t().follow}</button>
+      <button class="btn ghost" data-copy="${esc(it.repoUrl || it.downloadUrl || "")}">${btnIco("copy","slate")}${t().copy}</button>
     </div>
   </article>`;
 }
@@ -595,44 +626,45 @@ function weeklyPicks() {
 }
 let weeklySet = null;
 const COLLECTIONS = [
-  ["本周精选", "严选高分轮换", "#fde3ec,#f6b8c9", "spark", (i) => (weeklySet || (weeklySet = weeklyPicks())).has(i.id)],
-  ["装机必备", "新机先装", "#fbd3de,#f6b8c9", "box", (i) => ["system","files","browser","download"].includes(i.category)],
-  ["隐私工具", "密码与加密", "#cdeadd,#a5dcd2", "shield", (i) => i.category === "security"],
-  ["Root玩家", "模块分级", "#f6d3d3,#f2b3b3", "wrench", (i) => i.platforms.includes("root")],
-  ["iOS越狱", "工具插件源", "#e6d9f2,#d3bdf2", "unlock", (i) => i.platforms.includes("jailbreak")],
-  ["热门游戏", "精选游戏", "#fbd3de,#f6b8c9", "game", (i) => isGame(i)],
-  ["免费游戏", "免费畅玩", "#fde3c8,#f8cf9f", "game", (i) => isGame(i) && (!i.price || /免费|Free/i.test(i.price))],
-  ["AI 工具", "本地大模型等", "#e0d6f7,#c9b8f2", "spark", (i) => i.category === "ai"],
-  ["开源替代", "替代闭源软件", "#d3ecd9,#b3dfb5", "sync", (i) => ALTERNATIVES.some(([,alt]) => i.name.toLowerCase().includes(alt.toLowerCase()))],
-  ["命令行工具", "终端效率", "#d6ead9,#b8d8c9", "code", (i) => i.category === "cli"],
-  ["自托管服务", "家庭服务器装这些", "#fde3d3,#f6cfb8", "home", (i) => i.category === "selfhost"],
-  ["AI模型与提示词", "模型权重与提示词", "#e0d6f7,#c9b8f2", "spark", (i) => i.category === "ai-model"],
-  ["字体", "编程与中文字体", "#f7e3c8,#f2d3b3", "note", (i) => i.category === "font"],
-  ["图标包", "图标库与图标主题", "#fbd9e3,#f6c3d4", "palette", (i) => i.category === "iconpack"],
-  ["主题壁纸", "配色主题与美化", "#ecd9f2,#dcb8e6", "palette", (i) => i.category === "theme"],
-  ["用户脚本", "油猴脚本与管理器", "#f7ecc8,#f6dd9a", "code", (i) => i.category === "userscript"],
-  ["插件扩展", "VS Code / Obsidian 插件", "#d9def2,#bcc4ea", "layers", (i) => i.category === "plugin"],
-  ["机器人Bot", "聊天机器人框架", "#d3ecf2,#a9dde6", "chat", (i) => i.category === "bot"],
-  ["脚本工具", "Shell 与终端脚本", "#e0ecd3,#c3d8b8", "bolt", (i) => i.category === "script"],
-  ["配置模板", "dotfiles 与项目模板", "#eadfd6,#d8c3b8", "gear", (i) => i.category === "config"],
-  ["教程合集", "Awesome 与学习资源", "#f7f0c8,#f6e29a", "book", (i) => i.category === "awesome"],
-  ["ROM固件", "第三方安卓系统", "#f6d3d3,#f2b3b3", "layers", (i) => i.category === "rom"],
-  ["Recovery恢复", "TWRP 等刷机恢复", "#fde0d3,#f8c3a5", "shield", (i) => i.category === "recovery"],
-  ["开发库框架", "知名框架与库", "#d3e3f7,#aecdf2", "db", (i) => i.category === "library"],
-  ["数据集", "公开数据资源", "#cdeadd,#a5dcd2", "db", (i) => i.category === "dataset"],
-  ["智能家居", "Home Assistant 生态", "#d3ecd9,#b3dfb5", "home", (i) => i.category === "smarthome"],
-  ["限免活动", "免费与限免官方入口", "#f7ecc8,#f6dd9a", "download", (i) => /免费|Free/i.test(i.price||"") || i.source==="Epic"],
-  ["Shizuku专区", "免 Root 玩机应用", "#d3ecf7,#a9dcf2", "bolt", (i) => i.category === "shizuku"],
-  ["严选", "官方仓库+活跃+检测通过", "#fde3ec,#f6b8c9", "shield", (i) => isStrict(i)],
-  ["手机内核", "按品牌型号分板块", "#d3e3f7,#aecdf2", "bolt", (i) => i.platforms.includes("kernel")],
+  ["本周精选", "严选高分轮换", "#f9a8c9,#e75480 60%,#c2185b", "spark", (i) => (weeklySet || (weeklySet = weeklyPicks())).has(i.id)],
+  ["装机必备", "新机先装", "#f9a8c9,#e75480 60%,#c2185b", "box", (i) => ["system","files","browser","download"].includes(i.category)],
+  ["隐私工具", "密码与加密", "#5eead4,#0d9488 60%,#0f766e", "shield", (i) => i.category === "security"],
+  ["Root玩家", "模块分级", "#fca5a5,#dc2626 60%,#991b1b", "wrench", (i) => i.platforms.includes("root")],
+  ["iOS越狱", "工具插件源", "#c4b5fd,#7c3aed 60%,#5b21b6", "unlock", (i) => i.platforms.includes("jailbreak")],
+  ["热门游戏", "精选游戏", "#f9a8c9,#e75480 60%,#c2185b", "game", (i) => isGame(i)],
+  ["免费游戏", "免费畅玩", "#ff9a3d,#e65100 55%,#c2185b", "game", (i) => isGame(i) && (!i.price || /免费|Free/i.test(i.price))],
+  ["AI 工具", "本地大模型等", "#c4b5fd,#7c3aed 60%,#5b21b6", "spark", (i) => i.category === "ai"],
+  ["开源替代", "替代闭源软件", "#86efac,#16a34a 60%,#15803d", "sync", (i) => ALTERNATIVES.some(([,alt]) => i.name.toLowerCase().includes(alt.toLowerCase()))],
+  ["命令行工具", "终端效率", "#5eead4,#0f766e 60%,#134e4a", "code", (i) => i.category === "cli"],
+  ["自托管服务", "家庭服务器装这些", "#fdba74,#ea580c 60%,#9a3412", "home", (i) => i.category === "selfhost"],
+  ["AI模型与提示词", "模型权重与提示词", "#c4b5fd,#7c3aed 60%,#5b21b6", "spark", (i) => i.category === "ai-model"],
+  ["字体", "编程与中文字体", "#fcd34d,#d97706 60%,#b45309", "note", (i) => i.category === "font"],
+  ["图标包", "图标库与图标主题", "#f9a8c9,#db2777 60%,#9d174d", "palette", (i) => i.category === "iconpack"],
+  ["主题壁纸", "配色主题与美化", "#e9d5ff,#9333ea 60%,#6b21a8", "palette", (i) => i.category === "theme"],
+  ["用户脚本", "油猴脚本与管理器", "#fcd34d,#ca8a04 60%,#854d0e", "code", (i) => i.category === "userscript"],
+  ["插件扩展", "VS Code / Obsidian 插件", "#a5b4fc,#6366f1 60%,#4338ca", "layers", (i) => i.category === "plugin"],
+  ["机器人Bot", "聊天机器人框架", "#67e8f9,#0891b2 60%,#155e75", "chat", (i) => i.category === "bot"],
+  ["脚本工具", "Shell 与终端脚本", "#86efac,#65a30d 60%,#3f6212", "bolt", (i) => i.category === "script"],
+  ["配置模板", "dotfiles 与项目模板", "#fcd34d,#b45309 60%,#78350f", "gear", (i) => i.category === "config"],
+  ["教程合集", "Awesome 与学习资源", "#fde68a,#ca8a04 60%,#854d0e", "book", (i) => i.category === "awesome"],
+  ["ROM固件", "第三方安卓系统", "#fca5a5,#dc2626 60%,#991b1b", "layers", (i) => i.category === "rom"],
+  ["Recovery恢复", "TWRP 等刷机恢复", "#fdba74,#ea580c 60%,#9a3412", "shield", (i) => i.category === "recovery"],
+  ["开发库框架", "知名框架与库", "#7dd3fc,#1e88e5 60%,#1565c0", "db", (i) => i.category === "library"],
+  ["数据集", "公开数据资源", "#5eead4,#0d9488 60%,#0f766e", "db", (i) => i.category === "dataset"],
+  ["智能家居", "Home Assistant 生态", "#86efac,#16a34a 60%,#15803d", "home", (i) => i.category === "smarthome"],
+  ["限免活动", "免费与限免官方入口", "#fcd34d,#ca8a04 60%,#854d0e", "download", (i) => /免费|Free/i.test(i.price||"") || i.source==="Epic"],
+  ["Shizuku专区", "免 Root 玩机应用", "#7dd3fc,#0284c7 60%,#075985", "bolt", (i) => i.category === "shizuku"],
+  ["严选", "官方仓库+活跃+检测通过", "#f9a8c9,#e75480 60%,#c2185b", "shield", (i) => isStrict(i)],
+  ["手机内核", "按品牌型号分板块", "#7dd3fc,#1e88e5 60%,#1565c0", "bolt", (i) => i.platforms.includes("kernel")],
 ];
 const COLLECTIONS_EN = [["Weekly picks","Strict & top-rated, rotates weekly"],["Essentials","Install these first"],["Privacy tools","Passwords & encryption"],["Root players","Modules by verification tier"],["iOS jailbreak","Tools & tweak repos"],["Popular games","Curated games"],["Free games","Free to play"],["AI tools","Local LLMs & more"],["Open alternatives","Replace closed-source staples"],["CLI tools","Terminal productivity"],["Self-hosted","Home server picks"],["AI models & prompts","Weights & prompts"],["Fonts","Coding & CJK fonts"],["Icon packs","Icon libraries & themes"],["Themes & wallpapers","Colors & customization"],["Userscripts","Tampermonkey & scripts"],["Plugins","VS Code / Obsidian"],["Bots","Chatbot frameworks"],["Script tools","Shell & terminal scripts"],["Config templates","dotfiles & starters"],["Tutorials","Awesome lists & learning"],["ROM firmware","Custom Android systems"],["Recovery","TWRP & flashing"],["Libraries","Well-known frameworks"],["Datasets","Public data"],["Smart home","Home Assistant ecosystem"],["Free & deals","Official free entries"],["Shizuku zone","No-root power apps"],["Strict picks","Official + active + checked"],["Phone kernels","By brand & model"]];
 let activeCollection = -1, colExpanded = false;
 function renderBoardsCollections() {
   const boardIds = ["", "today", "hot", "updated", "new", "rated"];
   const boards = boardIds.map((id, i) => [id, t().boards[i]]);
-  $("#boards").innerHTML = boards.map(([id, label]) =>
-    `<button data-board="${id}" class="${state.board === id ? "on" : ""}">${label}</button>`).join("");
+  const boardIco = [["grid","pink"],["bolt","amber"],["flame","orange"],["sync","teal"],["spark","violet"],["star","amber"]];
+  $("#boards").innerHTML = boards.map(([id, label], i) =>
+    `<button data-board="${id}" class="${state.board === id ? "on" : ""}">${btnIco(boardIco[i][0], boardIco[i][1])}${label}</button>`).join("");
   document.querySelectorAll("[data-board]").forEach((b) => b.onclick = () => {
     state.board = b.dataset.board; state.page = 1; render(); });
   $("#collectionsWrap").hidden = false;
@@ -642,8 +674,8 @@ function renderBoardsCollections() {
     const n = curated.filter(COLLECTIONS[idx][4]).length;
     if (!n) return "";
     const [nm, sb] = lang === "en" ? (COLLECTIONS_EN[idx] || [name, sub]) : [name, sub];
-    return `<button class="collection ${activeCollection===idx?"on":""}" data-col="${idx}" style="background:linear-gradient(145deg,${grad})">
-      <span class="col-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>
+    return `<button class="collection ${activeCollection===idx?"on":""}" data-col="${idx}">
+      <span class="col-ico" style="background:linear-gradient(145deg,${grad})"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>
       <span class="col-txt"><b>${nm}</b><small>${sb}</small></span>
       <span class="col-count">${n}</span></button>`;
   }).filter(Boolean);
@@ -666,8 +698,8 @@ function renderBoardsCollections() {
 }
 async function copyText(text, btn, doneText) {
   try { await navigator.clipboard.writeText(text); } catch { prompt("", text); return; }
-  if (btn) { const old = btn.textContent; btn.textContent = doneText || t().copied;
-    setTimeout(() => btn.textContent = old, 1200); }
+  if (btn) { const old = btn.innerHTML; btn.textContent = doneText || t().copied;
+    setTimeout(() => btn.innerHTML = old, 1200); }
 }
 
 /* ---- 详情页 ---- */
@@ -868,7 +900,7 @@ async function openDetail(id) {
   const pinMini = (r, label) => r ? `<div class="pin-mini"><b>${label} · 👍 ${r.likes}</b>
     ${esc(r.text.slice(0, 90))}${r.text.length > 90 ? "…" : ""}</div>` : "";
   $("#drawer").innerHTML = `
-    <button class="close" id="drawerClose" aria-label="${t().close}">✕</button>
+    <button class="close" id="drawerClose" aria-label="${t().close}">${btnIco("x","red")}</button>
     <div class="d-head">${iconHtml(it)}
       <div><h2>${esc(it.name)}</h2>
       <p class="author">${it.author ? `<button class="author-link" id="authorBtn">${esc(it.author)}</button>` : ""}${it.author ? " · " : ""}${esc(it.fullName || "")}</p>
@@ -886,27 +918,27 @@ async function openDetail(id) {
     <div class="kv-line">${kv.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join("")}</div>
     <div class="d-actions">
       ${rec
-        ? `<a class="btn" href="${esc(rec.a.url)}" target="_blank" rel="noopener">${t().download} ${esc(rec.label)}${it.version ? " · " + esc(it.version) : ""}</a>`
-        : `<a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener">${it.storeEntry ? t().goStore : t().download + (it.version ? " " + esc(it.version) : "")}</a>`}
-      ${it.repoUrl ? `<a class="btn ghost" href="${esc(it.repoUrl)}" target="_blank" rel="noopener">${t().repo}</a>` : ""}
-      ${it.homepage ? `<a class="btn ghost" href="${esc(it.homepage)}" target="_blank" rel="noopener">${t().homepage}</a>` : ""}
-      <button class="btn ghost" id="qrBtn">扫码装机</button>
-      <button class="btn ghost ${basket.has(it.id)?"on":""}" id="basketBtn">${basket.has(it.id)?"已在收集篮":"+收集篮"}</button>
-      <button class="btn ghost ${follows[it.id]?"on":""}" id="followBtn">${follows[it.id]?"已关注":"关注更新"}</button>
-      <button class="btn ghost" id="shareTextBtn">复制分享文案</button>
-      <button class="btn ghost" id="shareBtn">分享</button>
-      <button class="btn ghost" id="favGroupBtn">收藏分组</button>
-      ${it.funding ? `<a class="btn ghost" href="${esc(it.funding)}" target="_blank" rel="noopener">捐赠作者</a>` : ""}
+        ? `<a class="btn" href="${esc(rec.a.url)}" target="_blank" rel="noopener">${btnIco("download","pink")}${t().download} ${esc(rec.label)}${it.version ? " · " + esc(it.version) : ""}</a>`
+        : `<a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener">${btnIco("download","pink")}${it.storeEntry ? t().goStore : t().download + (it.version ? " " + esc(it.version) : "")}</a>`}
+      ${it.repoUrl ? `<a class="btn ghost" href="${esc(it.repoUrl)}" target="_blank" rel="noopener">${btnIco("code","slate")}${t().repo}</a>` : ""}
+      ${it.homepage ? `<a class="btn ghost" href="${esc(it.homepage)}" target="_blank" rel="noopener">${btnIco("globe","blue")}${t().homepage}</a>` : ""}
+      <button class="btn ghost" id="qrBtn">${btnIco("qr","cyan")}扫码装机</button>
+      <button class="btn ghost ${basket.has(it.id)?"on":""}" id="basketBtn">${btnIco("box","orange")}${basket.has(it.id)?"已在收集篮":"收集篮"}</button>
+      <button class="btn ghost ${follows[it.id]?"on":""}" id="followBtn">${btnIco("bell","teal")}${follows[it.id]?"已关注":"关注更新"}</button>
+      <button class="btn ghost" id="shareTextBtn">${btnIco("copy","violet")}复制文案</button>
+      <button class="btn ghost" id="shareBtn">${btnIco("share","blue")}分享</button>
+      <button class="btn ghost" id="favGroupBtn">${btnIco("heart","pink")}收藏分组</button>
+      ${it.funding ? `<a class="btn ghost" href="${esc(it.funding)}" target="_blank" rel="noopener">${btnIco("heart","amber")}捐赠作者</a>` : ""}
       <a class="btn ghost" target="_blank" rel="noopener"
-         href="https://github.com/758126826/mylove-app-store/issues/new?template=report.yml&title=${encodeURIComponent("[报告] " + it.name)}">报告错误/举报</a>
+         href="https://github.com/758126826/mylove-app-store/issues/new?template=report.yml&title=${encodeURIComponent("[报告] " + it.name)}">${btnIco("flag","red")}报告/举报</a>
       <a class="btn ghost" target="_blank" rel="noopener"
-         href="https://github.com/758126826/mylove-app-store/issues/new?template=claim.yml&title=${encodeURIComponent("[认领] " + it.name)}">作者认领</a>
+         href="https://github.com/758126826/mylove-app-store/issues/new?template=claim.yml&title=${encodeURIComponent("[认领] " + it.name)}">${btnIco("user","green")}作者认领</a>
     </div>
     <div id="qrBox"></div>
     <div class="review-bar">
       <span class="big">${count && avg ? "★ " + avg.toFixed(1) : "☆"}</span>
       <span class="cnt">口碑速览 · ${count ? "本站 " + t().reviewCount(count) : t().noReviews}</span>
-      <a class="btn" href="${esc(ReviewSource.writeUrl(it, entry))}" target="_blank" rel="noopener">${t().writeReview}</a>
+      <a class="btn" href="${esc(ReviewSource.writeUrl(it, entry))}" target="_blank" rel="noopener">${btnIco("star","amber")}${t().writeReview}</a>
       ${pinMini(pinnedGood, t().pinnedGood)}${pinMini(pinnedBad, t().pinnedBad)}
       ${it.rating ? `<div class="pin-mini"><b>${esc(it.source)} ★ ${Number(it.rating).toFixed(1)}</b>${it.ratingCount ? " · " + fmtStars(it.ratingCount) + " 人评分" : ""}（外部商店评分）</div>` : ""}
       ${(it.extReviews||[]).map(r=>`<div class="ext-review"><b>${"★".repeat(r.stars)}</b> ${esc(r.title||"")}
@@ -1022,7 +1054,7 @@ function reviewHtml(it) {
   return bars + `<div class="review-tabs">
       <button data-rtab="good" class="${kind === "good" ? "on" : ""}">👍 ${t().good} ${good.length}</button>
       <button data-rtab="bad" class="${kind === "bad" ? "on" : ""}">👎 ${t().bad} ${bad.length}</button>
-      <a class="btn ghost write-review" href="${esc(ReviewSource.writeUrl(it, entry))}" target="_blank" rel="noopener">${t().writeReview}</a>
+      <a class="btn ghost write-review" href="${esc(ReviewSource.writeUrl(it, entry))}" target="_blank" rel="noopener">${btnIco("star","amber")}${t().writeReview}</a>
     </div>
     ${pinned ? reviewCard(pinned, kind === "good" ? t().pinnedGood : t().pinnedBad, kind) : ""}
     ${rest.map((r) => reviewCard(r, "", kind)).join("")}
@@ -1108,7 +1140,7 @@ function openCompare(){
     ["大小",i=>{const x=((i.history||[])[0]||{}).assets||[];return x.length?fmtSize(Math.min(...x.map(y=>y.size||0))):"-";}],
     ["评分",i=>{const r=reviewSummary(i);return r.count?("★ "+r.avg.toFixed(1)+" · "+r.count+"条"):"暂无评价";}],
     ["星标",i=>i.stars?fmtStars(i.stars):"-"],["许可证",i=>i.license||"-"],["来源",i=>i.source]];
-  $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="${t().close}">✕</button>
+  $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="${t().close}">${btnIco("x","red")}</button>
     <h2 style="margin-bottom:12px">软件对比</h2>
     <div class="cmp-wrap"><table class="cmp"><tr><th></th>${items.map(i=>`<th>${iconHtml(i)}<div>${esc(i.name)}</div></th>`).join("")}</tr>
     ${rows.map(([k,f])=>`<tr><th>${k}</th>${items.map(i=>`<td>${esc(f(i))}</td>`).join("")}</tr>`).join("")}
@@ -1132,7 +1164,7 @@ function exportScript(){
   if(noCmd.length)lines.push("# ---- 手动下载 ----",...noCmd.map(i=>`# ${i.name}: ${i.downloadUrl||i.repoUrl||""}`),"");
   const text=lines.join("\n");
   const share=location.origin+location.pathname+"#fav="+[...favs].map(encodeURIComponent).join(",");
-  $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="${t().close}">✕</button>
+  $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="${t().close}">${btnIco("x","red")}</button>
     <h2 style="margin-bottom:10px">装机清单（${items.length} 款收藏）</h2>
     <p class="orig-desc">按平台分组的安装命令，没有命令的给出手动下载链接。分享链接打开后自动导入收藏。</p>
     <textarea id="exportText" class="export-text" readonly>${esc(text)}</textarea>
@@ -1341,7 +1373,7 @@ function recordDownload(it, url) {
   saveDownloads(); renderUtility();
 }
 function openPanel(title, html) {
-  $("#drawer").innerHTML = `<button class="close" id="drawerClose" aria-label="${t().close}">✕</button>
+  $("#drawer").innerHTML = `<button class="close" id="drawerClose" aria-label="${t().close}">${btnIco("x","red")}</button>
     <h2 style="margin-bottom:12px">${esc(title)}</h2>${html}`;
   if ($("#drawerWrap").hidden) lastFocus = document.activeElement;
   $("#drawerWrap").hidden = false; document.body.style.overflow = "hidden";
@@ -1478,15 +1510,15 @@ function renderUtility() {
   const el = $("#utilityRow"); if (!el) return;
   const newCount = curated.filter((i) => followNew(i)).length;
   const util = [
-    ["basket", "box", t().utilBasket, basket.size || ""],
-    ["follows", "heart", t().utilFollows, newCount ? `新${newCount}` : (Object.keys(follows).length || "")],
-    ["downloads", "download", t().utilDownloads, downloads.length || ""],
-    ["health", "shield", t().utilHealth, ""],
-    ["keys", "gear", t().utilKeys.replace(" ?", ""), ""],
+    ["basket", "box", t().utilBasket, basket.size || "", "orange"],
+    ["follows", "heart", t().utilFollows, newCount ? `新${newCount}` : (Object.keys(follows).length || ""), "pink"],
+    ["downloads", "download", t().utilDownloads, downloads.length || "", "green"],
+    ["health", "shield", t().utilHealth, "", "teal"],
+    ["keys", "gear", t().utilKeys.replace(" ?", ""), "", "violet"],
   ];
-  el.innerHTML = util.map(([id, icon, label, badge]) =>
+  el.innerHTML = util.map(([id, icon, label, badge, tone]) =>
     `<button data-util="${id}" class="util-tile">
-      <span class="util-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>
+      <span class="util-ico" style="background:linear-gradient(145deg,${TONES[tone]})"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>
       <span class="util-lab">${label}</span>${badge !== "" ? `<span class="util-badge">${badge}</span>` : ""}
     </button>`).join("");
   el.querySelectorAll("[data-util]").forEach((b) => b.onclick = () => {
@@ -1575,7 +1607,7 @@ $("#onlyZh").onchange = (e) => { state.onlyZh = e.target.checked; state.page = 1
 $("#onlyRating4").onchange = (e) => { state.onlyRating4 = e.target.checked; state.page = 1; render(); };
 
 const aboutLink=$("#aboutLink"); if(aboutLink) aboutLink.onclick=(e)=>{e.preventDefault();
-  $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="${t().close}">✕</button>
+  $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="${t().close}">${btnIco("x","red")}</button>
   <h2 style="margin-bottom:12px">帮助 / 关于</h2><div class="full-desc">
   <p><b>收录规则</b>：开放源全量同步，闭源商店只做精选官方链接；病毒木马、窃取个人资料、盗号钓鱼、破解盗版、外挂作弊一律不收。含追踪/广告的如实标注，不承诺绝对安全。</p>
   <p><b>评价</b>：本站评价用 GitHub 登录，好评差评各置顶点赞最高一条；外部商店评论只用官方接口摘录并标注出处。</p>

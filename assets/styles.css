@@ -555,3 +555,59 @@ html[data-theme="dark"] .boards{background:#22242a}
   .brand{flex:1 1 auto}
   .top-actions{margin-left:auto}
 }
+
+/* ===== 按键图标统一 My Love 模块样式（Young 定）：圆角方形饱和彩色渐变底衬
+   145deg 亮→饱和(55-60%)→深、每功能一色、白色线性图标居中(线宽1.9)、
+   内高光+柔影、圆角约边长31%。对照模块 .chip 参数。 ===== */
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial{position:relative;overflow:hidden;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px rgba(0,0,0,.18)}
+.btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,.avatar.initial::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 42%),
+             linear-gradient(115deg,transparent 55%,rgba(255,255,255,.16) 72%,transparent 88%)}
+.btn-ico{width:23px;height:23px;border-radius:8px;display:inline-grid;place-items:center;flex:none;vertical-align:-6px;margin-right:6px}
+.btn-ico svg{width:14.5px;height:14.5px;position:relative;z-index:1}
+.util-ico{width:40px;height:40px;border-radius:13px}
+.util-ico svg{width:21px;height:21px;position:relative;z-index:1}
+html[data-theme="dark"] .util-ico{background:inherit;color:#fff}
+.col-ico{width:42px;height:42px;border-radius:14px;background:none}
+.col-ico svg{width:22px;height:22px;position:relative;z-index:1}
+.collection{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
+html[data-theme="dark"] .collection{filter:none;background:var(--card)}
+.cat-ico{width:44px;height:44px;border-radius:14px}
+.cat-ico svg{position:relative;z-index:1}
+html[data-theme="dark"] .cat-ico{filter:none}
+.avatar.initial svg{position:relative;z-index:1}
+/* 顶栏字号/主题：饱和渐变圆角方块，不再灰圆圈文字 */
+.icon-btn{border-radius:13px;border:none;color:#fff;font-weight:800;padding:0;overflow:hidden;position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px rgba(0,0,0,.18)}
+#fontBtn{background:linear-gradient(145deg,#67e8f9,#0891b2 60%,#155e75)}
+#themeBtn{background:none;box-shadow:none}
+#themeBtn .btn-ico{width:40px;height:40px;border-radius:13px;margin:0;vertical-align:0}
+#themeBtn .btn-ico svg{width:21px;height:21px}
+/* 搜索图标入饱和小块 */
+.search-box>svg{width:17px;height:17px;color:#fff;padding:6px;box-sizing:content-box;border-radius:10px;
+  background:linear-gradient(145deg,#f9a8c9,#e75480 60%,#c2185b);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 5px 12px rgba(194,24,91,.30)}
+/* 按钮内图标对齐：卡片/详情/筛选/平台/榜单 */
+.btn,.filter-btn,.chip,.boards button{display:inline-flex;align-items:center;justify-content:center;gap:2px}
+.card-actions .btn,.d-actions .btn{justify-content:center}
+.chip{padding:6px 13px 6px 7px}
+.boards button{padding:6px 12px 6px 7px}
+.fav{padding:2px}
+.fav .btn-ico{width:32px;height:32px;border-radius:11px;margin:0;vertical-align:0}
+.fav .btn-ico svg{width:18px;height:18px}
+.drawer .close{background:none;border:none;box-shadow:none;padding:0}
+.drawer .close .btn-ico{width:38px;height:38px;border-radius:13px;margin:0;vertical-align:0}
+.drawer .close .btn-ico svg{width:19px;height:19px}
+/* 语言切换选中态饱和渐变与模块按下态一致 */
+.seg button.on{background:linear-gradient(145deg,#f9a8c9,#e75480 55%,#c2185b);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 5px 12px rgba(194,24,91,.28)}
+.btn-ico{min-width:23px}
+.boards button{font-size:12.5px;padding:5px 8px 5px 5px;gap:1px;white-space:nowrap}
+.boards .btn-ico{width:20px;height:20px;min-width:20px;border-radius:7px;margin-right:4px}
+.boards .btn-ico svg{width:12.5px;height:12.5px}
+.chip .btn-ico{margin-right:5px}
+.boards button{flex-direction:column;gap:4px;padding:8px 2px;font-size:12px}
+.boards .btn-ico{width:30px;height:30px;min-width:30px;border-radius:10px;margin:0}
+.boards .btn-ico svg{width:17px;height:17px}

@@ -26,6 +26,15 @@ SKIP_FILES = {"data/fdroid.json", "data/flathub.json", "data/homebrew.json",
               "data/apple.json", "feed.xml"}  # 中间数据不进 Pages 产物；feed 构建时重写
 
 
+def btn_ico(grad, path):
+    """按键图标：与 My Love 模块一致的饱和渐变圆角方块+白色线性图标。"""
+    return (f'<span class="btn-ico" style="background:linear-gradient(145deg,{grad})" aria-hidden="true">'
+            f'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" '
+            f'stroke-linecap="round" stroke-linejoin="round">{path}</svg></span>')
+ICO_DL = btn_ico("#f9a8c9,#e75480 60%,#c2185b", '<path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 19h16"/>')
+ICO_CODE = btn_ico("#a5b4fc,#6366f1 60%,#4338ca", '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>')
+ICO_DOC = btn_ico("#7dd3fc,#1e88e5 60%,#1565c0", '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>')
+
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -125,7 +134,7 @@ def card_html(it, cats):
     {rate}
     <div class="badges">{''.join(badges)}</div>
     <div class="meta">{meta}</div>
-    <div class="card-actions"><a class="btn" href="{esc(it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{"去官方商店" if it.get("storeEntry") else "下载"}</a></div>
+    <div class="card-actions"><a class="btn" href="{esc(it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"去官方商店" if it.get("storeEntry") else "下载"}</a></div>
   </article>'''
 
 
@@ -239,9 +248,9 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 {f'<p class="rate-line">{rating_line}</p>' if rating_line else '<p class="rate-line">☆ 暂无评价</p>'}
 <p>版本 {esc(it.get("version") or it.get("versionNote") or "以来源为准")} · 更新 {esc(it.get("updatedAt") or "—")} · 来源 {esc(it.get("source"))}{" · 价格 " + esc(it["price"]) if it.get("price") else ""}{" · 开源" if it.get("openSource") else ""}</p>
 {f'<div class="shots">{shots}</div>' if shots else ""}
-<p><a class="btn" href="{esc(it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{"去官方商店下载" if it.get("storeEntry") else "官方下载"}</a>
-{f'<a class="btn ghost" href="{esc(it["repoUrl"])}" target="_blank" rel="noopener">源码仓库</a>' if it.get("repoUrl") else ""}
-<a class="btn ghost" href="../../#app/{quote(it["id"], safe="")}">在商店打开（评价/版本历史）</a></p>
+<p><a class="btn" href="{esc(it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"去官方商店下载" if it.get("storeEntry") else "官方下载"}</a>
+{f'<a class="btn ghost" href="{esc(it["repoUrl"])}" target="_blank" rel="noopener">{ICO_CODE}源码仓库</a>' if it.get("repoUrl") else ""}
+<a class="btn ghost" href="../../#app/{quote(it["id"], safe="")}">{ICO_DOC}在商店打开（评价/版本历史）</a></p>
 <h2>安全信息</h2>
 <div class="pin-mini">{"<br>".join(sec)}</div>
 {("<h2>最近版本</h2>" + "".join(vers)) if vers else ""}
