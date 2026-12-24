@@ -694,3 +694,243 @@ html[data-theme="dark"] .icon-style-row.on{background:#3a2430}
 .btn-ico{border-width:1.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.16)}
 .top-actions .icon-btn:active .btn-ico{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 8px rgba(0,0,0,.18)}
 @media(max-width:640px){.top-actions .icon-btn,.top-actions .icon-btn .btn-ico{width:40px;height:40px;min-width:40px}}
+
+/* ===== 3D 键帽按键（Young 定）：凸起键帽 + 按下下沉 =====
+   静止：顶部高光 + 渐变面 + 底部同色深一档厚边(inset底边) + 黑描边 + 柔投影，像实体按键凸出来。
+   按下 :active：translateY(3px) 下沉、底边变薄、投影收缩、面色微暗，90ms 过渡，真实按键感。
+   选中态 .on：半按下锁定感（下沉2px、底边薄）。阴影不占布局，容器留底 padding 防裁切，不跳动。 */
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{transform:none}
+/* --- 图标键帽（彩色渐变块） --- */
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.logo,.search-box>svg,
+.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico{
+  border:2px solid #241a12;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65),
+             inset 0 -5px 0 rgba(0,0,0,.30),
+             inset 0 -8px 6px rgba(0,0,0,.14),
+             0 5px 0 rgba(36,26,18,.85),
+             0 9px 14px rgba(0,0,0,.20);
+  transition:transform .09s ease,box-shadow .09s ease,filter .09s ease}
+.btn-ico{border-width:1.5px;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),
+             inset 0 -3.5px 0 rgba(0,0,0,.30),
+             0 3.5px 0 rgba(36,26,18,.85),
+             0 6px 10px rgba(0,0,0,.18)}
+.boards .btn-ico,.isr-tiles .btn-ico,.fav .btn-ico{
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65),
+             inset 0 -4px 0 rgba(0,0,0,.30),
+             0 4px 0 rgba(36,26,18,.85),
+             0 7px 11px rgba(0,0,0,.18)}
+/* 图标键帽按下：随父按钮下沉，底座变薄 */
+button:active .btn-ico,button:active .util-ico,button:active .col-ico,
+button:active .cat-ico,.top-actions .icon-btn:active .btn-ico,
+.drawer .close:active .btn-ico,.fav:active .btn-ico{
+  transform:translateY(3px);filter:brightness(.94);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),
+             inset 0 -2px 0 rgba(0,0,0,.32),
+             0 1px 0 rgba(36,26,18,.85),
+             0 3px 6px rgba(0,0,0,.18)}
+button:active .btn-ico{transform:translateY(2.5px)}
+/* 容器型按键（工具格/专题/分类）：整块是键帽，内部图标不再单独下沉，避免双重位移 */
+.util-tile:active .util-ico,.collection:active .col-ico,.cat-tile:active .cat-ico{transform:none}
+/* --- 白色/粉色键帽按钮 --- */
+.util-tile,.collection,.cat-tile,.chip,.filter-btn,.col-more,.load-more,.cat-more,
+.card-actions .btn,.d-actions .btn,.icon-style-row,.mini-btn,
+.review-tabs button,.d-tabs button,.seg button,.boards button,.write-review{
+  border:2px solid #241a12;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8),
+             inset 0 -4px 0 rgba(194,24,91,.16),
+             0 5px 0 #241a12,
+             0 9px 14px rgba(0,0,0,.14);
+  transition:transform .09s ease,box-shadow .09s ease,filter .09s ease,background .12s ease}
+.card-actions .btn,.d-actions .btn{ /* 主色按钮底边同色深档 */
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),
+             inset 0 -5px 0 rgba(0,0,0,.28),
+             0 5px 0 #241a12,
+             0 9px 14px rgba(194,24,91,.25)}
+.card-actions .btn.ghost{
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8),
+             inset 0 -4px 0 rgba(194,24,91,.16),
+             0 5px 0 #241a12,
+             0 9px 14px rgba(0,0,0,.12)}
+.seg button,.boards button,.d-tabs button{border-width:1.5px;
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),
+             inset 0 -3px 0 rgba(194,24,91,.14),
+             0 4px 0 rgba(36,26,18,.8),
+             0 7px 11px rgba(0,0,0,.12)}
+/* 按下下沉 */
+.util-tile:active,.collection:active,.cat-tile:active,.chip:active,.filter-btn:active,
+.col-more:active,.load-more:active,.cat-more:active,.card-actions .btn:active,
+.d-actions .btn:active,.icon-style-row:active,.mini-btn:active,
+.review-tabs button:active,.d-tabs button:active,.seg button:active,
+.boards button:active,.write-review:active{
+  transform:translateY(4px);filter:brightness(.96);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+             inset 0 -1.5px 0 rgba(0,0,0,.18),
+             0 1px 0 #241a12,
+             0 3px 6px rgba(0,0,0,.14)}
+.seg button:active,.boards button:active,.d-tabs button:active{transform:translateY(3px)}
+/* 选中态：按键锁定半按下 */
+.chip.on,.seg button.on,.boards button.on,.d-tabs button.on,.review-tabs button.on,
+.cat-tile.on,.collection.on,.icon-style-row.on,.btn.ghost.on{
+  transform:translateY(2px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+             inset 0 -2px 0 rgba(0,0,0,.20),
+             0 2px 0 #241a12,
+             0 4px 8px rgba(0,0,0,.14)}
+.chip.on:active,.seg button.on:active,.boards button.on:active,.cat-tile.on:active,
+.collection.on:active{transform:translateY(4px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1.5px 0 rgba(0,0,0,.18),
+             0 1px 0 #241a12,0 3px 6px rgba(0,0,0,.14)}
+/* 顶栏四件套/语言段外框与搜索框：凸起底座 */
+.top-actions .seg,.seg,.boards,.search-box{
+  border:2px solid #241a12;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 5px 0 #241a12,0 9px 14px rgba(0,0,0,.13)}
+.top-actions .icon-btn:active{transform:none}
+/* 容器预留底座空间，阴影不裁切、布局不跳 */
+.utility-row{padding:2px 4px 10px}
+.collections{padding:2px 4px 10px}
+.cat-grid{padding:8px 4px 10px}
+.platforms{padding:16px 4px 12px}
+.tier-row{padding-bottom:6px}
+.boards{margin-bottom:8px}
+.card-actions,.d-actions{padding-bottom:6px}
+.featured{padding-bottom:14px}
+/* 深色模式：黑边更深、投影更沉，键帽感保留 */
+html[data-theme="dark"] .btn-ico,html[data-theme="dark"] .util-ico,html[data-theme="dark"] .col-ico,
+html[data-theme="dark"] .cat-ico,html[data-theme="dark"] .avatar.initial,html[data-theme="dark"] .logo{
+  border-color:#0d0906;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),
+             inset 0 -5px 0 rgba(0,0,0,.42),
+             0 5px 0 rgba(0,0,0,.9),
+             0 9px 14px rgba(0,0,0,.45)}
+html[data-theme="dark"] .util-tile,html[data-theme="dark"] .collection,html[data-theme="dark"] .cat-tile,
+html[data-theme="dark"] .chip,html[data-theme="dark"] .filter-btn,html[data-theme="dark"] .col-more,
+html[data-theme="dark"] .card-actions .btn,html[data-theme="dark"] .d-actions .btn,
+html[data-theme="dark"] .seg,html[data-theme="dark"] .boards,html[data-theme="dark"] .search-box,
+html[data-theme="dark"] .icon-style-row{
+  border-color:#0d0906;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.14),
+             inset 0 -4px 0 rgba(0,0,0,.35),
+             0 5px 0 rgba(0,0,0,.9),
+             0 9px 14px rgba(0,0,0,.45)}
+html[data-theme="dark"] .util-tile:active,html[data-theme="dark"] .collection:active,
+html[data-theme="dark"] .cat-tile:active,html[data-theme="dark"] .chip:active,
+html[data-theme="dark"] .card-actions .btn:active,html[data-theme="dark"] .d-actions .btn:active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),
+             inset 0 -1.5px 0 rgba(0,0,0,.4),
+             0 1px 0 rgba(0,0,0,.9),
+             0 3px 6px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){
+  .btn-ico,.util-tile,.collection,.cat-tile,.chip,.card-actions .btn{transition:none}
+}
+
+/* ===== 去黑边（Young 定）：凸起靠同色深底座+柔影+顶部高光，不靠黑描边 ===== */
+/* 图标键帽：无黑边，底部同色深档厚边 + 深色柔底座 */
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.logo,.search-box>svg,
+.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico,
+.boards .btn-ico,.isr-tiles .btn-ico,.fav .btn-ico{
+  border:none;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65),
+             inset 0 -5px 0 rgba(0,0,0,.30),
+             inset 0 -8px 6px rgba(0,0,0,.14),
+             0 5px 0 rgba(0,0,0,.22),
+             0 10px 16px rgba(0,0,0,.18)}
+.btn-ico{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),
+             inset 0 -3.5px 0 rgba(0,0,0,.30),
+             0 3.5px 0 rgba(0,0,0,.20),
+             0 7px 11px rgba(0,0,0,.16)}
+button:active .btn-ico,button:active .util-ico,button:active .col-ico,
+button:active .cat-ico,.top-actions .icon-btn:active .btn-ico,
+.drawer .close:active .btn-ico,.fav:active .btn-ico{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),
+             inset 0 -2px 0 rgba(0,0,0,.32),
+             0 1px 0 rgba(0,0,0,.22),
+             0 3px 6px rgba(0,0,0,.16)}
+/* 白色键帽按钮/卡片/宫格：极淡粉灰细环 + 粉灰底座，无黑边 */
+.util-tile,.collection,.cat-tile,.chip,.filter-btn,.col-more,.load-more,.cat-more,
+.card-actions .btn,.d-actions .btn,.icon-style-row,.mini-btn,
+.review-tabs button,.d-tabs button,.seg button,.boards button,.write-review,
+.card,.own-card,.top-actions .seg,.seg,.boards,.search-box,.filter-panel,.review-bar,.rel,.review{
+  border:1px solid rgba(194,24,91,.14);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.85),
+             inset 0 -4px 0 rgba(194,24,91,.10),
+             0 5px 0 rgba(216,164,182,.55),
+             0 10px 16px rgba(194,24,91,.10)}
+.card-actions .btn,.d-actions .btn{border:none;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),
+             inset 0 -5px 0 rgba(0,0,0,.28),
+             0 5px 0 rgba(120,10,55,.45),
+             0 10px 16px rgba(194,24,91,.25)}
+.card-actions .btn.ghost{border:1px solid rgba(194,24,91,.14);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.85),
+             inset 0 -4px 0 rgba(194,24,91,.10),
+             0 5px 0 rgba(216,164,182,.55),
+             0 10px 16px rgba(194,24,91,.10)}
+.seg button,.boards button,.d-tabs button{border:1px solid rgba(194,24,91,.10);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),
+             inset 0 -3px 0 rgba(194,24,91,.10),
+             0 4px 0 rgba(216,164,182,.5),
+             0 8px 12px rgba(194,24,91,.09)}
+/* 按下下沉保留，底座变薄 */
+.util-tile:active,.collection:active,.cat-tile:active,.chip:active,.filter-btn:active,
+.col-more:active,.load-more:active,.cat-more:active,.card-actions .btn:active,
+.d-actions .btn:active,.icon-style-row:active,.mini-btn:active,
+.review-tabs button:active,.d-tabs button:active,.seg button:active,
+.boards button:active,.write-review:active,.chip.on:active,.seg button.on:active,
+.boards button.on:active,.cat-tile.on:active,.collection.on:active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),
+             inset 0 -1.5px 0 rgba(0,0,0,.14),
+             0 1px 0 rgba(216,164,182,.6),
+             0 3px 6px rgba(194,24,91,.10)}
+/* 选中态：粉环+半按下，无黑边 */
+.chip.on,.seg button.on,.boards button.on,.d-tabs button.on,.review-tabs button.on,
+.cat-tile.on,.collection.on,.icon-style-row.on,.btn.ghost.on{
+  border:1px solid rgba(194,24,91,.35);
+  box-shadow:inset 0 0 0 1.5px rgba(194,24,91,.45),
+             inset 0 -2px 0 rgba(194,24,91,.16),
+             0 2px 0 rgba(216,164,182,.6),
+             0 5px 9px rgba(194,24,91,.12)}
+/* 头像框：去大黑边，极淡粉灰细环+柔影 */
+.avatar,.d-head .avatar,.avatar.sm,.logo,.logo img,.brand-icon{
+  border:none;outline:1px solid rgba(194,24,91,.16);outline-offset:-1px;
+  box-shadow:0 4px 12px rgba(194,24,91,.12)}
+.avatar.initial{outline:none;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65),
+             inset 0 -5px 0 rgba(0,0,0,.30),
+             0 5px 0 rgba(0,0,0,.20),
+             0 10px 16px rgba(0,0,0,.16)}
+.logo{box-shadow:inset 0 2px 0 rgba(255,255,255,.65),
+             inset 0 -5px 0 rgba(0,0,0,.28),
+             0 5px 0 rgba(120,10,55,.40),
+             0 10px 16px rgba(194,24,91,.25)}
+.isr-check{border:none}
+.icon-btn{border:none}
+.drawer .close{border:none}
+/* 深色：淡白细环+深底座，无黑边 */
+html[data-theme="dark"] .btn-ico,html[data-theme="dark"] .util-ico,html[data-theme="dark"] .col-ico,
+html[data-theme="dark"] .cat-ico,html[data-theme="dark"] .avatar.initial,html[data-theme="dark"] .logo{
+  border:none;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.5),
+             inset 0 -5px 0 rgba(0,0,0,.42),
+             0 5px 0 rgba(0,0,0,.55),
+             0 10px 16px rgba(0,0,0,.45)}
+html[data-theme="dark"] .util-tile,html[data-theme="dark"] .collection,html[data-theme="dark"] .cat-tile,
+html[data-theme="dark"] .chip,html[data-theme="dark"] .filter-btn,html[data-theme="dark"] .col-more,
+html[data-theme="dark"] .card,html[data-theme="dark"] .seg,html[data-theme="dark"] .boards,
+html[data-theme="dark"] .search-box,html[data-theme="dark"] .icon-style-row,
+html[data-theme="dark"] .card-actions .btn,html[data-theme="dark"] .d-actions .btn{
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.12),
+             inset 0 -4px 0 rgba(0,0,0,.35),
+             0 5px 0 rgba(0,0,0,.55),
+             0 10px 16px rgba(0,0,0,.45)}
+html[data-theme="dark"] .avatar{outline:1px solid rgba(255,255,255,.12);
+  box-shadow:0 4px 12px rgba(0,0,0,.4)}
+html[data-theme="dark"] .util-tile:active,html[data-theme="dark"] .collection:active,
+html[data-theme="dark"] .cat-tile:active,html[data-theme="dark"] .chip:active,
+html[data-theme="dark"] .card-actions .btn:active,html[data-theme="dark"] .d-actions .btn:active{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),
+             inset 0 -1.5px 0 rgba(0,0,0,.4),
+             0 1px 0 rgba(0,0,0,.55),
+             0 3px 6px rgba(0,0,0,.4)}
