@@ -2063,3 +2063,63 @@ html[data-theme="dark"] .avatar.initial{color:#fff!important}
     width:21px;height:21px;min-width:21px}
   .card-actions .btn .btn-ico svg,.d-actions .btn .btn-ico svg{width:12.5px;height:12.5px}
 }
+
+/* ===== 定调：原有好看版结构，只把颜色光泽适配金属银白（Young）=====
+   布局/图标/按键/卡片结构恢复原有；按键面改银白金属光泽与卡片同色系，
+   彩色只留图标和文字点缀，不再彩虹实心面破坏整体。下载键粉色保留。 */
+.card-actions .btn.ghost,.d-actions .btn.ghost{
+  background:
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.85) 44%,rgba(255,255,255,.25) 54%,transparent 66%),
+    linear-gradient(158deg,#ffffff 0%,#e9edf2 34%,#ccd4df 56%,#f6f8fb 68%,#d9dfe8 100%);
+  box-shadow:inset 0 0 0 1px rgba(90,100,115,.45),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -6px 9px -6px rgba(105,118,135,.50),
+    0 3px 7px rgba(90,100,115,.22)}
+.card-actions .btn.ghost:nth-child(2),.d-actions .btn.ghost:nth-child(2){color:#1565c0}
+.card-actions .btn.ghost:nth-child(3),.d-actions .btn.ghost:nth-child(3){color:#6d28d9}
+.card-actions .btn.ghost:nth-child(4),.d-actions .btn.ghost:nth-child(4){color:#c2410c}
+.card-actions .btn.ghost:nth-child(5),.d-actions .btn.ghost:nth-child(5){color:#0f766e}
+.card-actions .btn.ghost:nth-child(6),.d-actions .btn.ghost:nth-child(6){color:#4338ca}
+html[data-theme="dark"] .card-actions .btn.ghost,
+html[data-theme="dark"] .d-actions .btn.ghost{
+  background:
+    linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 44%,transparent 62%),
+    linear-gradient(158deg,#565e6a 0%,#3c424c 38%,#2b3038 60%,#474e59 100%);
+  box-shadow:inset 0 0 0 1px rgba(210,218,228,.32),
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -7px 10px -6px rgba(0,0,0,.58),0 3px 7px rgba(0,0,0,.4)}
+html[data-theme="dark"] .card-actions .btn.ghost:nth-child(2),
+html[data-theme="dark"] .d-actions .btn.ghost:nth-child(2){color:#7dd3fc}
+html[data-theme="dark"] .card-actions .btn.ghost:nth-child(3),
+html[data-theme="dark"] .d-actions .btn.ghost:nth-child(3){color:#c4b5fd}
+html[data-theme="dark"] .card-actions .btn.ghost:nth-child(4),
+html[data-theme="dark"] .d-actions .btn.ghost:nth-child(4){color:#fdba74}
+html[data-theme="dark"] .card-actions .btn.ghost:nth-child(5),
+html[data-theme="dark"] .d-actions .btn.ghost:nth-child(5){color:#5eead4}
+html[data-theme="dark"] .card-actions .btn.ghost:nth-child(6),
+html[data-theme="dark"] .d-actions .btn.ghost:nth-child(6){color:#a5b4fc}
+
+/* ===== 精确要求：样式/形状/布局不变，材质换动态金属（Young）=====
+   彩色图标保留颜色，表面加金属光泽流动扫过；卡片按键同材质流动。
+   只动光泽层 transform，低耗电；减动效停。图标完整无裁切不变。 */
+.btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,
+.avatar.initial::after{
+  content:""!important;display:block!important;position:absolute;inset:0;
+  border-radius:inherit;pointer-events:none;z-index:2;opacity:1;mix-blend-mode:normal;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.42) 46%,
+    rgba(255,255,255,.12) 54%,transparent 68%);
+  background-size:260% 100%;background-position:120% 0;
+  animation:metal-flow 7s ease-in-out infinite}
+.card-actions .btn,.d-actions .btn,.chip,.filter-btn{position:relative;overflow:hidden}
+.card-actions .btn::after,.d-actions .btn::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.38) 46%,
+    rgba(255,255,255,.10) 54%,transparent 68%);
+  background-size:260% 100%;background-position:120% 0;
+  animation:metal-flow 8s ease-in-out infinite}
+@keyframes metal-flow{
+  0%,55%{background-position:120% 0}
+  85%,100%{background-position:-60% 0}}
+@media(prefers-reduced-motion:reduce){
+  .btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,
+  .avatar.initial::after,.card-actions .btn::after,.d-actions .btn::after{animation:none}}
