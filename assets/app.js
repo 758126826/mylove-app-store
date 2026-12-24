@@ -341,8 +341,14 @@ function iconFallback(catId, cls) {
 
 function allItems() { return fullItems ? curated.concat(fullItems) : curated; }
 let directLinks = {};
+const DIRECT_ALIAS = {"优酷视频":"优酷","滴滴":"滴滴出行","QQ音乐":"QQ音乐"};
 function directFor(it) {
-  return directLinks[it.fullName] || directLinks[it.name] || null;
+  // APK 直链只给安卓条目；iOS 条目走 App Store（苹果系统限制）
+  if (it.platforms && it.platforms.length===1 && it.platforms[0]==="ios") return null;
+  if (directLinks[it.fullName]) return directLinks[it.fullName];
+  if (directLinks[it.name]) return directLinks[it.name];
+  const base = String(it.name||"").split(/[-–—·]/)[0].trim();
+  return directLinks[base] || directLinks[DIRECT_ALIAS[base]] || null;
 }
 function dlBtn(it, extra) {
   const d = directFor(it);

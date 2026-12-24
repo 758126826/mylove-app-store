@@ -42,6 +42,19 @@ ICO_DL = btn_ico("#f9a8c9,#e75480 60%,#c2185b", '<path d="M12 4v11m0 0 4-4m-4 4-
 ICO_CODE = btn_ico("#a5b4fc,#6366f1 60%,#4338ca", '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>')
 ICO_DOC = btn_ico("#7dd3fc,#1e88e5 60%,#1565c0", '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>')
 
+DIRECT_ALIAS = {"优酷视频": "优酷", "滴滴": "滴滴出行"}
+def direct_for(it):
+    """APK 直链只给安卓条目；iOS 条目走 App Store。名称带后缀的按主段/别名匹配。"""
+    plats = it.get("platforms") or []
+    if plats == ["ios"]:
+        return None
+    d = DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name"))
+    if d:
+        return d
+    base = re.split(r"[-–—·]", str(it.get("name") or ""))[0].strip()
+    return DIRECT.get(base) or DIRECT.get(DIRECT_ALIAS.get(base))
+
+
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -141,7 +154,7 @@ def card_html(it, cats):
     {rate}
     <div class="badges">{''.join(badges)}</div>
     <div class="meta">{meta}</div>
-    <div class="card-actions"><a class="btn" href="{esc((DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name")) or {}).get("url") or it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"直接下载" if (DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name"))) else "去官方商店" if it.get("storeEntry") else "下载"}</a></div>
+    <div class="card-actions"><a class="btn" href="{esc((direct_for(it) or {}).get("url") or it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"直接下载" if direct_for(it) else "去官方商店" if it.get("storeEntry") else "下载"}</a></div>
   </article>'''
 
 
@@ -255,8 +268,8 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 {f'<p class="rate-line">{rating_line}</p>' if rating_line else '<p class="rate-line">☆ 暂无评价</p>'}
 <p>版本 {esc(it.get("version") or it.get("versionNote") or "以来源为准")} · 更新 {esc(it.get("updatedAt") or "—")} · 来源 {esc(it.get("source"))}{" · 价格 " + esc(it["price"]) if it.get("price") else ""}{" · 开源" if it.get("openSource") else ""}</p>
 {f'<div class="shots">{shots}</div>' if shots else ""}
-<p><a class="btn" href="{esc((DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name")) or {}).get("url") or it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"直接下载" if (DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name"))) else "去官方商店下载（直链未核实到）" if it.get("storeEntry") else "官方下载"}</a>
-{(lambda _d: f'<p>下载来源：{esc(_d.get("source") or "直接下载")}' + (f' · 版本 {esc(_d["versionName"])}' if _d.get('versionName') else '') + ('。第三方直链非开发者官网，包名已核对一致，安装前请核对签名。</p>' if _d.get('sourceType')=='thirdparty' else '。</p>'))(DIRECT.get(it.get('fullName')) or DIRECT.get(it.get('name')) or {}) if (DIRECT.get(it.get('fullName')) or DIRECT.get(it.get('name'))) else ''}
+<p><a class="btn" href="{esc((direct_for(it) or {}).get("url") or it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"直接下载" if direct_for(it) else "去官方商店下载（直链未核实到）" if it.get("storeEntry") else "官方下载"}</a>
+{(lambda _d: f'<p>下载来源：{esc(_d.get("source") or "直接下载")}' + (f' · 版本 {esc(_d["versionName"])}' if _d.get('versionName') else '') + ('。第三方直链非开发者官网，包名已核对一致，安装前请核对签名。</p>' if _d.get('sourceType')=='thirdparty' else '。</p>'))(direct_for(it) or {}) if direct_for(it) else ''}
 {f'<a class="btn ghost" href="{esc(it["repoUrl"])}" target="_blank" rel="noopener">{ICO_CODE}源码仓库</a>' if it.get("repoUrl") else ""}
 <a class="btn ghost" href="../../#app/{quote(it["id"], safe="")}">{ICO_DOC}在商店打开（评价/版本历史）</a></p>
 <h2>安全信息</h2>
