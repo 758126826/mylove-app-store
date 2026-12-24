@@ -62,14 +62,15 @@ const P = {
   layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
 };
 
-/* 图标风格：14 套真实图标系统可选（assets/icon-styles.js），默认 Solar 双色；缺图回退 Solar */
-let iconStyle = localStorage.getItem("mlas-icon-style") || "solar";
+/* 图标风格：默认「模块原版」与 My Love 模块 chip 图形一致；右上角可换其他真人设计套；缺图回退模块原版。
+   存储键 v2：旧版默认 Solar 的残留选择失效，打开即模块原版。 */
+let iconStyle = localStorage.getItem("mlas-icon-style-v2") || "module";
 const iconSets = () => (window.ICON_STYLES && window.ICON_STYLES.sets) || {};
-if (!iconSets()[iconStyle]) iconStyle = "solar";
+if (!iconSets()[iconStyle]) iconStyle = "module";
 function svgIcon(key) {
   const sets = iconSets();
   const hit = (sets[iconStyle] && sets[iconStyle].icons[key]) ||
-              (sets.solar && sets.solar.icons[key]);
+              (sets.module && sets.module.icons[key]);
   if (hit) return `<svg viewBox="${hit[0]}" aria-hidden="true">${hit[1]}</svg>`;
   return `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[key] || P.grid}</svg>`;
 }
@@ -77,24 +78,25 @@ function openIconStylePanel() {
   const sets = iconSets();
   const preview = ["heart", "download", "shield", "search", "gear", "chat"];
   const grads = ["pink", "orange", "blue", "green", "violet", "cyan"];
-  const order = ["solar","hugeicons","mingcute","iconpark","fluent","iconoir","carbon","ion",
+  const order = ["module","solar","hugeicons","mingcute","iconpark","fluent","iconoir","carbon","ion",
                  "lucide","phosphor","tabler","material","heroicons","remix"];
   const rows = order.filter((id) => sets[id]).map((id) => {
     const s = sets[id];
     const tiles = preview.map((k, i) => {
-      const hit = s.icons[k] || (sets.solar && sets.solar.icons[k]);
+      const hit = s.icons[k] || (sets.module && sets.module.icons[k]);
       return `<span class="btn-ico" style="background:linear-gradient(145deg,${TONES[grads[i]]})"><svg viewBox="${hit[0]}">${hit[1]}</svg></span>`;
     }).join("");
     return `<button class="icon-style-row${id === iconStyle ? " on" : ""}" data-icon-style="${id}">
       <span class="isr-main"><b>${s.name}</b><small>${s.desc} · ${s.license}</small></span>
       <span class="isr-tiles">${tiles}</span>${id === iconStyle ? '<span class="isr-check">已选</span>' : ""}</button>`;
   }).join("");
-  openPanel("图标风格（14 套任选）",
-    `<p class="orig-desc">点一套，整站图标图形立刻换成那套并记住。个别图形某套没有时自动用 Solar 补齐。苹果 SF Symbols / 三星 One UI 为专有图标，只能借鉴风格不能照搬，未收录。</p>
+  openPanel("图标风格（15 套任选）",
+    `<p class="orig-desc">默认「模块原版」与 My Love 模块图标一模一样。点一套，整站图形立刻换并记住；缺图用模块原版补齐。</p>
+     <p class="orig-desc"><b>真人设计排行</b>（按设计水准/辨识度/完整度）：1 苹果 SF Symbols（Apple 设计团队，7000+，专有仅限苹果平台，不可用）2 Streamline（8 名资深设计师团队，付费订阅，未收录）3 Nucleo（付费，未收录）4 微软 Fluent（微软设计团队，MIT，已收录）5 谷歌 Material Symbols（Google，Apache 2.0，已收录）6 Solar（480 Design，CC BY 4.0，已收录）7 Hugeicons（MIT，已收录）8 IconPark（字节跳动设计团队，Apache 2.0，已收录）9 MingCute（MingCute Design，Apache 2.0，已收录）10 Phosphor（MIT，已收录）。三星 One UI 同为专有，不可用。</p>
      <div class="icon-style-list">${rows}</div>`);
   document.querySelectorAll("[data-icon-style]").forEach((b) => b.onclick = () => {
     iconStyle = b.dataset.iconStyle;
-    localStorage.setItem("mlas-icon-style", iconStyle);
+    localStorage.setItem("mlas-icon-style-v2", iconStyle);
     render(); openIconStylePanel();
   });
 }

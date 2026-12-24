@@ -672,3 +672,25 @@ html[data-theme="dark"] .icon-style-row.on{background:#3a2430}
 .isr-check{flex:none;background:#e91e63;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;
   border:1.5px solid #241a12}
 @media(max-width:520px){.isr-tiles .btn-ico:nth-child(n+5){display:none}.isr-main small{font-size:11px}}
+
+/* ===== 图标底衬逐项照搬模块泡泡便当 .chip（Young：与模块不一致）=====
+   模块原参数：40x40、border-radius:14px(bento)、border:2px solid #241a12、
+   box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px rgba(0,0,0,.18)（柔影，非硬偏移）、
+   svg 21x21（占比52.5%）、stroke #fff 1.9 圆头、渐变145deg三段。无斜向光泽层。
+   小尺寸按同比例：32->r11/svg17，23->r8/svg12.5，30->r11/svg16。 */
+.btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,.avatar.initial::after{display:none}
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico{
+  border:2px solid #241a12;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px rgba(0,0,0,.18)}
+.util-ico,.cat-ico,.col-ico,.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico{
+  width:40px;height:40px;min-width:40px;border-radius:14px}
+.util-ico svg,.cat-ico svg,.col-ico svg,.top-actions .icon-btn .btn-ico svg,#themeBtn .btn-ico svg{width:21px;height:21px}
+.drawer .close .btn-ico{width:40px;height:40px;border-radius:14px}
+.drawer .close .btn-ico svg{width:21px;height:21px}
+.fav .btn-ico{width:32px;height:32px;border-radius:11px}
+.fav .btn-ico svg{width:17px;height:17px}
+.boards .btn-ico,.isr-tiles .btn-ico{width:30px;height:30px;min-width:30px;border-radius:11px}
+.boards .btn-ico svg,.isr-tiles .btn-ico svg{width:16px;height:16px}
+.btn-ico{border-width:1.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.16)}
+.top-actions .icon-btn:active .btn-ico{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 8px rgba(0,0,0,.18)}
+@media(max-width:640px){.top-actions .icon-btn,.top-actions .icon-btn .btn-ico{width:40px;height:40px;min-width:40px}}
