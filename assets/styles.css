@@ -1318,3 +1318,134 @@ html[data-theme="dark"] .card-actions .btn:active,html[data-theme="dark"] .d-act
     0 3px 7px rgba(0,0,0,.42)}
 html[data-theme="dark"] .avatar{
   box-shadow:0 1px 1px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.42),0 12px 20px -8px rgba(0,0,0,.55)}
+
+/* ===== 银白金属卡片（Young 定，借鉴 SukiSU 管理器模块卡）=====
+   银白渐变面（亮银->浅灰）+ 斜向镜面光泽带 + 拉丝金属细纹 + 大圆角 + 柔和中性投影。
+   专题/分类/工具/软件卡片/详情卡统一；图标按键现状不动。
+   浅色银白、深色深银灰；文字对比度达标（正文/次文均 AA 以上）。 */
+.card,.own-card,.collection,.cat-tile,.util-tile,.filter-panel,
+.review,.rel,.review-bar,.ext-review,.icon-style-row,.empty{
+  background:
+    linear-gradient(115deg,transparent 26%,rgba(255,255,255,.60) 44%,rgba(255,255,255,.18) 57%,transparent 74%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(125,135,150,.05) 1px 2px,transparent 2px 4px),
+    linear-gradient(160deg,#fdfdfe 0%,#eef0f3 34%,#dde1e7 72%,#e9ecf0 100%);
+  border:1px solid rgba(140,150,165,.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -8px 12px -8px rgba(120,130,145,.35),
+    0 2px 6px rgba(90,100,115,.12),
+    0 14px 28px -12px rgba(90,100,115,.30)}
+.card,.own-card{border-radius:26px}
+.collection,.cat-tile,.util-tile{border-radius:22px}
+.filter-panel,.review,.rel,.ext-review,.icon-style-row,.empty{border-radius:20px}
+/* 银面上次要文字转中性灰，保证可读 */
+.card .desc,.card .author,.collection small,.cat-tile small,.util-lab,
+.review .muted,.rel .muted,.ext-review .muted{color:#4c5563}
+.card:active,.cat-tile:active,.collection:active,.util-tile:active{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.8),
+    inset 0 -5px 9px -6px rgba(120,130,145,.35),
+    0 1px 3px rgba(90,100,115,.16),
+    0 6px 14px -8px rgba(90,100,115,.28)}
+.cat-tile.on,.collection.on,.icon-style-row.on{
+  border:1px solid rgba(194,24,91,.45);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(194,24,91,.45),
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 2px 6px rgba(90,100,115,.14),
+    0 12px 24px -12px rgba(90,100,115,.30)}
+/* 深色：深银灰金属，光泽带收敛 */
+html[data-theme="dark"] .card,html[data-theme="dark"] .own-card,
+html[data-theme="dark"] .collection,html[data-theme="dark"] .cat-tile,
+html[data-theme="dark"] .util-tile,html[data-theme="dark"] .filter-panel,
+html[data-theme="dark"] .review,html[data-theme="dark"] .rel,
+html[data-theme="dark"] .review-bar,html[data-theme="dark"] .ext-review,
+html[data-theme="dark"] .icon-style-row,html[data-theme="dark"] .empty{
+  background:
+    linear-gradient(115deg,transparent 26%,rgba(255,255,255,.15) 44%,rgba(255,255,255,.05) 57%,transparent 74%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.06) 1px 2px,transparent 2px 4px),
+    linear-gradient(160deg,#3d414a 0%,#2e323a 38%,#23262d 76%,#2d313a 100%);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.20),
+    inset 0 -9px 13px -8px rgba(0,0,0,.55),
+    0 2px 6px rgba(0,0,0,.38),
+    0 15px 29px -12px rgba(0,0,0,.58)}
+html[data-theme="dark"] .card .desc,html[data-theme="dark"] .card .author,
+html[data-theme="dark"] .collection small,html[data-theme="dark"] .cat-tile small,
+html[data-theme="dark"] .util-lab,html[data-theme="dark"] .review .muted,
+html[data-theme="dark"] .rel .muted,html[data-theme="dark"] .ext-review .muted{color:#d3d7df}
+html[data-theme="dark"] .card:active,html[data-theme="dark"] .cat-tile:active,
+html[data-theme="dark"] .collection:active,html[data-theme="dark"] .util-tile:active{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.14),
+    inset 0 -5px 9px -6px rgba(0,0,0,.55),
+    0 1px 3px rgba(0,0,0,.45),
+    0 7px 15px -8px rgba(0,0,0,.55)}
+
+/* ===== 图标与银白金属卡对应（Young 定）=====
+   阴影由暖粉棕改银灰冷色调（与卡面一致，不发脏）；饱和度略收不与银白打架；
+   光源左上与卡面斜向光泽带同向；软件头像银灰细环。图形与弧度不变。 */
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.logo,.search-box>svg,
+.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico,
+.boards .btn-ico,.isr-tiles .btn-ico,.fav .btn-ico{
+  filter:saturate(.88);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.50),
+    inset 0 7px 9px -6px rgba(255,255,255,.30),
+    inset 0 -6px 9px -5px rgba(30,38,50,.30),
+    0 1px 1px rgba(70,80,95,.24),
+    0 3px 5px rgba(70,80,95,.20),
+    0 11px 19px -5px rgba(90,102,120,.28)}
+button:active .btn-ico,button:active .util-ico,button:active .col-ico,
+button:active .cat-ico,.top-actions .icon-btn:active .btn-ico,
+.drawer .close:active .btn-ico,.fav:active .btn-ico{
+  filter:saturate(.88) brightness(.98);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.38),
+    inset 0 5px 7px -5px rgba(255,255,255,.22),
+    inset 0 -5px 7px -4px rgba(30,38,50,.40),
+    0 1px 2px rgba(70,80,95,.32),
+    0 2px 4px rgba(70,80,95,.22),
+    0 5px 9px -3px rgba(90,102,120,.24)}
+/* 光源左上，与卡面 115deg 光泽带同向 */
+.btn-ico::before,.util-ico::before,.col-ico::before,.cat-ico::before,
+.avatar.initial::before,.logo::before{
+  background:
+    radial-gradient(130% 130% at 30% 12%,rgba(255,255,255,.34),rgba(255,255,255,.08) 38%,transparent 60%),
+    radial-gradient(145% 145% at 34% 24%,transparent 56%,rgba(30,38,50,.06) 82%,rgba(30,38,50,.15) 100%),
+    linear-gradient(115deg,rgba(255,255,255,.12),transparent 42%,transparent 70%,rgba(30,38,50,.10))}
+/* 软件头像：银灰细环 + 冷色投影，与金属卡统一 */
+.avatar,.d-head .avatar,.avatar.sm{
+  outline:1px solid rgba(140,150,165,.45);outline-offset:-1px;
+  box-shadow:0 1px 1px rgba(70,80,95,.16),0 4px 9px rgba(70,80,95,.16),0 12px 20px -8px rgba(90,102,120,.30)}
+.avatar.initial{outline:none}
+html[data-theme="dark"] .btn-ico,html[data-theme="dark"] .util-ico,html[data-theme="dark"] .col-ico,
+html[data-theme="dark"] .cat-ico,html[data-theme="dark"] .avatar.initial,html[data-theme="dark"] .logo{
+  filter:saturate(.88);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.38),
+    inset 0 7px 9px -6px rgba(255,255,255,.20),
+    inset 0 -8px 10px -5px rgba(0,0,0,.50),
+    0 1px 1px rgba(0,0,0,.45),
+    0 3px 6px rgba(0,0,0,.42),
+    0 12px 20px -6px rgba(0,0,0,.55)}
+html[data-theme="dark"] .avatar,html[data-theme="dark"] .d-head .avatar{
+  outline:1px solid rgba(190,198,210,.35);
+  box-shadow:0 1px 1px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.42),0 12px 20px -8px rgba(0,0,0,.55)}
+
+/* 银面加深一档（浅色太淡金属感弱）+ 品牌头像保护 */
+.card,.own-card,.collection,.cat-tile,.util-tile,.filter-panel,
+.review,.rel,.review-bar,.ext-review,.icon-style-row,.empty{
+  background:
+    linear-gradient(115deg,transparent 24%,rgba(255,255,255,.72) 43%,rgba(255,255,255,.22) 56%,transparent 73%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(110,122,140,.06) 1px 2px,transparent 2px 4px),
+    linear-gradient(160deg,#f7f8fa 0%,#e3e7ed 36%,#ccd3dd 74%,#dde2e9 100%)}
+.card .desc,.card .author,.collection small,.cat-tile small,.util-lab,
+.review .muted,.rel .muted,.ext-review .muted{color:#424b58}
+/* 品牌头像原图不动：无滤镜、无饱和度调整，银灰细环+柔和投影衬托，
+   粉色爱心在银白上对比更强；卡面光泽带不覆盖头像（头像独立层） */
+.logo{filter:none;outline:1px solid rgba(140,150,165,.45);outline-offset:-1px;
+  box-shadow:0 1px 1px rgba(70,80,95,.16),0 4px 10px rgba(70,80,95,.18),0 12px 20px -8px rgba(90,102,120,.30)}
+.logo img,.avatar img{filter:none}
+html[data-theme="dark"] .logo{outline:1px solid rgba(190,198,210,.35)}
