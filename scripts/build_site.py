@@ -161,6 +161,9 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc[:150])}">
 <meta property="og:type" content="website">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/icon-180.png">
+<meta property="og:image" content="{BASE}assets/icons/og-image.png">
 <link rel="stylesheet" href="../../{css_href}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
