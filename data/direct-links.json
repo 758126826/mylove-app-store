@@ -1,8 +1,8 @@
 {
- "checkedAt": "2026-12-24T09:38:49.490230+00:00",
+ "checkedAt": "2026-12-24T09:48:01.332243+00:00",
  "total": 93,
- "okCount": 2,
- "failCount": 91,
+ "okCount": 8,
+ "failCount": 85,
  "links": {
   "微信": {
    "package": "com.tencent.mm",
@@ -12,13 +12,61 @@
    "contentType": "application/vnd.android.package-archive",
    "officialPage": "https://weixin.qq.com/"
   },
+  "哔哩哔哩": {
+   "package": "tv.danmaku.bili",
+   "name": "哔哩哔哩",
+   "url": "https://dl.hdslb.com/mobile/latest/iBiliPlayer-bili.apk",
+   "size": 191736814,
+   "contentType": "application/vnd.android.package-archive",
+   "officialPage": "https://www.bilibili.com/"
+  },
+  "Keep": {
+   "package": "com.gotokeep.keep",
+   "name": "Keep",
+   "url": "https://dl-android.keepcdn.com/release/apk/keep_keep_9.1.170_4fd3c7c8.apk",
+   "size": 145800298,
+   "contentType": "application/vnd.android.package-archive",
+   "officialPage": "https://www.gotokeep.com/"
+  },
+  "Telegram": {
+   "package": "org.telegram.messenger",
+   "name": "Telegram",
+   "url": "https://cdn4.telesco.pe/file/Telegram.apk?token=OKpCoAcRR_AbNuQId7lhft4A0cZUz7ptc-hfOByNZCjR-U9MRNY1SMQv85B_BIAIWhfSNorw3P4Z5eCY53uOCTzOC7GkRY96fA0GWWU_BJLa-zwUPjz362f7GgcGv__3FSyicbilWC09oS7JD1inHiMfqZvCunwJnhzUK7PsMl0wAq1JXxx2b0rebMSp5Kx3AkjvVlZRjqBXK2-eeJG7pFcdRX9brcwFpCiGjrKHhLL3KcSpA_04BepgAWgRmcqw1ODaeDnf5YNPJfuMA6tvVOmns-YpZVfL3JgyRfmDvnc6sgTA-XCD0fFkzT1VVWrGiRy-XZrCFUWvUWY3_ryOthxYwnLESQvFt6g5NbPyXYqqMuZsC8u87xX110ADluBfiJl3tq10RJ5XFmy6VBSj9zOg7JdIu_AGuUSv7yVG-_uIyX_LPBSwXePHYCHSMCHqdkvjHcU5PBnXPP3-a4GQIAwue3fPMTxKKa4aoaEK60bU6QXaPlB-a2oQR8nMITN4dfKFU7cl-hxZAJY1hycwqhMLbu3ibaXIYMiZPT4N1C3DQHtiItHq8e0AnwC8GO0UKn8UVChC6qidOH5kKvmT4yNsk9KzA_N2xuKCukxq6U6NMsOZF3x6h552aFAf1LOohVl284WvFdyKKrfAogE9-CEGt3hFaxKJ4d1Lp-4789sKcWtPXyPTbcp6JTGnHld_3R8vQ3orqs5smiY_1-yvserFHgb2XQlyyPJrmFkZYJCQWiR8r1vOkZ09RV5PqtsJ4-qjIDE9LrPLaIYZ9nFJ2B7zSuqiMOSIY02E9uF7hkp14Xc7MXcZ6tyzPqohQorjpNonV0BkX5RpkYs5zuftaenvd18xtGMTWpRD6Szgt0kRn21BSO-PLGf1fKSPyzFdYGFwFdw2wdACifcSV18mNNf6BGnk4vJ1VGrH0Wbj4fqJwi-UYil8nKY4uFBWt9hmBMQ6w2MyFbjLj_2co1FlClmhYuBUEn5xijeUotoybnulcWHMhuHJKnjCqccvj__pECMLG65xGzYp-TjL1k3m6xgR3BE4N19J4Hk4-h0SJGY5DZyf_8GVH2Lr16dWkDod9LzgB2orjPEj1vObD-kj8lDBVUME7P_xwq7CLvIULdjg01w0aHjOtWvwxnfWepStPtTiVY9M0OLh8yQrgAlYWff40n9CH8WdgDta-pZPgSXy6javC7TTTro1MvrHmD7CIfahxjNbnWbX03-vrs3exEgIrsBN8XgQclPUa-17WhhD10DsKX02QyRCJqQo2TztFY5JzIeupqda8I_jTeFExh7ul3opRC_pBi_zPB-zQxmoy3K6Poa9EQyaeJKjoveqKJzF3VKWPgSSu_Qr1MmqFLW-rNc9rjgS1i0kGJsW1WaZtmJla96uhv4ZCWDSzC4RrvqrWast7kyZ0wVACqMJJdEz62YEbBl6o60W82YhwTh_-YzX40T-IG-HHafw9IurtIW4TigdMxuvT7P_vN_Sl8DTp42V1b-ZPMSkSYvVr6zRMSKvmf6Iz_gFRYzbjmZwIPh6hQBdTPsXVPcmMP5co5KDqVhd7FeEEoiLGsX1t70UB8NO4HB5zpRWtQaX_9R05UtaLTj-JpYOGJGnSRb-X4bdYspqhUPIfeAek9qtBXfjk6rcgHBeC8QoAypLpOdmc-c4K025_DGBenoJaaf0Hrrelvl5EgFG11ymRlb6rqGxpv6v1azQLT_ByeTNHvuVSkVC5b75wDxe6gnQhNxWj_8yL5VPxE6oGWPEytLS2d-65eM2-bHXAR-5tQj5HMLED-0qOA2SQVbNLlS2g8wMQHTopQwwqB97S4Ot_PCryAfipQrNVzTGin7q7eMDv-njuDdBb3WMolSIFSH60pXWQMjuQJhXOcj8DXfTRZhITN9OFJbcITnGWUPaQs7NIZCqUKiGMZSTGyMuERE9ZUTWDgUDDEvpQ3-6lq4rkCTlwUPXoRQfL7T7FULS1hdXx_e3YROFiBOWobPx_KHtCSVLc3SsX7e_5fa80VZPZau8CKtF_CScNVVnEVoOh1GVguEt",
+   "size": 98112194,
+   "contentType": "application/octet-stream",
+   "officialPage": "https://telegram.org/android"
+  },
+  "Zoom": {
+   "package": "us.zoom.videomeetings",
+   "name": "Zoom",
+   "url": "https://cdn.zoom.us/prod/7.3.0.46573/zoom.apk",
+   "size": 350706634,
+   "contentType": "binary/octet-stream",
+   "officialPage": "https://zoom.us/download"
+  },
+  "QQ音乐": {
+   "package": "com.tencent.qqmusic",
+   "name": "QQ音乐",
+   "url": "https://dldir1.qq.com/music/clntupate/QQMusic.apk",
+   "size": 60920659,
+   "contentType": "application/vnd.android.package-archive",
+   "officialPage": "https://y.qq.com/"
+  },
   "招商银行": {
    "package": "cmb.pb",
    "name": "招商银行",
-   "url": "https://download.cc.cmbimg.com/client/cmblife_website.apk",
-   "size": 125828721,
+   "url": "https://download.cc.cmbimg.com/client/cmblife64_website.apk",
+   "size": 133303785,
    "contentType": "application/vnd.android.package-archive",
    "officialPage": "https://www.cmbchina.com/"
+  },
+  "金铲铲之战": {
+   "package": "com.tencent.jkchess",
+   "name": "金铲铲之战",
+   "url": "https://dlied4.myapp.com/myapp/6337/cos.release-76468/10035674_com.tencent.jkchess_a1827907_1.2.5_BQdcAT.apk",
+   "size": 1584233354,
+   "contentType": "application/vnd.android.package-archive",
+   "officialPage": "https://jcc.qq.com/"
   }
  },
  "failed": {
@@ -26,7 +74,7 @@
    "package": "com.tencent.mobileqq",
    "name": "QQ",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "直链核实未通过",
    "officialPage": "https://im.qq.com/index/"
   },
   "支付宝": {
@@ -50,13 +98,6 @@
    "reason": "官网抓取失败:URLError",
    "officialPage": "https://www.kuaishou.com/"
   },
-  "哔哩哔哩": {
-   "package": "tv.danmaku.bili",
-   "name": "哔哩哔哩",
-   "failed": true,
-   "reason": "官网未公开直链",
-   "officialPage": "https://www.bilibili.com/"
-  },
   "美团": {
    "package": "com.sankuai.meituan",
    "name": "美团",
@@ -68,7 +109,7 @@
    "package": "com.autonavi.minimap",
    "name": "高德地图",
    "failed": true,
-   "reason": "官网抓取失败:URLError",
+   "reason": "官网未公开直链",
    "officialPage": "https://mobile.amap.com/"
   },
   "百度地图": {
@@ -96,7 +137,7 @@
    "package": "com.miHoYo.Yuanshen",
    "name": "原神",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "官网抓取失败:URLError",
    "officialPage": "https://ys.mihoyo.com/"
   },
   "和平精英": {
@@ -152,7 +193,7 @@
    "package": "com.youdao.dict",
    "name": "有道词典",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "直链核实未通过",
    "officialPage": "https://cidian.youdao.com/"
   },
   "百词斩": {
@@ -162,18 +203,11 @@
    "reason": "官网未公开直链",
    "officialPage": "https://www.baicizhan.com/"
   },
-  "Keep": {
-   "package": "com.gotokeep.keep",
-   "name": "Keep",
-   "failed": true,
-   "reason": "官网未公开直链",
-   "officialPage": "https://www.gotokeep.com/"
-  },
   "微信读书": {
    "package": "com.tencent.weread",
    "name": "微信读书",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "直链核实未通过",
    "officialPage": "https://weread.qq.com/"
   },
   "番茄小说": {
@@ -222,7 +256,7 @@
    "package": "com.suning.mobile.ebuy",
    "name": "苏宁易购",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "官网抓取失败:URLError",
    "officialPage": "https://www.suning.com/"
   },
   "转转": {
@@ -306,7 +340,7 @@
    "package": "com.tencent.karaoke",
    "name": "全民K歌",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "直链核实未通过",
    "officialPage": "https://kg.qq.com/"
   },
   "汽水音乐": {
@@ -316,32 +350,18 @@
    "reason": "官网未公开直链",
    "officialPage": "https://www.qishui.com/"
   },
-  "Telegram": {
-   "package": "org.telegram.messenger",
-   "name": "Telegram",
-   "failed": true,
-   "reason": "官网未公开直链",
-   "officialPage": "https://telegram.org/android"
-  },
   "Firefox": {
    "package": "org.mozilla.firefox",
    "name": "Firefox",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "直链核实未通过",
    "officialPage": "https://www.mozilla.org/zh-CN/firefox/android/"
-  },
-  "Zoom": {
-   "package": "us.zoom.videomeetings",
-   "name": "Zoom",
-   "failed": true,
-   "reason": "官网未公开直链",
-   "officialPage": "https://zoom.us/download"
   },
   "Notion": {
    "package": "notion.id",
    "name": "Notion",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "直链核实未通过",
    "officialPage": "https://www.notion.com/desktop"
   },
   "崩坏：星穹铁道": {
@@ -413,13 +433,6 @@
    "failed": true,
    "reason": "官网未公开直链",
    "officialPage": "https://music.163.com/"
-  },
-  "QQ音乐": {
-   "package": "com.tencent.qqmusic",
-   "name": "QQ音乐",
-   "failed": true,
-   "reason": "官网未公开直链",
-   "officialPage": "https://y.qq.com/"
   },
   "知乎": {
    "package": "com.zhihu.android",
@@ -547,13 +560,6 @@
    "reason": "官网未公开直链",
    "officialPage": "https://party.163.com/"
   },
-  "金铲铲之战": {
-   "package": "com.tencent.jkchess",
-   "name": "金铲铲之战",
-   "failed": true,
-   "reason": "官网抓取失败:URLError",
-   "officialPage": "https://jcc.qq.com/"
-  },
   "中国大学MOOC": {
    "package": "com.netease.edu.ucmooc",
    "name": "中国大学MOOC",
@@ -579,14 +585,14 @@
    "package": "com.spotify.music",
    "name": "Spotify",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "直链核实未通过",
    "officialPage": "https://www.spotify.com/download/android/"
   },
   "Chrome": {
    "package": "com.android.chrome",
    "name": "Chrome",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "直链核实未通过",
    "officialPage": "https://www.google.com/chrome/"
   },
   "YouTube": {
@@ -628,7 +634,7 @@
    "package": "com.netflix.mediaclient",
    "name": "Netflix",
    "failed": true,
-   "reason": "官网抓取失败:IncompleteRead",
+   "reason": "官网未公开直链",
    "officialPage": "https://www.netflix.com/"
   },
   "ChatGPT": {
