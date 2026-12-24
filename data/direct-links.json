@@ -1,8 +1,8 @@
 {
- "checkedAt": "2026-12-24T09:51:36.342281+00:00",
+ "checkedAt": "2026-12-24T09:55:29.679494+00:00",
  "total": 93,
- "okCount": 11,
- "failCount": 82,
+ "okCount": 10,
+ "failCount": 83,
  "links": {
   "微信": {
    "package": "com.tencent.mm",
@@ -60,6 +60,14 @@
    "contentType": "application/vnd.android.package-archive",
    "officialPage": "https://sr.mihoyo.com/"
   },
+  "明日方舟": {
+   "package": "com.hypergryph.arknights",
+   "name": "明日方舟",
+   "url": "https://ak.hycdn.cn/GzD1CpaWgmSq1wew/80.0/package/1/1/Android/80.0.0_sb09HDzirMNDNcQN/arknights-hg-2801.apk",
+   "size": 2000226133,
+   "contentType": "application/vnd.android.package-archive",
+   "officialPage": "https://ak.hypergryph.com/"
+  },
   "QQ音乐": {
    "package": "com.tencent.qqmusic",
    "name": "QQ音乐",
@@ -75,22 +83,6 @@
    "size": 133303785,
    "contentType": "application/vnd.android.package-archive",
    "officialPage": "https://www.cmbchina.com/"
-  },
-  "金铲铲之战": {
-   "package": "com.tencent.jkchess",
-   "name": "金铲铲之战",
-   "url": "https://dlied4.myapp.com/myapp/6337/cos.release-76468/10035674_com.tencent.jkchess_a1827907_1.2.5_BQdcAT.apk",
-   "size": 1584233354,
-   "contentType": "application/vnd.android.package-archive",
-   "officialPage": "https://jcc.qq.com/"
-  },
-  "Chrome": {
-   "package": "com.android.chrome",
-   "name": "Chrome",
-   "url": "https://dl.google.com/android/repository/platform-tools-latest-linux.zip",
-   "size": 9571024,
-   "contentType": "application/zip",
-   "officialPage": "https://www.google.com/chrome/"
   }
  },
  "failed": {
@@ -168,7 +160,7 @@
    "package": "com.UCMobile",
    "name": "UC浏览器",
    "failed": true,
-   "reason": "官网抓取失败:URLError",
+   "reason": "官网未公开直链",
    "officialPage": "https://www.uc.cn/"
   },
   "剪映": {
@@ -273,7 +265,7 @@
    "package": "com.suning.mobile.ebuy",
    "name": "苏宁易购",
    "failed": true,
-   "reason": "官网抓取失败:URLError",
+   "reason": "官网未公开直链",
    "officialPage": "https://www.suning.com/"
   },
   "转转": {
@@ -380,13 +372,6 @@
    "failed": true,
    "reason": "直链核实未通过",
    "officialPage": "https://www.notion.com/desktop"
-  },
-  "明日方舟": {
-   "package": "com.hypergryph.arknights",
-   "name": "明日方舟",
-   "failed": true,
-   "reason": "官网抓取失败:HTTPError",
-   "officialPage": "https://ak.hypergryph.com/"
   },
   "百度网盘": {
    "package": "com.baidu.netdisk",
@@ -553,7 +538,7 @@
    "package": "com.chinamworld.main",
    "name": "建设银行",
    "failed": true,
-   "reason": "官网抓取失败:URLError",
+   "reason": "官网未公开直链",
    "officialPage": "https://www.ccb.com/"
   },
   "美团外卖": {
@@ -569,6 +554,13 @@
    "failed": true,
    "reason": "官网未公开直链",
    "officialPage": "https://party.163.com/"
+  },
+  "金铲铲之战": {
+   "package": "com.tencent.jkchess",
+   "name": "金铲铲之战",
+   "failed": true,
+   "reason": "官网抓取失败:URLError",
+   "officialPage": "https://jcc.qq.com/"
   },
   "中国大学MOOC": {
    "package": "com.netease.edu.ucmooc",
@@ -597,6 +589,13 @@
    "failed": true,
    "reason": "直链核实未通过",
    "officialPage": "https://www.spotify.com/download/android/"
+  },
+  "Chrome": {
+   "package": "com.android.chrome",
+   "name": "Chrome",
+   "failed": true,
+   "reason": "官网未公开直链",
+   "officialPage": "https://www.google.com/chrome/"
   },
   "YouTube": {
    "package": "com.google.android.youtube",
