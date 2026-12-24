@@ -75,7 +75,7 @@ def head_ok(url):
         req=urllib.request.Request(url,headers={**UA,"Range":"bytes=0-1023"})
         with urllib.request.urlopen(req,timeout=20,context=ctx) as r:
             data=r.read(1024); final=r.geturl()
-            if r.status in (200,206) and data[:2]==b"PK":
+            if r.status in (200,206) and data[:2]==b"PK" and (".apk" in final.lower() or "apk" in r.headers.get_content_type()):
                 return final,int((r.headers.get("Content-Range") or "/0").split("/")[-1] or 0),r.headers.get_content_type()
     except Exception: pass
     return None
@@ -95,7 +95,6 @@ KNOWN={
 "全民K歌":["https://dldir1.qq.com/music/clntupate/Karaoke.apk"],
 "Notion":["https://www.notion.so/desktop/android/download"],
 "Spotify":["https://download.spotify.com/android/Spotify.apk"],
-"Chrome":["https://dl.google.com/android/repository/platform-tools-latest-linux.zip"],
 }
 def extract(html,base):
     h=html.replace("\\/","/").replace("&amp;","&")
