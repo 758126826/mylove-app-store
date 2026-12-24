@@ -131,6 +131,9 @@ Root 模块（Magisk / KernelSU / APatch / LSPosed）单独收录，每条标注
 - 无障碍：抽屉/筛选焦点管理与关闭归还、列表结果数 aria-live 播报、浅色粉/琥珀文字对比度修到 WCAG AA；EN 模式缺翻译标 Translation pending。
 - 每周精选专题自动轮换（严选/评分/星标排序按周轮换 12 款，规则公开）；下载/收藏后轻量评价提示（每款30天一次，不诱导好评）；作者认领走 GitHub Issue 模板，核实后标官方维护。
 
+- 外部审查修复（2026-12-24）：全量搜索改精简索引 data/search-index.json（数组编码，gzip 约 1.09MB）+ 分类分片详情懒加载，失败可重试，不再拉 27.6MB catalog-full；390px 横向溢出修复（scrollWidth=390）；卡片真实详情链接键盘可达、焦点归还、返回键关抽屉；自家模块/内核版本构建时从 GitHub releases 自动同步；My Love 条目补真实版本 v2.7.11 与 APK SHA-256/签名指纹，下载页明文 HTTP 风险在商店内标注（HTTPS 需域名，见路线图）；SW 只代理同源 GET、大索引不落盘、图片缓存限量；字段规范 priceModel/versionNote（占位不进版本号）；静态页更新日志清洗；EN 词典补齐；主题跟随系统；中文 404 与 help/privacy/sources/faq/changelog 静态页；feed 链接静态详情页；头像本地化 assets/appicons（520 个 0.69MB，scripts/localize_avatars.py 维护）；中间数据不进 Pages 产物。
+- 自家下载 HTTPS：下载页在 ECS（明文 HTTP），换 HTTPS 需域名+证书（Let's Encrypt）并改商店链接，未做不假装；商店内已标注风险与 SHA-256 核对。
+
 ## 路线图（未做，注明原因）
 
 - 免登录评价后端：需要自建服务器与防刷，现用 GitHub 登录评价，适配层已预留。

@@ -226,17 +226,26 @@ def main():
                   ensure_ascii=False, separators=(",", ":"))
     # RSS 更新订阅（精选层最近更新 50 条）
     import xml.sax.saxutils as xu
-    recent = sorted(curated, key=lambda i: i.get("updatedAt") or "", reverse=True)[:50]
+    from email.utils import format_datetime
+    recent = sorted([i for i in curated if i.get("updatedAt")],
+                    key=lambda i: i["updatedAt"], reverse=True)[:50]
     rss = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<rss version="2.0"><channel><title>My Love 软件商店更新</title>',
            '<link>https://758126826.github.io/mylove-app-store/</link>',
            '<description>精选软件最新版本更新</description>']
     for it in recent:
-        rss.append("<item><title>%s %s</title><link>https://758126826.github.io/mylove-app-store/#app/%s</link>"
+        ver = it.get("version") or ""
+        if ver and not any(ch.isdigit() for ch in ver):
+            ver = ""
+        title = it["name"] + (f" {ver}" if ver and ver.lower() not in it["name"].lower() else "")
+        try:
+            pub = format_datetime(datetime.fromisoformat(it["updatedAt"][:10]).replace(tzinfo=timezone.utc))
+        except Exception:
+            pub = format_datetime(datetime.now(timezone.utc))
+        rss.append("<item><title>%s</title><link>https://758126826.github.io/mylove-app-store/apps/%s/</link>"
                    "<description>%s</description><pubDate>%s</pubDate></item>" % (
-                       xu.escape(it["name"]), xu.escape(it.get("version") or ""),
-                       xu.escape(it["id"]), xu.escape(it.get("zh") or it.get("en") or ""),
-                       xu.escape(it.get("updatedAt") or "")))
+                       xu.escape(title), xu.escape(it["id"]),
+                       xu.escape(it.get("zh") or it.get("en") or ""), pub))
     rss.append("</channel></rss>")
     open(os.path.join(os.path.dirname(DATA), "feed.xml"), "w", encoding="utf-8").write("\n".join(rss))
     # 来源健康状态：各数据源文件条数与生成时间（每日同步日志口径）

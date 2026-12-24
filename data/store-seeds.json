@@ -5266,14 +5266,28 @@
    "forks": 0,
    "license": "",
    "openSource": false,
-   "version": "以官网为准",
-   "updatedAt": "",
+   "version": "v2.7.11",
+   "updatedAt": "2026-12-22",
    "homepage": "http://121.43.61.114/mylove/",
    "repoUrl": "http://121.43.61.114/mylove/",
    "downloadUrl": "http://121.43.61.114/mylove/",
    "install": {},
    "topics": [],
-   "history": [],
+   "history": [
+    {
+     "version": "v2.7.11",
+     "date": "2026-12-22",
+     "notes": "修复轮11",
+     "assets": [
+      {
+       "name": "MyLove.apk",
+       "size": 118813073,
+       "sha256": "aea462d67e157bcc0c3a02511476a39dcbe53f7677e9e93cf3b98c79ee0d1715",
+       "url": "http://121.43.61.114/mylove/MyLove.apk"
+      }
+     ]
+    }
+   ],
    "storeEntry": true,
    "price": "免费",
    "pinned": true,
@@ -5283,7 +5297,28 @@
     "数据存自有服务器"
    ],
    "audience": "家人之间互相守护",
-   "screenshots": []
+   "screenshots": [],
+   "fileSize": 118813073,
+   "securityCheck": {
+    "date": "2026-12-24",
+    "result": "已核实下载页 MyLove.apk 真实文件（修复轮11）：SHA-256 与签名指纹如下；下载页为明文 HTTP，传输途中可能被篡改，下载后务必核对 SHA-256 一致再安装",
+    "apk": {
+     "package": "app.paralino.android",
+     "versionName": "2.7.11",
+     "versionCode": 118,
+     "minSdk": 29,
+     "targetSdk": 37,
+     "abi": [
+      "arm64-v8a",
+      "x86_64"
+     ],
+     "certSha256": [
+      "a706e4b3c52194352ca35bbaf9888410ce78e8299054c56f38fa54a7bddf535a"
+     ]
+    },
+    "sha256": "aea462d67e157bcc0c3a02511476a39dcbe53f7677e9e93cf3b98c79ee0d1715",
+    "httpWarning": true
+   }
   },
   {
    "id": "steam-730",

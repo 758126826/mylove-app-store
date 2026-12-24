@@ -19,7 +19,9 @@ BASE = "https://758126826.github.io/mylove-app-store/"
 SKIP_DIRS = {".git", "_site", "__pycache__", "scripts", "tests", "docs"}
 SKIP_FILES = {"data/fdroid.json", "data/flathub.json", "data/homebrew.json",
               "data/scoop.json", "data/winget.json", "data/winget-index.json",
-              "data/github.json"}
+              "data/github.json", "data/discovery.json", "data/store-seeds.json",
+              "data/blocklist.json", "data/catalog-full.json", "data/seeds.json",
+              "data/apple.json", "feed.xml"}  # 中间数据不进 Pages 产物；feed 构建时重写
 
 
 def esc(s):
@@ -27,11 +29,56 @@ def esc(s):
 
 
 def clean(s):
-    s = re.sub(r"<!--[\s\S]*?-->", " ", str(s or ""))
+    # 先反转义（修双重转义 What&#x27;s），再去标签；保留下划线与 URL 原文，不抹成空格
+    s = html.unescape(html.unescape(str(s or "")))
+    s = re.sub(r"<!--[\s\S]*?-->", " ", s)
     s = re.sub(r"<[^>]+>", " ", s)
     s = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", s)
-    s = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", s)
-    return re.sub(r"\s+", " ", re.sub(r"[#>*`_~|]+", " ", s)).strip()
+    s = re.sub(r"\[([^\]]*)\]\((https?://[^)\s]+)\)", r"\1 \2", s)
+    s = re.sub(r"(?m)^\s{0,3}#{1,6}\s*", "", s)
+    s = re.sub(r"[*`~|]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def truncate(s, n=220):
+    """按句/词边界截断，不切断单词与 URL。"""
+    if len(s) <= n:
+        return s
+    cut = s[:n]
+    for sep in ("。", "！", "？", ". ", "! ", "? ", "；", "; ", "，", ", ", " "):
+        i = cut.rfind(sep)
+        if i > n * 0.5:
+            return cut[:i + len(sep)].strip() + "…"
+    return cut.rstrip() + "…"
+
+
+PLACEHOLDER_VERSIONS = {"持续更新", "以商店为准", "以官方为准", "以官网为准",
+    "以官方仓库为准", "nightly", "continuous", "tip", "ota", "latest",
+    "beta", "preview", "nightly-builds", "continuous-build",
+    "prerelease-alpha", "dash-sample-apps"}
+
+
+def normalize(it, build_day):
+    """字段规范：占位文字不进 version；priceModel/versionNote/addedAt/verifiedAt 显式化。"""
+    it = dict(it)
+    v = (it.get("version") or "").strip()
+    if v and (v in PLACEHOLDER_VERSIONS or v.lower() in PLACEHOLDER_VERSIONS
+              or not re.search(r"\d", v)):
+        it["versionNote"] = v
+        it["version"] = ""
+    elif v:
+        it.setdefault("versionNote", "")
+    price = it.get("price") or ""
+    it["priceModel"] = ("free" if (it.get("openSource") or re.search(r"免费|Free", price))
+                        else "paid" if price else "unknown")
+    it.setdefault("addedAt", build_day)
+    sc = it.get("securityCheck") or {}
+    it["verifiedAt"] = sc.get("date") or ""
+    for src in it.get("sources") or []:
+        sv = (src.get("version") or "").strip()
+        if sv and (sv in PLACEHOLDER_VERSIONS or not re.search(r"\d", sv)):
+            src["version"] = ""
+    return it
 
 
 def score(it, now):
@@ -52,6 +99,7 @@ def card_html(it, cats):
     if cat:
         badges.append(f'<span class="tag">{esc(cat.get("zh"))}</span>')
     badges.append(f'<span class="tag plat">{esc(it.get("source"))}</span>')
+    badges.append('<span class="tag plat">精选</span>')
     if it.get("officialMaintained"):
         badges.append('<span class="tag trust">✓ 官方维护</span>')
     elif it.get("verify") == "official" or it.get("pinned"):
@@ -111,7 +159,7 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
     # 最近 3 版摘要
     vers = []
     for rel in (it.get("history") or [])[:3]:
-        note = clean(rel.get("notes"))[:220]
+        note = truncate(clean(rel.get("notes")), 220)
         vers.append(f'<div class="rel"><div class="rel-head"><b>{esc(rel.get("version"))}</b>'
                     f'<time>{esc(rel.get("date"))}</time></div>'
                     + (f'<p class="change"><b>本版变化：</b>{esc(note)}</p>' if note else "")
@@ -132,8 +180,14 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
     apk = sc.get("apk") or {}
     if apk.get("certSha256"):
         sec.append(f'签名证书 SHA256：<code class="cert">{esc(apk["certSha256"][0])}</code>')
+    if sc.get("sha256"):
+        sec.append(f'文件 SHA-256：<code class="cert">{esc(sc["sha256"])}</code>（核实于 {esc(sc.get("date"))}）')
     if sc.get("date") or sc.get("result"):
         sec.append(f'安全检测 {esc(sc.get("date"))} · {esc(sc.get("result"))}')
+    if (it.get("downloadUrl") or "").startswith("http://"):
+        sec.append('⚠ 下载页为明文 HTTP（无加密），传输途中可能被篡改；下载后务必核对 SHA-256 一致再安装。HTTPS 需域名与证书，已列路线图。')
+    elif not asset and not sc.get("sha256"):
+        sec.append('来源未提供校验值，本站未取得可核实的 SHA-256。')
     rc = recheck.get(it["id"])
     if rc:
         sec.append(f'最近复检：{esc(rc.get("checkedAt"))} · '
@@ -161,6 +215,12 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc[:150])}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="My Love 软件商店">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff6e8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17181c">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/icons/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/icon-180.png">
 <meta property="og:image" content="{BASE}assets/icons/og-image.png">
@@ -174,7 +234,7 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 <p class="author">{esc(it.get("author"))} · {esc(" / ".join(it.get("platforms") or []))}</p>
 <p class="d-purpose">{esc(desc)}</p>
 {f'<p class="rate-line">{rating_line}</p>' if rating_line else '<p class="rate-line">☆ 暂无评价</p>'}
-<p>版本 {esc(it.get("version") or "以来源为准")} · 更新 {esc(it.get("updatedAt") or "—")} · 来源 {esc(it.get("source"))}{" · 价格 " + esc(it["price"]) if it.get("price") else ""}{" · 开源" if it.get("openSource") else ""}</p>
+<p>版本 {esc(it.get("version") or it.get("versionNote") or "以来源为准")} · 更新 {esc(it.get("updatedAt") or "—")} · 来源 {esc(it.get("source"))}{" · 价格 " + esc(it["price"]) if it.get("price") else ""}{" · 开源" if it.get("openSource") else ""}</p>
 {f'<div class="shots">{shots}</div>' if shots else ""}
 <p><a class="btn" href="{esc(it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{"去官方商店下载" if it.get("storeEntry") else "官方下载"}</a>
 {f'<a class="btn ghost" href="{esc(it["repoUrl"])}" target="_blank" rel="noopener">源码仓库</a>' if it.get("repoUrl") else ""}
@@ -190,6 +250,187 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 </body>
 </html>
 '''
+
+
+
+def sync_own(items):
+    """自家条目版本构建时从 GitHub releases 同步（模块/内核），网络失败保留目录旧值。"""
+    import urllib.request
+    targets = {"758126826-mylove-adblock": "758126826/mylove-adblock",
+               "758126826-sm918b-susfs-kernel": "758126826/SM918B-SUSFS-Kernel"}
+    for it in items:
+        repo = targets.get(it["id"])
+        if not repo:
+            continue
+        try:
+            req = urllib.request.Request(
+                f"https://api.github.com/repos/{repo}/releases/latest",
+                headers={"Accept": "application/vnd.github+json",
+                         "User-Agent": "mylove-app-store-build"})
+            tok = os.environ.get("GITHUB_TOKEN")
+            if tok:
+                req.add_header("Authorization", "Bearer " + tok)
+            with urllib.request.urlopen(req, timeout=20) as r:
+                rel = json.loads(r.read())
+            tag = rel.get("tag_name") or ""
+            if not tag:
+                continue
+            it["version"] = tag
+            it["versionNote"] = ""
+            it["updatedAt"] = (rel.get("published_at") or "")[:10] or it.get("updatedAt")
+            it["downloadUrl"] = rel.get("html_url") or it.get("downloadUrl")
+            for src in it.get("sources") or []:
+                src["version"] = tag
+                src["updatedAt"] = it["updatedAt"]
+                src["url"] = it["downloadUrl"]
+            assets = [{"name": a["name"], "size": a.get("size") or 0,
+                       "sha256": (a.get("digest") or "").removeprefix("sha256:"),
+                       "url": a.get("browser_download_url") or ""}
+                      for a in rel.get("assets") or []]
+            hist = [h for h in (it.get("history") or []) if h.get("version") != tag]
+            it["history"] = [{"version": tag, "date": it["updatedAt"],
+                              "notes": rel.get("body") or "", "assets": assets}] + hist
+            print(f"sync_own: {repo} -> {tag}")
+        except Exception as e:
+            print(f"sync_own: {repo} 同步失败，保留旧值 {it.get('version')}（{e}）")
+
+
+PLATS = ["android", "windows", "macos", "linux", "root", "extension",
+         "ios", "jailbreak", "games", "kernel"]
+
+
+def write_search_index(build_day):
+    """全量精简索引（数组编码+字典）：搜索传输约 1MB gzip，详情再按分类取分片。"""
+    full = json.loads((ROOT / "data/catalog-full.json").read_text())["items"]
+    full = [normalize(i, build_day) for i in full]
+    cats = sorted({i["category"] for i in full})
+    srcs = sorted({s["source"] for i in full for s in (i.get("sources") or [{"source": i["source"]}])})
+    rows = []
+    for i in full:
+        pm = 0
+        for pl in i.get("platforms") or []:
+            if pl in PLATS:
+                pm |= 1 << PLATS.index(pl)
+        sm = 0
+        for s in i.get("sources") or [{"source": i["source"]}]:
+            sm |= 1 << srcs.index(s["source"])
+        rows.append([i["id"], i["name"], i.get("author") or "",
+                     (i.get("zh") or i.get("en") or "")[:60],
+                     cats.index(i["category"]), pm, srcs.index(i["source"]),
+                     i.get("downloadUrl") or i.get("repoUrl") or "",
+                     i.get("version") or "", i.get("versionNote") or "",
+                     i.get("updatedAt") or "", i.get("stars") or 0,
+                     1 if i.get("openSource") else 0, i.get("price") or "",
+                     i.get("addedAt") or "", sm])
+    out = {"generatedAt": build_day, "cats": cats, "srcs": srcs,
+           "plats": PLATS, "rows": rows}
+    (OUT / "data/search-index.json").write_text(json.dumps(
+        out, ensure_ascii=False, separators=(",", ":")))
+    # 分片同步规范化（详情 hydrate 用）
+    import collections as _c
+    shards = _c.defaultdict(list)
+    for i in full:
+        shards[i["category"]].append(i)
+    sd = OUT / "data/shards"
+    if sd.exists():
+        shutil.rmtree(sd)
+    sd.mkdir(parents=True)
+    for cat, lst in shards.items():
+        (sd / (cat + ".json")).write_text(json.dumps(
+            {"count": len(lst), "items": lst}, ensure_ascii=False,
+            separators=(",", ":")))
+    print(f"search-index: {len(rows)} 条")
+
+
+def write_feed(items, build_day):
+    import xml.sax.saxutils as xu
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    recent = sorted([i for i in items if i.get("updatedAt")],
+                    key=lambda i: i["updatedAt"], reverse=True)[:50]
+    rss = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<rss version="2.0"><channel><title>My Love 软件商店更新</title>',
+           f'<link>{BASE}</link>',
+           '<description>精选软件最新版本更新</description>']
+    for it in recent:
+        ver = it.get("version") or ""
+        title = it["name"] + (f" {ver}" if ver and ver.lower() not in it["name"].lower() else "")
+        try:
+            dt = datetime.fromisoformat(it["updatedAt"][:10]).replace(tzinfo=timezone.utc)
+            pub = format_datetime(dt)
+        except Exception:
+            pub = format_datetime(datetime.now(timezone.utc))
+        rss.append("<item><title>%s</title><link>%sapps/%s/</link>"
+                   "<description>%s</description><pubDate>%s</pubDate></item>" % (
+                       xu.escape(title), BASE, quote(it["id"], safe=""),
+                       xu.escape(it.get("zh") or it.get("en") or ""), pub))
+    rss.append("</channel></rss>")
+    (OUT / "feed.xml").write_text("\n".join(rss))
+
+
+def static_page(title, body, css_href, depth=1):
+    pre = "../" * depth
+    return f"""<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)} - My Love 软件商店</title>
+<meta name="theme-color" content="#fff6e8">
+<link rel="icon" href="{pre}assets/icons/favicon.ico">
+<link rel="stylesheet" href="{pre}{css_href}"></head>
+<body><nav aria-label="面包屑"><a href="{pre}">My Love 软件商店</a> / {esc(title)}</nav>
+<main><h1>{esc(title)}</h1>{body}</main>
+<footer><p>本站只做目录与说明，安装包来自原作者或官方商店；闭源商店只给官方链接，不抓直链不托管。</p></footer>
+</body></html>"""
+
+
+def write_static_pages(items, build_day, css_href):
+    (OUT / "404.html").write_text(static_page("页面不存在", """
+<p>你要找的页面不存在，可能已下架或链接写错了。</p>
+<form action="./" method="get" role="search"><label>搜索软件
+<input type="search" name="q" placeholder="输入软件名"></label>
+<button class="btn" type="submit" style="flex:none;padding:10px 26px">搜索</button></form>
+<p><a href="./">回商店首页</a> · <a href="help/">帮助</a></p>""", css_href, depth=0))
+    pages = {
+      "help": ("帮助", """
+<h2>怎么下载安装</h2><p>点软件卡片进详情，推荐下载按钮按你的设备选好安装包；闭源商店条目跳官方商店。安卓安装未知来源应用需在系统设置里允许该来源，装完可关回。</p>
+<h2>Root 模块怎么刷</h2><p>先备份 boot 与数据，确认模块与机型、系统、管理器的兼容；在 Magisk/KernelSU/APatch 管理器里从存储选择模块 zip 刷入并重启。变砖救急：进 Recovery 或用原厂 boot 镜像恢复，模块目录删除对应模块文件夹。</p>
+<h2>Shizuku 怎么初始化</h2><p>安装 Shizuku 后用无线调试或电脑 ADB 启动服务，重启手机后需重新启动；只给信任的应用授权。</p>
+<h2>核对 SHA-256</h2><p>详情安全信息里有校验值时，下载后比对一致再安装。Windows 用 PowerShell 的 Get-FileHash，macOS/Linux 用 shasum -a 256，安卓可用文件管理器类工具计算。明文 HTTP 下载页务必核对。</p>
+<h2>Windows winget</h2><p>详情页有安装命令的，复制到终端执行即可；装机清单可批量导出命令脚本。</p>
+<h2>iOS 外区应用</h2><p>苹果条目跳官方 App Store，中国区没有的应用需外区账号，本站不提供 IPA。</p>"""),
+      "privacy": ("隐私说明", """
+<p>本站是静态目录，不设账号、不收集个人信息、无第三方统计与广告脚本。</p>
+<p>收藏、关注、收集篮、搜索与下载记录只保存在你本机浏览器（localStorage），不上传。</p>
+<p>评价、举报、上传软件、作者认领走 GitHub Issues：提交内容与 GitHub 账号公开可见，提交前请勿填写手机号、身份证等隐私。</p>
+<p>软件图标部分热链 GitHub 头像与苹果官方图床，浏览器会向其请求图片；其余资源本站同源。</p>
+<p>离线缓存（Service Worker）只缓存本站页面与数据，可在浏览器设置里清除。</p>"""),
+      "sources": ("数据来源", """
+<p>开放源全量同步：F-Droid、Flathub、Homebrew、Scoop、Winget 官方索引、GitHub 公开仓库与自动发现。</p>
+<p>苹果应用用官方 iTunes Search API 与官方评论 RSS；华为、三星、小米、应用宝、Google Play、Steam 等闭源商店只做精选条目并跳官方链接，不抓直链、不托管安装包、不复制长说明与截图。</p>
+<p>中文说明为本站自写或来源中文；外部评分与评论标注出处；拿不到的数据如实标“以来源为准/来源未提供”，不编造。</p>
+<p>病毒/木马/窃取个人资料/盗号钓鱼/破解盗版/外挂作弊一律不收；含追踪广告的如实标注；静态检测不承诺绝对安全。权利人下架与纠错走仓库 Issue。</p>
+<p>复检口径：精选条目每日轮换复检一批（远端包头核对大小与哈希），覆盖率随轮换推进，详情页标注最近复检时间。</p>"""),
+      "faq": ("常见问题", """
+<h2>精选和全部有什么区别？</h2><p>精选是人工核实、中文说明的条目，首页默认；全部是开放源全量目录，搜索默认搜全部。</p>
+<h2>严选、官方仓库、已验签名是什么意思？</h2><p>严选=精选层+官方仓库+近2年更新+中文说明+检测通过或验证等级高。官方仓库=下载直达作者官方仓库。已验签名=检测时提取到安装包签名证书指纹，可与作者公布值核对。</p>
+<h2>为什么有些软件没有版本号？</h2><p>闭源商店或持续发布项目不提供固定版本号，如实标“以商店为准/持续更新”，不编造。</p>
+<h2>评价为什么要 GitHub 登录？</h2><p>评价与点赞全在 Git 里，好评差评各置顶点赞最高一条，超过自动替换；免登录评价需后端防刷与审核，已列路线图。</p>
+<h2>对比、收集篮、关注怎么用？</h2><p>卡片上点对比选 2-3 款并排比；收集篮跨搜索暂存并导出清单；关注后出新版在商店内标记。</p>
+<h2>上传的软件怎么审核？</h2><p>自动检测病毒、敏感权限与追踪；公开源码且检测通过自动同意，闭源或敏感权限多转人工，查出病毒窃取自动拒绝并反馈作者。</p>"""),
+    }
+    for slug, (title, body) in pages.items():
+        d = OUT / slug; d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(static_page(title, body, css_href))
+    recent = sorted([i for i in items if i.get("updatedAt")],
+                    key=lambda i: i["updatedAt"], reverse=True)[:50]
+    lis = "".join(f'<li>{esc(i["updatedAt"])} <a href="../apps/{quote(i["id"], safe="")}/">'
+                  f'{esc(i["name"])}</a> {esc(i.get("version") or i.get("versionNote") or "")}</li>'
+                  for i in recent)
+    d = OUT / "changelog"; d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(static_page("更新日志",
+        f"<p>精选软件最近更新（构建于 {build_day}，每日自动同步）。商店功能变更见 "
+        f'<a href="https://github.com/758126826/mylove-app-store/commits/main" target="_blank" rel="noopener">仓库提交记录</a>。</p>'
+        f"<ul>{lis}</ul>", css_href))
 
 
 def main():
@@ -220,7 +461,17 @@ def main():
         hashed[name] = new
 
     catalog = json.loads((ROOT / "data/catalog.json").read_text())
-    items = catalog["items"]
+    build_day = date.today().isoformat()
+    items = [normalize(i, build_day) for i in catalog["items"]]
+    for i in items:  # 头像本地化优先，缺失保留远程（页面首字母 fallback）
+        local = ROOT / "assets/appicons" / (i["id"] + ".webp")
+        if local.exists():
+            i["avatar"] = "assets/appicons/" + i["id"] + ".webp"
+    sync_own(items)  # 自家模块版本从 GitHub releases 自动同步，失败保留旧值
+    catalog["items"] = items
+    (OUT / "data/catalog.json").write_text(json.dumps(
+        catalog, ensure_ascii=False, separators=(",", ":")))
+    write_search_index(build_day)
     cats = {c["id"]: c for c in json.loads((ROOT / "data/categories.json").read_text())}
     reviews = (json.loads((ROOT / "data/reviews.json").read_text()).get("apps") or {})
     recheck = {}
@@ -263,7 +514,7 @@ def main():
     by_cat = {}
     for i in items:
         by_cat.setdefault(i.get("category"), []).append(i)
-    urls = [(BASE, gen)]
+    urls = [(BASE, build_day)]
     for it in items:
         similar = [x for x in sorted(by_cat.get(it.get("category"), []),
                    key=lambda x: -score(x, date.today())) if x["id"] != it["id"]][:5]
@@ -271,8 +522,7 @@ def main():
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(
             detail_html(it, cats, reviews, recheck, hashed["styles.css"], similar))
-        urls.append((BASE + "apps/" + quote(it["id"], safe="") + "/",
-                     it.get("updatedAt") or gen))
+        urls.append((BASE + "apps/" + quote(it["id"], safe="") + "/", build_day))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in urls:
@@ -282,6 +532,8 @@ def main():
     (OUT / "sitemap.xml").write_text("\n".join(sm))
     (OUT / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+    write_feed(items, build_day)
+    write_static_pages(items, build_day, hashed["styles.css"])
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
     print(f"build_site: 精选详情页 {len(items)}，sitemap {len(urls)} 条，"
           f"_site {size/1048576:.1f}MB，用时 {time.time()-t0:.1f}s，哈希资源 {hashed}")

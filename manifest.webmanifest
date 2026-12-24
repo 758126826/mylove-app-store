@@ -1,1 +1,38 @@
-{"name": "My Love 软件商店", "short_name": "My Love商店", "start_url": ".", "display": "standalone", "background_color": "#fff6e8", "theme_color": "#c2185b", "icons": [{"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
+{
+ "name": "My Love 软件商店",
+ "short_name": "My Love商店",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#fff6e8",
+ "theme_color": "#c2185b",
+ "icons": [
+  {
+   "src": "assets/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "搜索软件",
+   "url": "."
+  },
+  {
+   "name": "专题合集",
+   "url": ".#collectionsWrap"
+  }
+ ]
+}
