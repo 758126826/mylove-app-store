@@ -1535,3 +1535,267 @@ html[data-theme="dark"] .rel .muted,html[data-theme="dark"] .ext-review .muted{c
   .collection b{font-size:12.5px}
   .col-count{padding:1px 6px;font-size:11px}
 }
+
+/* ===== 王者万象棋式银白卡片（Young 定，CSS 自绘复刻，不用游戏素材）=====
+   视觉语言：银色液态金属（铬银多段渐变：亮银->中银灰->镜面亮带->银灰）
+   + 几何切割（右上/左下斜切角 clip-path + 切角平行细线 + 角部切面）
+   + 酸性设计斜向发丝线 + 镜面高光带 + 细描边，卡牌感。
+   应用：软件卡/专题/分类/工具/详情卡（评价/版本/来源/二维码/筛选/空状态）。
+   文字对比度：浅色次文 #3d4654 对最深银带 #ccd4df 约 6:1；深色次文
+   #dde2ea 对最亮深银 #565e6a 约 5:1，均 AA 以上。光泽带柔和不晃眼。 */
+.card,.own-card,.collection,.cat-tile,.util-tile,.filter-panel,
+.review,.rel,.review-bar,.ext-review,.icon-style-row,.empty,
+.src-row,.qr-card,.follow-settings{
+  --cut:16px;position:relative;border:none;border-radius:0;
+  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),
+    100% 100%,var(--cut) 100%,0 calc(100% - var(--cut)));
+  background:
+    linear-gradient(115deg,transparent 32%,rgba(255,255,255,.72) 43%,rgba(255,255,255,.20) 52%,transparent 64%),
+    linear-gradient(135deg,rgba(255,255,255,.55) 0 46px,transparent 47px),
+    linear-gradient(315deg,rgba(105,118,135,.22) 0 38px,transparent 39px),
+    repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.26) 54px 55px,transparent 55px 108px),
+    linear-gradient(158deg,#ffffff 0%,#e9edf2 24%,#ccd4df 46%,#f6f8fb 59%,#d9dfe8 80%,#eef1f6 100%);
+  box-shadow:inset 0 0 0 1px rgba(90,100,115,.45),
+             inset 0 1px 0 rgba(255,255,255,.95),
+             inset 0 -10px 14px -10px rgba(105,118,135,.45);
+  filter:drop-shadow(0 1px 1px rgba(90,100,115,.35))
+         drop-shadow(0 10px 16px rgba(90,100,115,.22))}
+.collection,.cat-tile,.util-tile{--cut:12px}
+.filter-panel,.review,.rel,.ext-review,.icon-style-row,.src-row,.qr-card{--cut:14px}
+/* 切角平行细线（几何切割的刀口线），右上+左下各一道 */
+.card::before,.own-card::before,.collection::before,.cat-tile::before,
+.util-tile::before,.filter-panel::before,.review::before,.rel::before,
+.review-bar::before,.ext-review::before,.icon-style-row::before,
+.src-row::before,.qr-card::before,
+.card::after,.own-card::after,.collection::after,.cat-tile::after,
+.util-tile::after,.filter-panel::after,.review::after,.rel::after,
+.review-bar::after,.ext-review::after,.icon-style-row::after,
+.src-row::after,.qr-card::after{
+  content:"";position:absolute;width:calc(var(--cut) * 2.1);height:calc(var(--cut) * 2.1);
+  pointer-events:none;z-index:0}
+.card::before,.own-card::before,.collection::before,.cat-tile::before,
+.util-tile::before,.filter-panel::before,.review::before,.rel::before,
+.review-bar::before,.ext-review::before,.icon-style-row::before,
+.src-row::before,.qr-card::before{top:0;right:0;
+  background:linear-gradient(225deg,transparent 46%,rgba(70,80,95,.60) 48.5%,
+    rgba(255,255,255,.95) 52%,transparent 58%)}
+.card::after,.own-card::after,.collection::after,.cat-tile::after,
+.util-tile::after,.filter-panel::after,.review::after,.rel::after,
+.review-bar::after,.ext-review::after,.icon-style-row::after,
+.src-row::after,.qr-card::after{bottom:0;left:0;
+  background:linear-gradient(45deg,transparent 46%,rgba(70,80,95,.55) 48.5%,
+    rgba(255,255,255,.90) 52%,transparent 58%)}
+/* 内容层在刀口线之上（角标保持绝对定位） */
+.card>*,.own-card>*,.collection>*,.cat-tile>*,.util-tile>*,
+.filter-panel>*,.review>*,.rel>*,.review-bar>*,.ext-review>*,
+.icon-style-row>*,.src-row>*,.qr-card>*{position:relative;z-index:1}
+.util-tile>.util-badge{position:absolute;z-index:2}
+/* 银面上文字转冷灰，保证对比度 */
+.card .desc,.card .author,.collection small,.cat-tile small,.cat-tile .cc,
+.util-lab,.review .muted,.rel .muted,.ext-review .muted,
+.card .meta,.card .rate-line{color:#3d4654}
+/* 按下：阴影收缩（切角形状不变） */
+.card:active,.cat-tile:active,.collection:active,.util-tile:active{
+  filter:drop-shadow(0 1px 1px rgba(90,100,115,.40))
+         drop-shadow(0 4px 8px rgba(90,100,115,.22))}
+/* 选中：粉色描边沿切角走 */
+.cat-tile.on,.collection.on,.icon-style-row.on{
+  box-shadow:inset 0 0 0 1.5px rgba(194,24,91,.55),
+             inset 0 1px 0 rgba(255,255,255,.9);
+  filter:drop-shadow(0 1px 1px rgba(194,24,91,.45))
+         drop-shadow(0 10px 16px rgba(160,80,110,.25))}
+/* 键盘焦点沿切角显形 */
+.collection:focus-visible,.cat-tile:focus-visible,.util-tile:focus-visible{
+  outline:none;filter:drop-shadow(0 0 2px rgba(194,24,91,.9))
+         drop-shadow(0 10px 16px rgba(160,80,110,.30))}
+/* 骨架屏同切角形状，加载不跳形 */
+.skel{border:none;border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+/* 详情键值小牌：小切角银牌 */
+.kv-line span{border:none;border-radius:0;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+  background:linear-gradient(158deg,#ffffff,#e3e8ef 55%,#d3dae4);color:#3d4654}
+/* 横滑容器留出投影空间，切角投影不被裁 */
+.featured{padding:4px 4px 14px}
+.sim-row{padding:4px 4px 12px}
+/* 深色：深银液态金属，高光带收敛，刀口线转亮银 */
+html[data-theme="dark"] .card,html[data-theme="dark"] .own-card,
+html[data-theme="dark"] .collection,html[data-theme="dark"] .cat-tile,
+html[data-theme="dark"] .util-tile,html[data-theme="dark"] .filter-panel,
+html[data-theme="dark"] .review,html[data-theme="dark"] .rel,
+html[data-theme="dark"] .review-bar,html[data-theme="dark"] .ext-review,
+html[data-theme="dark"] .icon-style-row,html[data-theme="dark"] .empty,
+html[data-theme="dark"] .src-row,html[data-theme="dark"] .qr-card,
+html[data-theme="dark"] .follow-settings{
+  background:
+    linear-gradient(115deg,transparent 32%,rgba(255,255,255,.20) 43%,rgba(255,255,255,.05) 52%,transparent 64%),
+    linear-gradient(135deg,rgba(255,255,255,.13) 0 46px,transparent 47px),
+    linear-gradient(315deg,rgba(0,0,0,.38) 0 38px,transparent 39px),
+    repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.07) 54px 55px,transparent 55px 108px),
+    linear-gradient(158deg,#565e6a 0%,#3c424c 26%,#2b3038 48%,#4a515c 60%,#31363f 82%,#414854 100%);
+  box-shadow:inset 0 0 0 1px rgba(210,218,228,.30),
+             inset 0 1px 0 rgba(255,255,255,.22),
+             inset 0 -11px 15px -10px rgba(0,0,0,.60);
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))
+         drop-shadow(0 11px 17px rgba(0,0,0,.48))}
+html[data-theme="dark"] .card::before,html[data-theme="dark"] .collection::before,
+html[data-theme="dark"] .cat-tile::before,html[data-theme="dark"] .util-tile::before,
+html[data-theme="dark"] .review::before,html[data-theme="dark"] .rel::before{
+  background:linear-gradient(225deg,transparent 46%,rgba(220,228,238,.65) 48.5%,
+    rgba(255,255,255,.35) 52%,transparent 58%)}
+html[data-theme="dark"] .card::after,html[data-theme="dark"] .collection::after,
+html[data-theme="dark"] .cat-tile::after,html[data-theme="dark"] .util-tile::after,
+html[data-theme="dark"] .review::after,html[data-theme="dark"] .rel::after{
+  background:linear-gradient(45deg,transparent 46%,rgba(220,228,238,.55) 48.5%,
+    rgba(255,255,255,.28) 52%,transparent 58%)}
+html[data-theme="dark"] .card .desc,html[data-theme="dark"] .card .author,
+html[data-theme="dark"] .collection small,html[data-theme="dark"] .cat-tile small,
+html[data-theme="dark"] .cat-tile .cc,html[data-theme="dark"] .util-lab,
+html[data-theme="dark"] .review .muted,html[data-theme="dark"] .rel .muted,
+html[data-theme="dark"] .ext-review .muted,html[data-theme="dark"] .card .meta,
+html[data-theme="dark"] .card .rate-line{color:#dde2ea}
+html[data-theme="dark"] .card:active,html[data-theme="dark"] .cat-tile:active,
+html[data-theme="dark"] .collection:active,html[data-theme="dark"] .util-tile:active{
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.60))
+         drop-shadow(0 5px 9px rgba(0,0,0,.48))}
+html[data-theme="dark"] .cat-tile.on,html[data-theme="dark"] .collection.on,
+html[data-theme="dark"] .icon-style-row.on{
+  box-shadow:inset 0 0 0 1.5px rgba(242,139,171,.60),
+             inset 0 1px 0 rgba(255,255,255,.20);
+  filter:drop-shadow(0 1px 1px rgba(242,139,171,.50))
+         drop-shadow(0 11px 17px rgba(0,0,0,.48))}
+html[data-theme="dark"] .kv-line span{
+  background:linear-gradient(158deg,#4a515c,#333842 55%,#2b3038);color:#dde2ea}
+
+/* 液态金属光泽流动 + 粉色点缀（同级质感、适配商店更好看）：
+   镜面高光带可流动——桌面悬停扫过、精选横滑卡缓慢呼吸扫光；
+   左上 6px 粉色切角小标保留品牌色，其余银白黑。减动效用户关闭。 */
+.card,.own-card,.collection,.cat-tile,.util-tile{
+  background-size:220% 100%,100% 100%,100% 100%,100% 100%,100% 100%;
+  background-position:85% 0,0 0,0 0,0 0,0 0;
+  transition:background-position .7s ease,transform .15s ease,filter .15s ease}
+.card:hover,.collection:hover,.cat-tile:hover,.util-tile:hover{
+  background-position:15% 0,0 0,0 0,0 0,0 0}
+.card,.own-card{
+  background-image:
+    linear-gradient(135deg,#e75480 0 6px,transparent 6.5px),
+    linear-gradient(115deg,transparent 32%,rgba(255,255,255,.72) 43%,rgba(255,255,255,.20) 52%,transparent 64%),
+    linear-gradient(135deg,rgba(255,255,255,.55) 0 46px,transparent 47px),
+    linear-gradient(315deg,rgba(105,118,135,.22) 0 38px,transparent 39px),
+    repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.26) 54px 55px,transparent 55px 108px),
+    linear-gradient(158deg,#ffffff 0%,#e9edf2 24%,#ccd4df 46%,#f6f8fb 59%,#d9dfe8 80%,#eef1f6 100%);
+  background-size:100% 100%,220% 100%,100% 100%,100% 100%,100% 100%,100% 100%;
+  background-position:0 0,85% 0,0 0,0 0,0 0,0 0}
+.card:hover,.own-card:hover{background-position:0 0,15% 0,0 0,0 0,0 0,0 0}
+@keyframes lm-sheen{from{background-position:0 0,92% 0,0 0,0 0,0 0,0 0}
+  to{background-position:0 0,8% 0,0 0,0 0,0 0,0 0}}
+.featured .card{animation:lm-sheen 7s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){
+  .featured .card{animation:none}
+  .card,.collection,.cat-tile,.util-tile{transition:none}}
+html[data-theme="dark"] .card,html[data-theme="dark"] .own-card{
+  background-image:
+    linear-gradient(135deg,#f28bab 0 6px,transparent 6.5px),
+    linear-gradient(115deg,transparent 32%,rgba(255,255,255,.20) 43%,rgba(255,255,255,.05) 52%,transparent 64%),
+    linear-gradient(135deg,rgba(255,255,255,.13) 0 46px,transparent 47px),
+    linear-gradient(315deg,rgba(0,0,0,.38) 0 38px,transparent 39px),
+    repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.07) 54px 55px,transparent 55px 108px),
+    linear-gradient(158deg,#565e6a 0%,#3c424c 26%,#2b3038 48%,#4a515c 60%,#31363f 82%,#414854 100%)}
+
+/* ===== 超越档：多层液态金属（Young 定）=====
+   在切角银卡之上再叠：细腻颗粒（SVG 噪点，极低透明，金属磨砂感）
+   + 微虹彩液态层（银蓝/银粉极淡流动色，不抢银白主调）
+   + 双线卡牌框（外细描边+内亮线+内细线，卡牌边框感）
+   + 按压时光泽移位+微缩。深浅双模式，文字层在所有纹理之上保持清晰。 */
+.card,.own-card{
+  background-image:
+    linear-gradient(135deg,#e75480 0 6px,transparent 6.5px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E"),
+    linear-gradient(115deg,transparent 32%,rgba(255,255,255,.72) 43%,rgba(255,255,255,.20) 52%,transparent 64%),
+    linear-gradient(100deg,transparent 54%,rgba(165,198,255,.15) 68%,rgba(255,188,214,.13) 81%,transparent 93%),
+    linear-gradient(135deg,rgba(255,255,255,.55) 0 46px,transparent 47px),
+    linear-gradient(315deg,rgba(105,118,135,.22) 0 38px,transparent 39px),
+    repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.26) 54px 55px,transparent 55px 108px),
+    linear-gradient(158deg,#ffffff 0%,#e9edf2 24%,#ccd4df 46%,#f6f8fb 59%,#d9dfe8 80%,#eef1f6 100%);
+  background-size:100% 100%,140px 140px,220% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;
+  background-position:0 0,0 0,85% 0,0 0,0 0,0 0,0 0,0 0;
+  box-shadow:inset 0 0 0 1px rgba(90,100,115,.50),
+             inset 0 0 0 4px rgba(255,255,255,.38),
+             inset 0 0 0 5px rgba(90,100,115,.20),
+             inset 0 1px 0 rgba(255,255,255,.95),
+             inset 0 -12px 16px -11px rgba(105,118,135,.50)}
+.card:hover,.own-card:hover{background-position:0 0,0 0,15% 0,0 0,0 0,0 0,0 0,0 0;
+  filter:drop-shadow(0 1px 1px rgba(90,100,115,.38))
+         drop-shadow(0 16px 24px rgba(90,100,115,.30))}
+.card:active,.own-card:active{transform:translateY(2px) scale(.995);
+  background-position:0 0,0 0,45% 0,0 0,0 0,0 0,0 0,0 0}
+@keyframes lm-sheen{from{background-position:0 0,0 0,92% 0,0 0,0 0,0 0,0 0,0 0}
+  to{background-position:0 0,0 0,8% 0,0 0,0 0,0 0,0 0,0 0}}
+/* 专题卡同颗粒+虹彩+双线框（无粉标，层数少一） */
+.collection{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(115deg,transparent 32%,rgba(255,255,255,.72) 43%,rgba(255,255,255,.20) 52%,transparent 64%),
+    linear-gradient(100deg,transparent 54%,rgba(165,198,255,.14) 68%,rgba(255,188,214,.12) 81%,transparent 93%),
+    linear-gradient(135deg,rgba(255,255,255,.55) 0 46px,transparent 47px),
+    linear-gradient(315deg,rgba(105,118,135,.22) 0 38px,transparent 39px),
+    repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.26) 54px 55px,transparent 55px 108px),
+    linear-gradient(158deg,#ffffff 0%,#e9edf2 24%,#ccd4df 46%,#f6f8fb 59%,#d9dfe8 80%,#eef1f6 100%);
+  background-size:140px 140px,220% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;
+  background-position:0 0,85% 0,0 0,0 0,0 0,0 0,0 0;
+  box-shadow:inset 0 0 0 1px rgba(90,100,115,.48),
+             inset 0 0 0 3.5px rgba(255,255,255,.36),
+             inset 0 0 0 4.5px rgba(90,100,115,.18),
+             inset 0 1px 0 rgba(255,255,255,.95),
+             inset 0 -10px 14px -10px rgba(105,118,135,.45)}
+.collection:hover{background-position:0 0,15% 0,0 0,0 0,0 0,0 0,0 0}
+.collection:active{transform:translateY(2px) scale(.99);
+  background-position:0 0,45% 0,0 0,0 0,0 0,0 0,0 0}
+.cat-tile:active,.util-tile:active{transform:translateY(2px) scale(.98)}
+/* 详情卡双线框 */
+.review,.rel,.review-bar,.filter-panel,.src-row,.qr-card{
+  box-shadow:inset 0 0 0 1px rgba(90,100,115,.45),
+             inset 0 0 0 3.5px rgba(255,255,255,.34),
+             inset 0 0 0 4.5px rgba(90,100,115,.16),
+             inset 0 1px 0 rgba(255,255,255,.92),
+             inset 0 -10px 14px -10px rgba(105,118,135,.42)}
+/* 深色超越档 */
+html[data-theme="dark"] .card,html[data-theme="dark"] .own-card{
+  background-image:
+    linear-gradient(135deg,#f28bab 0 6px,transparent 6.5px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+    linear-gradient(115deg,transparent 32%,rgba(255,255,255,.20) 43%,rgba(255,255,255,.05) 52%,transparent 64%),
+    linear-gradient(100deg,transparent 54%,rgba(140,175,255,.13) 68%,rgba(255,160,195,.10) 81%,transparent 93%),
+    linear-gradient(135deg,rgba(255,255,255,.13) 0 46px,transparent 47px),
+    linear-gradient(315deg,rgba(0,0,0,.38) 0 38px,transparent 39px),
+    repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.07) 54px 55px,transparent 55px 108px),
+    linear-gradient(158deg,#565e6a 0%,#3c424c 26%,#2b3038 48%,#4a515c 60%,#31363f 82%,#414854 100%);
+  box-shadow:inset 0 0 0 1px rgba(210,218,228,.34),
+             inset 0 0 0 4px rgba(255,255,255,.07),
+             inset 0 0 0 5px rgba(210,218,228,.14),
+             inset 0 1px 0 rgba(255,255,255,.22),
+             inset 0 -13px 17px -11px rgba(0,0,0,.62)}
+html[data-theme="dark"] .collection{
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+    linear-gradient(115deg,transparent 32%,rgba(255,255,255,.20) 43%,rgba(255,255,255,.05) 52%,transparent 64%),
+    linear-gradient(100deg,transparent 54%,rgba(140,175,255,.12) 68%,rgba(255,160,195,.09) 81%,transparent 93%),
+    linear-gradient(135deg,rgba(255,255,255,.13) 0 46px,transparent 47px),
+    linear-gradient(315deg,rgba(0,0,0,.38) 0 38px,transparent 39px),
+    repeating-linear-gradient(115deg,transparent 0 54px,rgba(255,255,255,.07) 54px 55px,transparent 55px 108px),
+    linear-gradient(158deg,#565e6a 0%,#3c424c 26%,#2b3038 48%,#4a515c 60%,#31363f 82%,#414854 100%);
+  box-shadow:inset 0 0 0 1px rgba(210,218,228,.32),
+             inset 0 0 0 3.5px rgba(255,255,255,.06),
+             inset 0 0 0 4.5px rgba(210,218,228,.12),
+             inset 0 1px 0 rgba(255,255,255,.20),
+             inset 0 -11px 15px -10px rgba(0,0,0,.58)}
+html[data-theme="dark"] .review,html[data-theme="dark"] .rel,
+html[data-theme="dark"] .review-bar,html[data-theme="dark"] .filter-panel,
+html[data-theme="dark"] .src-row,html[data-theme="dark"] .qr-card{
+  box-shadow:inset 0 0 0 1px rgba(210,218,228,.30),
+             inset 0 0 0 3.5px rgba(255,255,255,.06),
+             inset 0 0 0 4.5px rgba(210,218,228,.12),
+             inset 0 1px 0 rgba(255,255,255,.20),
+             inset 0 -11px 15px -10px rgba(0,0,0,.58)}
+@media(prefers-reduced-motion:reduce){
+  .card:active,.collection:active,.cat-tile:active,.util-tile:active{transform:none}}
