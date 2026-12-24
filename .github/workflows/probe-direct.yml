@@ -1,0 +1,41 @@
+name: 批量核实官网直链
+on:
+  schedule:
+    - cron: "47 1 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 批量核实90个热门应用官网APK直链
+        run: python3 scripts/probe_direct.py
+      - name: 提交直链数据
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/direct-links.json
+          if git diff --cached --quiet; then echo "直链无变化"; else
+            git commit -m "data: 官网直链批量核实 $(date -u +%F)"; git push; fi
+      - name: 预渲染构建
+        run: python3 scripts/build_site.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

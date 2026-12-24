@@ -193,7 +193,7 @@ const I18N = {
     reviews: "评价", good: "好评", bad: "差评", pinnedGood: "置顶好评", pinnedBad: "置顶差评",
     noReviews: "暂无评价", noReviewsCard: "暂无评价", writeReview: "写评价",
     reviewCount: (n) => `${n}条评价`, like: "👍 点赞", sourceFilter: "来源", allSources: "全部来源",
-    goStore: "去官方商店", verifyFilter: "验证等级", managerFilter: "适用管理器",
+    goStore: "去官方商店", directDl: "直接下载", iosStore: "App Store下载", verifyFilter: "验证等级", managerFilter: "适用管理器",
     allLevels: "全部等级", allManagers: "全部管理器",
     vOfficial: "①官方仓库", vAuthor: "②知名作者", vCommunity: "③社区常用", vUnverified: "④未验证",
     verifyBasis: "验证依据", managers: "适用管理器", iosRange: "支持 iOS", devices: "支持设备",
@@ -208,7 +208,7 @@ const I18N = {
     appleHistory: "苹果官方只提供当前版本，不提供历史版本下载。",
     storeHistory: "历史版本以官方商店为准，本站不提供历史安装包。",
     historyNote: "旧版本来自原作者发布页，原作者删除后链接可能失效。",
-    storeNote: "闭源商店精选条目：本站不托管安装包，点击去官方商店下载。",
+    storeNote: "有官网直链的点「直接下载」即下安装包；官网未公开直链的保留官方商店链接。iOS为苹果系统限制，只能走App Store。",
     reviewNote: "评价与点赞保存在 GitHub Issues（需 GitHub 登录），每日同步到本站；点赞最高的好评与差评各置顶一条，超过自动替换。",
     risk: "安全提示：只从官方来源下载，核对作者与校验值；Root 模块和代理类软件权限较高，不确定的先看评价与仓库说明。",
     loadingFull: "正在加载全量目录…", searchAllNote: "搜索范围：全部软件",
@@ -340,6 +340,16 @@ function iconFallback(catId, cls) {
 }
 
 function allItems() { return fullItems ? curated.concat(fullItems) : curated; }
+let directLinks = {};
+function directFor(it) {
+  return directLinks[it.fullName] || directLinks[it.name] || null;
+}
+function dlBtn(it, extra) {
+  const d = directFor(it);
+  if (d) return `<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-dl="${esc(it.id)}">${btnIco("download","pink")}${t().directDl}${extra||""}</a>`;
+  const iosOnly = it.platforms && it.platforms.length===1 && it.platforms[0]==="ios";
+  return `<a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-dl="${esc(it.id)}">${btnIco("download","pink")}${iosOnly ? t().iosStore : it.storeEntry ? t().goStore : t().download}${extra||""}</a>`;
+}
 function pool() {
   if (state.q.trim()) return allItems();
   return state.tier === "full" ? allItems() : curated;
@@ -583,8 +593,7 @@ function card(it) {
       <span title="${lang==="en"?"Completeness":"完整度"}">${[it.screenshots&&it.screenshots.length?(lang==="en"?"Screenshots":"有截图"):"",it.zh?(lang==="en"?"Chinese desc":"中文说明"):"",it.rating||reviewSummary(it).count?(lang==="en"?"Rated":"有评分"):""].filter(Boolean).join(" · ")}</span>
     </div>
     <div class="card-actions">
-      <a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener"
-         onclick="event.stopPropagation()" data-dl="${esc(it.id)}">${btnIco("download","pink")}${it.storeEntry ? t().goStore : t().download}</a>
+      ${dlBtn(it)}
       <a class="btn ghost" href="apps/${encodeURIComponent(it.id)}/" data-detail="${esc(it.id)}">${btnIco("doc","blue")}${t().detail}</a>
       <button class="btn ghost ${compareSet.has(it.id)?"on":""}" data-compare="${esc(it.id)}">${btnIco("layers","violet")}${t().compare}</button>
       <button class="btn ghost ${basket.has(it.id)?"on":""}" data-basket="${esc(it.id)}">${btnIco("box","orange")}${basket.has(it.id)?"已在篮":t().basket}</button>
@@ -992,7 +1001,7 @@ async function openDetail(id) {
     <div class="d-actions">
       ${rec
         ? `<a class="btn" href="${esc(rec.a.url)}" target="_blank" rel="noopener">${btnIco("download","pink")}${t().download} ${esc(rec.label)}${it.version ? " · " + esc(it.version) : ""}</a>`
-        : `<a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener">${btnIco("download","pink")}${it.storeEntry ? t().goStore : t().download + (it.version ? " " + esc(it.version) : "")}</a>`}
+        : dlBtn(it, it.version && !it.storeEntry ? " " + esc(it.version) : "")}
       ${it.repoUrl ? `<a class="btn ghost" href="${esc(it.repoUrl)}" target="_blank" rel="noopener">${btnIco("code","slate")}${t().repo}</a>` : ""}
       ${it.homepage ? `<a class="btn ghost" href="${esc(it.homepage)}" target="_blank" rel="noopener">${btnIco("globe","blue")}${t().homepage}</a>` : ""}
       <button class="btn ghost" id="qrBtn">${btnIco("qr","cyan")}扫码装机</button>
@@ -1696,6 +1705,10 @@ Promise.all([
   ReviewSource.load(),
 ]).then(async ([catalog, cats, reviews]) => {
   curated = catalog.items; meta = catalog; categories = cats; reviewsData = reviews;
+  fetch("data/direct-links.json").then((r)=>r.json()).then((d)=>{
+    Object.values(d.links||{}).forEach((v)=>{ directLinks[v.package]=v; directLinks[v.name]=v; });
+    render();
+  }).catch(()=>{});
   fetch("data/recheck.json").then((r) => r.json()).then((rc) => {
     (rc.results || []).forEach((x) => { recheckMap[x.id] = { ...x, checkedAt: (rc.checkedAt || "").slice(0, 10) }; });
   }).catch(() => {});

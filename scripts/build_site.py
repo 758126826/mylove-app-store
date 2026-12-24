@@ -16,6 +16,13 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 BASE = "https://758126826.github.io/mylove-app-store/"
+try:
+    _dl = json.loads((ROOT / "data/direct-links.json").read_text()).get("links") or {}
+    DIRECT = {}
+    for _v in _dl.values():
+        DIRECT[_v.get("package")] = _v; DIRECT[_v.get("name")] = _v
+except Exception:
+    DIRECT = {}
 THEME_SCRIPT = '<script>/* 主题：默认跟随系统（白天洁白/夜里深色），手动选择才固定 */\ntry{var _m=localStorage.getItem("mlas-theme-mode");\nvar _t=(_m==="light"||_m==="dark")?_m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");\ndocument.documentElement.dataset.theme=_t;}catch(e){}</script>'
 
 SKIP_DIRS = {".git", "_site", "__pycache__", "scripts", "tests", "docs"}
@@ -134,7 +141,7 @@ def card_html(it, cats):
     {rate}
     <div class="badges">{''.join(badges)}</div>
     <div class="meta">{meta}</div>
-    <div class="card-actions"><a class="btn" href="{esc(it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"去官方商店" if it.get("storeEntry") else "下载"}</a></div>
+    <div class="card-actions"><a class="btn" href="{esc((DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name")) or {}).get("url") or it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"直接下载" if (DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name"))) else "去官方商店" if it.get("storeEntry") else "下载"}</a></div>
   </article>'''
 
 
@@ -248,7 +255,7 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 {f'<p class="rate-line">{rating_line}</p>' if rating_line else '<p class="rate-line">☆ 暂无评价</p>'}
 <p>版本 {esc(it.get("version") or it.get("versionNote") or "以来源为准")} · 更新 {esc(it.get("updatedAt") or "—")} · 来源 {esc(it.get("source"))}{" · 价格 " + esc(it["price"]) if it.get("price") else ""}{" · 开源" if it.get("openSource") else ""}</p>
 {f'<div class="shots">{shots}</div>' if shots else ""}
-<p><a class="btn" href="{esc(it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"去官方商店下载" if it.get("storeEntry") else "官方下载"}</a>
+<p><a class="btn" href="{esc((DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name")) or {}).get("url") or it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"直接下载" if (DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name"))) else "去官方商店下载（官网未公开直链）" if it.get("storeEntry") else "官方下载"}</a>
 {f'<a class="btn ghost" href="{esc(it["repoUrl"])}" target="_blank" rel="noopener">{ICO_CODE}源码仓库</a>' if it.get("repoUrl") else ""}
 <a class="btn ghost" href="../../#app/{quote(it["id"], safe="")}">{ICO_DOC}在商店打开（评价/版本历史）</a></p>
 <h2>安全信息</h2>
@@ -406,7 +413,7 @@ def write_static_pages(items, build_day, css_href):
 <p><a href="./">回商店首页</a> · <a href="help/">帮助</a></p>""", css_href, depth=0))
     pages = {
       "help": ("帮助", """
-<h2>怎么下载安装</h2><p>点软件卡片进详情，推荐下载按钮按你的设备选好安装包；闭源商店条目跳官方商店。安卓安装未知来源应用需在系统设置里允许该来源，装完可关回。</p>
+<h2>怎么下载安装</h2><p>点软件卡片进详情，推荐下载按钮按你的设备选好安装包；有官网直链的点「直接下载」即下安装包，官网未公开直链的跳官方商店；iOS为苹果系统限制只能走App Store。安卓安装未知来源应用需在系统设置里允许该来源，装完可关回。</p>
 <h2>Root 模块怎么刷</h2><p>先备份 boot 与数据，确认模块与机型、系统、管理器的兼容；在 Magisk/KernelSU/APatch 管理器里从存储选择模块 zip 刷入并重启。变砖救急：进 Recovery 或用原厂 boot 镜像恢复，模块目录删除对应模块文件夹。</p>
 <h2>Shizuku 怎么初始化</h2><p>安装 Shizuku 后用无线调试或电脑 ADB 启动服务，重启手机后需重新启动；只给信任的应用授权。</p>
 <h2>核对 SHA-256</h2><p>详情安全信息里有校验值时，下载后比对一致再安装。Windows 用 PowerShell 的 Get-FileHash，macOS/Linux 用 shasum -a 256，安卓可用文件管理器类工具计算。明文 HTTP 下载页务必核对。</p>
