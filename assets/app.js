@@ -112,7 +112,7 @@ const catIcon = (catId) => {
 };
 const I18N = {
   zh: { title: "My Love 软件商店", search: "搜索软件名 / 说明 / 作者，如：剪辑、代理、Ollama",
-    sort: "排序", score: "综合推荐", stars: "星标最高", updated: "最近更新", name: "名称 A-Z",
+    sort: "排序", score: "综合推荐", rating: "评分最高", stars: "热度最高（星标）", updated: "最近更新", name: "名称 A-Z",
     onlyOpen: "只看开源", onlyFav: "我的收藏", download: "下载", copy: "复制链接", copied: "已复制",
     results: (n) => `共 ${n} 个`, stats: (c, t, d) => `精选 ${c} · 全部 ${t} 个软件 · 更新于 ${d}`,
     empty: "没有符合条件的软件，换个关键词或分类试试。",
@@ -147,7 +147,7 @@ const I18N = {
     risk: "安全提示：只从官方来源下载，核对作者与校验值；Root 模块和代理类软件权限较高，不确定的先看评价与仓库说明。",
     loadingFull: "正在加载全量目录…", searchAllNote: "搜索范围：全部软件" },
   en: { title: "My Love App Store", search: "Search name / description / author",
-    sort: "Sort", score: "Recommended", stars: "Most stars", updated: "Recently updated", name: "Name A-Z",
+    sort: "Sort", score: "Recommended", rating: "Highest rated", stars: "Most popular (stars)", updated: "Recently updated", name: "Name A-Z",
     onlyOpen: "Open source only", onlyFav: "My favorites", download: "Download", copy: "Copy link", copied: "Copied",
     results: (n) => `${n} apps`, stats: (c, t, d) => `${c} curated · ${t} total · updated ${d}`,
     empty: "No apps match. Try another keyword or category.",
@@ -190,6 +190,7 @@ const ALTERNATIVES = [["Photoshop","GIMP"],["Illustrator","Inkscape"],["Microsof
 let curated = [], fullItems = null, categories = [], meta = {}, reviewsData = { apps: {} };
 let state = { board: "", tier: "curated", platform: "all", category: "all", q: "", sort: "score",
   onlyOpen: false, onlyFav: false, source: "all", verify: "all", manager: "all", arch: "all", size: "all", author: "",
+  price: "all", recent: "all", onlyZh: false, onlyRating4: false,
   page: 1, catsExpanded: false };
 const PAGE = 48;
 const t = () => I18N[lang === "en" ? "en" : "zh"];
@@ -207,7 +208,7 @@ const SYNONYMS = {"代理":["clash","proxy","vpn","sing-box","v2ray"],"科学上
  "去广告":["adblock","广告拦截"],"游戏":["game"],"weixin":["微信"],"zhifubao":["支付宝"],"taobao":["淘宝"],
  "bilibili":["哔哩哔哩"],"wangyiyun":["网易云音乐"],"内核":["kernel","s23 ultra","sm-s918b","三星"],"s23u":["s23 ultra","sm-s918b"],"字体":["font"],"自托管":["self-hosted","docker","家庭服务器"],"提示词":["prompt","prompts"],"rom":["lineageos","刷机"],"命令行":["cli","terminal"],"图标":["icon"],"壁纸":["wallpaper","theme"],"油猴":["userscript","tampermonkey"],"机器人":["bot"],"数据集":["dataset"],"智能家居":["home assistant","smart home"],"插件":["plugin","extension"],"shizuku":["shizuku"],"免root":["shizuku","无root"],"严选":["严选"]};
 function descOf(it) {
-  if (lang === "en") return it.en || it.zh || "";
+  if (lang === "en") return it.en || (it.zh ? "Translation pending" : "");
   if (lang === "orig") return it.en || it.zh || "";
   return it.zh || it.en || "";
 }
@@ -223,6 +224,11 @@ function reviewSummary(it) {
   const rated = reviews.filter((r) => r.stars);
   const avg = rated.length ? (rated.reduce((a, r) => a + r.stars, 0) / rated.length) : 0;
   return { entry, reviews, count: reviews.length, avg };
+}
+function ratingValue(it) {
+  // Young 口径：本站>=2条用本站均分，否则外部商店评分；不合并、不虚增
+  const r = reviewSummary(it);
+  return r.count >= 2 ? r.avg : (it.rating || 0);
 }
 function rateLine(it) {
   const { count, avg } = reviewSummary(it);
@@ -272,8 +278,9 @@ function applyChrome() {
   $("#listTitle").textContent = state.q.trim() ? t().searchAllNote : t().list;
   $("#sortLabel").textContent = t().sort;
   const opts = $("#sort").options;
-  opts[0].textContent = t().score; opts[1].textContent = t().stars;
-  opts[2].textContent = t().updated; opts[3].textContent = t().name;
+  opts[0].textContent = t().score; opts[1].textContent = t().rating;
+  opts[2].textContent = t().stars; opts[3].textContent = t().updated;
+  opts[4].textContent = t().name;
   $("#onlyOpenLabel").textContent = t().onlyOpen;
   $("#onlyFavLabel").textContent = t().onlyFav;
   $("#sourceLabel").textContent = t().sourceFilter;
@@ -324,13 +331,22 @@ function filtered() {
     (state.manager === "all" || (i.managers || []).includes(state.manager)) &&
     (!state.onlyFav || favs.has(i.id)) &&
     (!state.author || i.author === state.author) &&
+    (state.price === "all" || (state.price === "free"
+      ? (i.openSource || /免费|Free/i.test(i.price || ""))
+      : (i.price && !/免费|Free/i.test(i.price)))) &&
+    (state.recent === "all" || (i.updatedAt &&
+      Date.now() - Date.parse(i.updatedAt) < (+state.recent) * 864e5)) &&
+    (!state.onlyZh || !!i.zh) &&
+    (!state.onlyRating4 || ratingValue(i) >= 4) &&
     (state.arch === "all" || assetArchs(i).includes(state.arch)) &&
     (state.size === "all" || sizeBucket(i) === state.size) &&
     (!q || terms.some((term) => [i.name, i.fullName, i.author, i.zh, i.en,
       (categories.find((c) => c.id === i.category) || {}).zh || "",
       (categories.find((c) => c.id === i.category) || {}).en || "", ...(i.topics || [])]
       .join(" ").toLowerCase().includes(term))));
-  const by = { score: (a, b) => score(b) - score(a), stars: (a, b) => (b.stars || 0) - (a.stars || 0),
+  const by = { score: (a, b) => score(b) - score(a),
+    rating: (a, b) => ratingValue(b) - ratingValue(a) || reviewSummary(b).count - reviewSummary(a).count,
+    stars: (a, b) => (b.stars || 0) - (a.stars || 0),
     updated: (a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""),
     name: (a, b) => a.name.localeCompare(b.name) };
   if (q) return list.sort((x,y)=>{
@@ -359,6 +375,11 @@ function card(it) {
   if (cat) badges.push(`<span class="tag">${esc(catLabel(cat))}</span>`);
   badges.push(`<span class="tag plat">${esc(it.source)}</span>`);
   if (isStrict(it)) badges.push(`<span class="tag strict">严选</span>`);
+  if (it.officialMaintained) badges.push(`<span class="tag trust">✓ 官方维护</span>`);
+  else if (it.verify === "official" || it.pinned) badges.push(`<span class="tag trust">✓ 官方仓库</span>`);
+  else if (it.verify === "author") badges.push(`<span class="tag trust">✓ 已验证作者</span>`);
+  if (it.securityCheck && it.securityCheck.apk && (it.securityCheck.apk.certSha256 || []).length)
+    badges.push(`<span class="tag trust">✓ 已验签名</span>`);
   const fn = followNew(it);
   if (fn) badges.push(`<span class="tag newver">新版 ${esc(fn)} → ${esc(it.version)}</span>`);
   return `<article class="card" data-id="${esc(it.id)}">
@@ -370,7 +391,7 @@ function card(it) {
     </div>
     <p class="desc">${esc(descOf(it))}</p>
     ${rateLine(it)}
-    <div class="badges">${badges.slice(0, 4).join("")}
+    <div class="badges">${badges.slice(0, 5).join("")}
       ${lang === "zh" && !it.zh && it.en ? `<span class="tag plat">${t().origTag}</span>` : ""}</div>
     <div class="meta">
       ${it.stars ? `<span>★ ${fmtStars(it.stars)}</span>` : ""}
@@ -397,7 +418,9 @@ function bindCards(scope) {
     if (favs.has(b.dataset.fav)) { favs.delete(b.dataset.fav);
       showUndo("已取消收藏", () => { favs.add(b.dataset.fav);
         localStorage.setItem("mlas-favs", JSON.stringify([...favs])); render(); }); }
-    else favs.add(b.dataset.fav);
+    else { favs.add(b.dataset.fav);
+      const fit = allItems().find((i) => i.id === b.dataset.fav);
+      if (fit) maybeRatePrompt(fit); }
     localStorage.setItem("mlas-favs", JSON.stringify([...favs]));
     render();
   });
@@ -433,6 +456,7 @@ function render() {
   const list = filtered();
   const show = list.slice(0, state.page * PAGE);
   $("#resultCount").textContent = t().results(list.length);
+  const live = $("#liveStatus"); if (live) live.textContent = t().results(list.length);
   $("#grid").innerHTML = show.map(card).join("");
   bindCards($("#grid"));
   $("#empty").hidden = list.length > 0;
@@ -449,7 +473,19 @@ function render() {
     bindCards($("#featured"));
   }
 }
+function weeklyPicks() {
+  // 每周精选：严选/评分/星标综合排序后按 ISO 周轮换取 12 款，规则公开不造假
+  const now = new Date();
+  const week = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / (7 * 864e5));
+  const ranked = curated.filter((i) => !i.pinned)
+    .sort((a, b) => (isStrict(b) - isStrict(a)) || ratingValue(b) - ratingValue(a) || score(b) - score(a));
+  if (!ranked.length) return new Set();
+  const off = (week * 12) % ranked.length;
+  return new Set([...ranked.slice(off), ...ranked.slice(0, off)].slice(0, 12).map((i) => i.id));
+}
+let weeklySet = null;
 const COLLECTIONS = [
+  ["本周精选", "严选与高分轮换 · 每周更新", "#fde3ec,#f6b8c9", "spark", (i) => (weeklySet || (weeklySet = weeklyPicks())).has(i.id)],
   ["装机必备", "新机先装这些", "#fbd3de,#f6b8c9", "box", (i) => ["system","files","browser","download"].includes(i.category)],
   ["隐私工具", "密码与加密", "#cdeadd,#a5dcd2", "shield", (i) => i.category === "security"],
   ["Root 玩家", "模块与验证分级", "#f6d3d3,#f2b3b3", "wrench", (i) => i.platforms.includes("root")],
@@ -673,9 +709,11 @@ function similarHtml(it) {
   setTimeout(() => { const d = $("#drawer"); if (d) bindCards(d); }, 0);
   return row("相似软件", sim) + row("同一作者的其他软件", sameAuthor);
 }
+let lastFocus = null;
 function openDetail(id) {
   const it = allItems().find((i) => i.id === id);
   if (!it) return;
+  if ($("#drawerWrap").hidden) lastFocus = document.activeElement;
   detailTab = "about"; reviewTab = "good";
   const cat = categories.find((c) => c.id === it.category);
   const { entry, count, avg } = reviewSummary(it);
@@ -734,7 +772,9 @@ function openDetail(id) {
       <button class="btn ghost" id="favGroupBtn">收藏分组</button>
       ${it.funding ? `<a class="btn ghost" href="${esc(it.funding)}" target="_blank" rel="noopener">捐赠作者</a>` : ""}
       <a class="btn ghost" target="_blank" rel="noopener"
-         href="https://github.com/758126826/mylove-app-store/issues/new?template=report.yml&title=${encodeURIComponent("[报告] " + it.name)}">报告错误</a>
+         href="https://github.com/758126826/mylove-app-store/issues/new?template=report.yml&title=${encodeURIComponent("[报告] " + it.name)}">报告错误/举报</a>
+      <a class="btn ghost" target="_blank" rel="noopener"
+         href="https://github.com/758126826/mylove-app-store/issues/new?template=claim.yml&title=${encodeURIComponent("[认领] " + it.name)}">作者认领</a>
     </div>
     <div id="qrBox"></div>
     <div class="review-bar">
@@ -759,6 +799,7 @@ function openDetail(id) {
   document.body.style.overflow = "hidden";
   $("#drawer").scrollTop = 0;
   $("#drawerClose").onclick = closeDetail;
+  $("#drawerClose").focus();
   const ab=$("#authorBtn"); if(ab) ab.onclick=()=>{state.author=it.author;state.page=1;closeDetail();render();
     document.querySelector("#listTitle").scrollIntoView({behavior:"smooth"});};
   try{const bh=JSON.parse(localStorage.getItem("mlas-browse")||"[]").filter(x=>x!==it.id);
@@ -809,8 +850,10 @@ function bindDetail(it) {
     recordDownload(it, a.href));
   bindReviewTabs(it);
 }
-function closeDetail() { $("#drawerWrap").hidden = true; document.body.style.overflow = "";
-  history.replaceState(null, "", location.pathname); }
+function closeDetail() { const wasOpen = !$("#drawerWrap").hidden;
+  $("#drawerWrap").hidden = true; document.body.style.overflow = "";
+  history.replaceState(null, "", location.pathname);
+  if (wasOpen && lastFocus && lastFocus.focus) lastFocus.focus(); }
 $("#drawerMask").onclick = closeDetail;
 
 /* ---- 评价区 ---- */
@@ -1088,17 +1131,27 @@ function permissionsHtml(it) {
   if (!blocks.length) return "";
   return `<h4>权限与隐私</h4>${blocks.join("")}`;
 }
+let recheckMap = {};
 function securityHtml(it) {
-  const sc = it.securityCheck;
-  if (!sc) return "";
+  const sc = it.securityCheck || {};
   const apk = sc.apk || {};
-  const lines = [`<b>安全检测</b> ${esc(sc.date || "")} · ${esc(sc.result || "")}`];
+  const lines = [];
+  lines.push("来源：" + (it.sources || [{ source: it.source }]).map((x) => x.source).join(" / ") +
+    "（官方来源下载，本站不托管安装包）");
+  if (it.verify === "official" || it.pinned) lines.push("✓ 官方仓库");
+  else if (it.verify === "author") lines.push("✓ 已验证作者");
+  if (it.officialMaintained) lines.push("✓ 官方维护（作者已认领）");
+  const asset = ((it.history || [])[0] || {}).assets?.find((a) => a.sha256);
+  if (asset) lines.push(`安装包 SHA-256（${esc(asset.name)}）：<code class="cert">${esc(asset.sha256)}</code>`);
   if (apk.package) lines.push(`包名 ${esc(apk.package)} · 版本 ${esc(apk.versionName || "?")} (${esc(apk.versionCode ?? "?")}) · minSdk ${esc(apk.minSdk ?? "?")} / targetSdk ${esc(apk.targetSdk ?? "?")}${apk.abi && apk.abi.length ? " · ABI " + esc(apk.abi.join("/")) : ""}`);
   if (apk.certSha256 && apk.certSha256.length) lines.push(`签名证书 SHA256：<code class="cert">${esc(apk.certSha256[0])}</code>`);
+  if (sc.date || sc.result) lines.push(`<b>安全检测</b> ${esc(sc.date || "")} · ${esc(sc.result || "")}`);
   if (sc.permissions && sc.permissions.length) lines.push("敏感权限：" + esc(sc.permissions.join("、")));
   if (sc.trackers && sc.trackers.length) lines.push("追踪标注：" + esc(sc.trackers.join("、")));
-  lines.push("静态检测，不承诺绝对安全");
-  return `<div class="pin-mini">${lines.join("<br>")}</div>`;
+  const rc = recheckMap[it.id];
+  if (rc) lines.push(`最近复检：${esc(rc.checkedAt || "")} · ${rc.status === "ok" ? "远端包核对一致" : esc(rc.status)}`);
+  lines.push("静态检测与来源核验不承诺绝对安全；发现问题点上方“报告错误/举报”。");
+  return `<div class="pin-mini"><b>安全信息</b><br>${lines.join("<br>")}</div>`;
 }
 function shareText(it, url) {
   const size = (() => { const a = ((it.history || [])[0] || {}).assets || [];
@@ -1120,8 +1173,26 @@ function showQr(url, name) {
   $("#qrCopy").onclick = (e) => copyText(it.id ? shareText(it, url) : url, e.target, "文案已复制");
   box.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
+function maybeRatePrompt(it) {
+  // 下载/收藏后轻量提示：每款 30 天最多一次，不诱导好评，好差评都欢迎
+  try {
+    const key = "mlas-rate-prompt";
+    const seen = JSON.parse(localStorage.getItem(key) || "{}");
+    if (Date.now() - (seen[it.id] || 0) < 30 * 864e5) return;
+    seen[it.id] = Date.now(); localStorage.setItem(key, JSON.stringify(seen));
+  } catch { return; }
+  const el = $("#toast"); if (!el) return;
+  el.hidden = false;
+  el.innerHTML = `<span>用过 ${esc(it.name)} 后，欢迎回来写真实评价（好评差评都可以）</span>
+    <a href="${esc(ReviewSource.writeUrl(it, reviewSummary(it).entry))}" target="_blank" rel="noopener">写评价</a>
+    <button id="toastClose">不用了</button>`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 8000);
+  $("#toastClose").onclick = () => { el.hidden = true; };
+}
 function recordDownload(it, url) {
   if (!it) return;
+  maybeRatePrompt(it);
   downloads = downloads.filter((d) => !(d.id === it.id && d.url === url));
   downloads.unshift({ id: it.id, name: it.name, version: it.version || "",
     source: it.source, url, at: new Date().toISOString().slice(0, 10) });
@@ -1130,9 +1201,11 @@ function recordDownload(it, url) {
 function openPanel(title, html) {
   $("#drawer").innerHTML = `<button class="close" id="drawerClose" aria-label="Close">✕</button>
     <h2 style="margin-bottom:12px">${esc(title)}</h2>${html}`;
+  if ($("#drawerWrap").hidden) lastFocus = document.activeElement;
   $("#drawerWrap").hidden = false; document.body.style.overflow = "hidden";
   $("#drawer").scrollTop = 0;
   $("#drawerClose").onclick = closeDetail;
+  $("#drawerClose").focus();
 }
 function basketItems() {
   return [...basket].map((id) => allItems().find((i) => i.id === id)).filter(Boolean);
@@ -1312,7 +1385,10 @@ document.querySelectorAll("[data-tier]").forEach((b) => b.onclick = async () => 
 $("#themeBtn").onclick = () => {
   theme = theme === "dark" ? "light" : "dark";
   localStorage.setItem("mlas-theme", theme); applyChrome(); };
-$("#filterBtn").onclick = () => { $("#filterPanel").hidden = !$("#filterPanel").hidden; };
+$("#filterBtn").onclick = () => { const fp = $("#filterPanel");
+  fp.hidden = !fp.hidden;
+  if (!fp.hidden) { const f = fp.querySelector("select,input"); if (f) f.focus(); }
+  else $("#filterBtn").focus(); };
 $("#catMore").onclick = () => { state.catsExpanded = !state.catsExpanded; renderFilters(); };
 $("#loadMore").onclick = () => { state.page += 1; render(); };
 let searchTimer = null;
@@ -1341,6 +1417,10 @@ $("#fontBtn").onclick = () => { const on=document.body.classList.toggle("large-f
   localStorage.setItem("mlas-large-font", on?"1":""); };
 if (localStorage.getItem("mlas-large-font")) document.body.classList.add("large-font");
 $("#onlyFav").onchange = (e) => { state.onlyFav = e.target.checked; state.page = 1; render(); };
+$("#priceFilter").onchange = (e) => { state.price = e.target.value; state.page = 1; render(); };
+$("#recentFilter").onchange = (e) => { state.recent = e.target.value; state.page = 1; render(); };
+$("#onlyZh").onchange = (e) => { state.onlyZh = e.target.checked; state.page = 1; render(); };
+$("#onlyRating4").onchange = (e) => { state.onlyRating4 = e.target.checked; state.page = 1; render(); };
 
 const aboutLink=$("#aboutLink"); if(aboutLink) aboutLink.onclick=(e)=>{e.preventDefault();
   $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="Close">✕</button>
@@ -1358,6 +1438,9 @@ Promise.all([
   ReviewSource.load(),
 ]).then(async ([catalog, cats, reviews]) => {
   curated = catalog.items; meta = catalog; categories = cats; reviewsData = reviews;
+  fetch("data/recheck.json").then((r) => r.json()).then((rc) => {
+    (rc.results || []).forEach((x) => { recheckMap[x.id] = { ...x, checkedAt: (rc.checkedAt || "").slice(0, 10) }; });
+  }).catch(() => {});
   render(); checkFollowUpdates();
   try {
     const seen = JSON.parse(localStorage.getItem("mlas-seen") || "{}");

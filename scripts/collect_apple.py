@@ -54,7 +54,7 @@ def main():
             "install": {}, "topics": [hit.get("primaryGenreName", "")],
             "history": [], "storeEntry": True,
             "rating": hit.get("averageUserRating"),
-            "ratingCount": hit.get("userRatingCount"),
+            "ratingCount": hit.get("userRatingCount") or hit.get("userRatingCountForCurrentVersion"),
             "fileSize": int(hit.get("fileSizeBytes") or 0),
             "minOs": hit.get("minimumOsVersion") or "",
             "screenshots": (hit.get("screenshotUrls") or [])[:5],

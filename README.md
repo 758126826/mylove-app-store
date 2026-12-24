@@ -121,6 +121,16 @@ Root 模块（Magisk / KernelSU / APatch / LSPosed）单独收录，每条标注
 - 严选标识口径：精选层 + 官方仓库 + 近2年更新 + 中文说明 + 检测通过或验证等级官方/作者
 - 权限中文解释（有数据才标，注明 F-Droid/检测报告来源）
 
+## SEO 与首屏预渲染（已落地）
+
+- 构建期预渲染（scripts/build_site.py，两个工作流部署前自动跑，产物 _site 不进仓库）：index 首屏注入 48 张精选真实卡片 HTML，JS 加载后接管交互；关键 CSS 内联、JS defer、静态资源内容哈希文件名。
+- 精选条目静态详情页 apps/<id>/：唯一 title/meta、面包屑、SoftwareApplication JSON-LD（评分与页面同口径：外部评分带真实人数或本站评价真实条数，无数据省略，不虚增；本站与外部评分并列标注来源，不合并总分）。全量 28k 不全生成详情页（体积/构建时间），全量条目站内搜索可打开。
+- sitemap.xml（首页+精选详情页）与 robots.txt 构建生成；提交 Google Search Console 需 Young 的 Google 账号（见路线图）。
+- 决策筛选：评分最高排序（本站≥2条用本站均分、否则外部评分）、热度排序用星标并注明口径（无真实下载量，不造假）、免费/付费、3个月/1年内更新、有中文说明（数据源无“软件界面语言”字段，不冒充中文界面）、评分4星以上。
+- 信任信号前置：卡片严选/官方仓库/已验证作者/已验签名/官方维护徽章（有依据才标）；详情安全信息汇总来源、SHA-256、签名指纹、检测与复检时间；报告错误/举报与作者认领入口显性。
+- 无障碍：抽屉/筛选焦点管理与关闭归还、列表结果数 aria-live 播报、浅色粉/琥珀文字对比度修到 WCAG AA；EN 模式缺翻译标 Translation pending。
+- 每周精选专题自动轮换（严选/评分/星标排序按周轮换 12 款，规则公开）；下载/收藏后轻量评价提示（每款30天一次，不诱导好评）；作者认领走 GitHub Issue 模板，核实后标官方维护。
+
 ## 路线图（未做，注明原因）
 
 - 免登录评价后端：需要自建服务器与防刷，现用 GitHub 登录评价，适配层已预留。
@@ -130,6 +140,7 @@ Root 模块（Magisk / KernelSU / APatch / LSPosed）单独收录，每条标注
 - 多语言全量机翻缓存：避免机翻冒充人工说明，暂只显示原文并标注。
 - 应用内下载安装管理/推送通知/云游戏：需安卓客户端与云端算力授权。
 - 账号支付订阅/积分签到：需后端账号体系与支付资质。
+- CDN/独立域名/监控（需 Young 账号与域名，未接不假装）：①Cloudflare 免费账号添加域名→改 DNS→Pages 自定义域名或 Cloudflare Pages 镜像部署→开启缓存；②独立域名购买后在仓库 Settings→Pages 填 Custom domain 并加 CNAME 记录；③Google Search Console 用 Google 账号验证站点后提交 sitemap.xml；④Cloudflare Web Analytics 或 Plausible 注册后把统计脚本加进 index。以上每步都需要 Young 本人账号操作，完成后告知即可接入。
 - 功能对照表见 docs/store-gap-audit.md。
 
 ## GitHub 类型板块

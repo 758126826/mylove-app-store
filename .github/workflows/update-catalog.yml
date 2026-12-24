@@ -78,9 +78,11 @@ jobs:
             git commit -m "data: 每日同步软件目录与评价 $(date -u +%F)"; git push; fi
       - name: 清理中间文件后部署
         run: rm -f data/fdroid.json data/flathub.json data/homebrew.json data/scoop.json data/winget.json data/winget-index.json data/github.json
+      - name: 预渲染构建（首屏卡片/精选详情页/sitemap/哈希资源）
+        run: python3 scripts/build_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -10,6 +10,8 @@
 <meta property="og:description" content="精选中文说明 + 开放源全量目录，分类、版本历史、官方下载、用户评价，每日自动同步。">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://758126826.github.io/mylove-app-store/">
+<!--CRITICAL_CSS-->
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="My Love 软件商店更新" href="feed.xml">
@@ -50,7 +52,7 @@
   <section class="filter-panel" id="filterPanel" hidden>
     <label><span id="sortLabel"></span>
       <select id="sort">
-        <option value="score"></option><option value="stars"></option>
+        <option value="score"></option><option value="rating"></option><option value="stars"></option>
         <option value="updated"></option><option value="name"></option>
       </select>
     </label>
@@ -65,6 +67,10 @@
     </label>
     <label class="check"><input type="checkbox" id="onlyOpen"> <span id="onlyOpenLabel"></span></label>
     <label class="check"><input type="checkbox" id="onlyFav"> <span id="onlyFavLabel"></span></label>
+    <label>价格 <select id="priceFilter"><option value="all">全部价格</option><option value="free">免费/开源</option><option value="paid">付费</option></select></label>
+    <label>更新 <select id="recentFilter"><option value="all">不限时间</option><option value="90">3个月内更新</option><option value="365">1年内更新</option></select></label>
+    <label class="check"><input type="checkbox" id="onlyZh"> <span>有中文说明</span></label>
+    <label class="check"><input type="checkbox" id="onlyRating4"> <span>评分4星以上</span></label>
     <label>架构 <select id="archFilter"><option value="all">全部架构</option><option value="x64">64位 x64</option><option value="arm64">ARM64</option><option value="armv7">ARMv7</option></select></label>
     <label>大小 <select id="sizeFilter"><option value="all">全部大小</option><option value="s">10MB内</option><option value="m">10-100MB</option><option value="l">100MB以上</option></select></label>
     <button id="exportBtn" class="filter-btn">导出装机清单</button>
@@ -94,7 +100,8 @@
 </section>
 
 <h2 class="section-title" id="listTitle">软件列表</h2>
-<main id="grid" class="grid" aria-live="polite"><div class="skel"></div><div class="skel"></div><div class="skel"></div></main>
+<p id="liveStatus" class="sr-only" role="status" aria-live="polite"></p>
+<main id="grid" class="grid"><!--PRERENDER_CARDS--><div class="skel"></div><div class="skel"></div><div class="skel"></div><!--/PRERENDER_CARDS--></main>
 <p id="empty" class="empty" hidden></p>
 <div class="load-more-wrap"><button id="loadMore" class="load-more" hidden></button></div>
 
@@ -110,8 +117,8 @@
 
 <div id="compareBar" class="compare-bar" hidden></div>
 <div id="toast" class="toast" hidden></div>
-<script src="assets/qrcode.min.js"></script>
-<script src="assets/reviews.js"></script>
-<script src="assets/app.js"></script>
+<script defer src="assets/qrcode.min.js"></script>
+<script defer src="assets/reviews.js"></script>
+<script defer src="assets/app.js"></script>
 </body>
 </html>

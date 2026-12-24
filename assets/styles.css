@@ -1,8 +1,8 @@
 :root{
   --bg:#fff6e8;--card:#ffffff;--card2:#fffdf7;--soft:#fff1de;--text:#241a12;--muted:#5c4a38;
-  --line:rgba(231,84,128,.14);--pink:#e91e63;--pink2:#ff8a3d;--pink-soft:rgba(247,168,184,.20);
+  --line:rgba(231,84,128,.14);--pink:#c2185b;--pink2:#ff8a3d;--pink-soft:rgba(247,168,184,.20);
   --press1:#c2185b;--press2:#8e0e3f;--shadow:0 4px 18px rgba(194,24,91,.08);
-  --radius:26px;--green:#14713f;--amber:#b97a12;
+  --radius:26px;--green:#14713f;--amber:#8a5a00;
 }
 html[data-theme="dark"]{
   --bg:#1b1317;--card:#2a1e24;--card2:#31232a;--soft:#2e2128;--text:#f9eef1;--muted:#d8aeb9;
@@ -340,3 +340,8 @@ html[data-theme="dark"] .ver-lag{background:#3d1a1a;color:#ff9c9c}
   background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
 .follow-settings select{background:var(--card2);color:var(--text);border:1px solid var(--line);
   border-radius:10px;padding:6px 8px}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag.trust{background:#dff2e4;color:var(--green)}
+html[data-theme="dark"] .tag.trust{background:#173a26;color:var(--green)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}

@@ -1,0 +1,22 @@
+name: 作者认领条目
+description: 软件作者通过 GitHub 验证认领本站条目，核实后标“官方维护”
+title: "[认领] "
+labels: ["claim"]
+body:
+  - type: input
+    id: app
+    attributes: {label: 软件名 / 本站详情页链接}
+    validations: {required: true}
+  - type: input
+    id: repo
+    attributes: {label: 官方仓库链接（须与条目来源一致）}
+    validations: {required: true}
+  - type: textarea
+    id: proof
+    attributes:
+      label: 作者身份证明
+      description: 请用与官方仓库相同的 GitHub 账号提交本 Issue；或在官方仓库 README/Release 中临时放一句包含本站链接的说明，并把链接贴在这里。核实通过后条目标“官方维护”，不通过会回复原因。
+    validations: {required: true}
+  - type: textarea
+    id: fix
+    attributes: {label: 需要修正的信息（可选）}
