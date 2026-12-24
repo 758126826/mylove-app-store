@@ -1756,3 +1756,30 @@ Promise.all([
   }
 }).catch((err) => { $("#empty").hidden = false;
   $("#empty").textContent = "数据加载失败：" + err.message; });
+
+/* 动态光影控制：页面隐藏停动画、精选离屏停扫光、滚动驱动卡片光泽视差。
+   全部 rAF 节流 + passive 监听，低耗电；减动效用户不驱动视差。 */
+(() => {
+  const root = document.documentElement;
+  document.addEventListener("visibilitychange", () => {
+    root.classList.toggle("page-hidden", document.hidden);
+  });
+  const featured = document.querySelector(".featured");
+  if (featured && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => {
+      featured.classList.toggle("sheen-off", !e.isIntersecting);
+    }, { rootMargin: "80px" }).observe(featured);
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    if (document.hidden) return;
+    const shift = (window.scrollY % 1400) / 1400 * 70;
+    root.style.setProperty("--sheen-shift", shift.toFixed(1) + "%");
+  };
+  addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
