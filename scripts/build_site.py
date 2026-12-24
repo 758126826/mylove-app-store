@@ -465,7 +465,7 @@ def main():
 
     # 哈希资源
     hashed = {}
-    for name in ["app.js", "reviews.js", "qrcode.min.js", "styles.css"]:
+    for name in ["app.js", "reviews.js", "qrcode.min.js", "styles.css", "icon-styles.js"]:
         data = (ROOT / "assets" / name).read_bytes()
         h = hashlib.sha256(data).hexdigest()[:8]
         stem, ext = name.rsplit(".", 1)

@@ -1,6 +1,6 @@
 const C = 'mylove-store-v3';
 const IMG_CACHE = C + '-img';
-const PRECACHE = ['./', 'index.html', 'assets/app.js', 'assets/styles.css',
+const PRECACHE = ['./', 'index.html', 'assets/app.js', 'assets/icon-styles.js', 'assets/styles.css',
   'assets/reviews.js', 'data/catalog.json', 'data/categories.json'];
 const MAX_IMG = 120; // 图片缓存限量，超出删最旧
 self.addEventListener('install', (e) => {

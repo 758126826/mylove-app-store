@@ -61,6 +61,43 @@ const P = {
   puzzle: '<path d="M10 4a2 2 0 1 1 4 0h6v6a2 2 0 1 0 0 4v6h-6a2 2 0 1 0-4 0H4v-6a2 2 0 1 0 0-4V4z"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
 };
+
+/* 图标风格：14 套真实图标系统可选（assets/icon-styles.js），默认 Solar 双色；缺图回退 Solar */
+let iconStyle = localStorage.getItem("mlas-icon-style") || "solar";
+const iconSets = () => (window.ICON_STYLES && window.ICON_STYLES.sets) || {};
+if (!iconSets()[iconStyle]) iconStyle = "solar";
+function svgIcon(key) {
+  const sets = iconSets();
+  const hit = (sets[iconStyle] && sets[iconStyle].icons[key]) ||
+              (sets.solar && sets.solar.icons[key]);
+  if (hit) return `<svg viewBox="${hit[0]}" aria-hidden="true">${hit[1]}</svg>`;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[key] || P.grid}</svg>`;
+}
+function openIconStylePanel() {
+  const sets = iconSets();
+  const preview = ["heart", "download", "shield", "search", "gear", "chat"];
+  const grads = ["pink", "orange", "blue", "green", "violet", "cyan"];
+  const order = ["solar","hugeicons","mingcute","iconpark","fluent","iconoir","carbon","ion",
+                 "lucide","phosphor","tabler","material","heroicons","remix"];
+  const rows = order.filter((id) => sets[id]).map((id) => {
+    const s = sets[id];
+    const tiles = preview.map((k, i) => {
+      const hit = s.icons[k] || (sets.solar && sets.solar.icons[k]);
+      return `<span class="btn-ico" style="background:linear-gradient(145deg,${TONES[grads[i]]})"><svg viewBox="${hit[0]}">${hit[1]}</svg></span>`;
+    }).join("");
+    return `<button class="icon-style-row${id === iconStyle ? " on" : ""}" data-icon-style="${id}">
+      <span class="isr-main"><b>${s.name}</b><small>${s.desc} · ${s.license}</small></span>
+      <span class="isr-tiles">${tiles}</span>${id === iconStyle ? '<span class="isr-check">已选</span>' : ""}</button>`;
+  }).join("");
+  openPanel("图标风格（14 套任选）",
+    `<p class="orig-desc">点一套，整站图标图形立刻换成那套并记住。个别图形某套没有时自动用 Solar 补齐。苹果 SF Symbols / 三星 One UI 为专有图标，只能借鉴风格不能照搬，未收录。</p>
+     <div class="icon-style-list">${rows}</div>`);
+  document.querySelectorAll("[data-icon-style]").forEach((b) => b.onclick = () => {
+    iconStyle = b.dataset.iconStyle;
+    localStorage.setItem("mlas-icon-style", iconStyle);
+    render(); openIconStylePanel();
+  });
+}
 const CAT_STYLE = {
   "ai": ["#c4b5fd", "#7c3aed", "spark"],
   "chat": ["#86efac", "#16a34a", "chat"],
@@ -128,7 +165,7 @@ const CAT_STYLE = {
 const catIcon = (catId) => {
   const [c1, c2, icon] = CAT_STYLE[catId] || CAT_STYLE.other;
   return `<span class="cat-ico" style="background:linear-gradient(145deg,${c1},${c2} 58%,${c2})">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>`;
+    ${svgIcon(icon)}</span>`;
 };
 const TONES = { orange:"#ff9a3d,#e65100 55%,#c2185b", violet:"#c4b5fd,#7c3aed 60%,#5b21b6",
   blue:"#7dd3fc,#1e88e5 60%,#1565c0", pink:"#f9a8c9,#e75480 60%,#c2185b",
@@ -136,7 +173,7 @@ const TONES = { orange:"#ff9a3d,#e65100 55%,#c2185b", violet:"#c4b5fd,#7c3aed 60
   amber:"#fcd34d,#d97706 60%,#b45309", slate:"#a5b4fc,#6366f1 60%,#4338ca",
   red:"#fca5a5,#dc2626 60%,#991b1b", cyan:"#67e8f9,#0891b2 60%,#155e75" };
 const btnIco = (icon, tone) =>
-  `<span class="btn-ico" style="background:linear-gradient(145deg,${TONES[tone] || TONES.pink})" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>`;
+  `<span class="btn-ico" style="background:linear-gradient(145deg,${TONES[tone] || TONES.pink})" aria-hidden="true">${svgIcon(icon)}</span>`;
 const I18N = {
   zh: { title: "My Love 软件商店", search: "搜索软件，如：剪辑、代理、Ollama",
     sort: "排序", score: "综合推荐", rating: "评分最高", stars: "热度最高（星标）", updated: "最近更新", name: "名称 A-Z",
@@ -294,7 +331,7 @@ window.__iconFallback = (catId, cls) => iconFallback(catId, cls);
 function iconFallback(catId, cls) {
   const [c1, c2, icon] = CAT_STYLE[catId] || CAT_STYLE.other;
   return `<span class="avatar initial ${cls || ""}" style="background:linear-gradient(145deg,${c1},${c2} 58%,${c2})">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>`;
+    ${svgIcon(icon)}</span>`;
 }
 
 function allItems() { return fullItems ? curated.concat(fullItems) : curated; }
@@ -365,6 +402,8 @@ function applyChrome() {
   tb.title = themeMode === "auto" ? "跟随系统（点按固定浅色）"
     : themeMode === "light" ? "浅色（点按固定深色）" : "深色（点按跟随系统）";
   tb.setAttribute("aria-label", "主题：" + tb.title);
+  const fb = $("#fontBtn"); if (fb) fb.innerHTML = btnIco("type", "cyan");
+  const ib = $("#iconStyleBtn"); if (ib) ib.innerHTML = btnIco("palette", "pink");
   document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
   document.querySelectorAll("[data-tier]").forEach((b) => b.classList.toggle("on", b.dataset.tier === state.tier));
   $("#siteTitle").textContent = t().title;
@@ -675,7 +714,7 @@ function renderBoardsCollections() {
     if (!n) return "";
     const [nm, sb] = lang === "en" ? (COLLECTIONS_EN[idx] || [name, sub]) : [name, sub];
     return `<button class="collection ${activeCollection===idx?"on":""}" data-col="${idx}">
-      <span class="col-ico" style="background:linear-gradient(145deg,${grad})"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>
+      <span class="col-ico" style="background:linear-gradient(145deg,${grad})">${svgIcon(icon)}</span>
       <span class="col-txt"><b>${nm}</b><small>${sb}</small></span>
       <span class="col-count">${n}</span></button>`;
   }).filter(Boolean);
@@ -1518,7 +1557,7 @@ function renderUtility() {
   ];
   el.innerHTML = util.map(([id, icon, label, badge, tone]) =>
     `<button data-util="${id}" class="util-tile">
-      <span class="util-ico" style="background:linear-gradient(145deg,${TONES[tone]})"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>
+      <span class="util-ico" style="background:linear-gradient(145deg,${TONES[tone]})">${svgIcon(icon)}</span>
       <span class="util-lab">${label}</span>${badge !== "" ? `<span class="util-badge">${badge}</span>` : ""}
     </button>`).join("");
   el.querySelectorAll("[data-util]").forEach((b) => b.onclick = () => {
@@ -1569,6 +1608,7 @@ $("#themeBtn").onclick = () => {
   localStorage.removeItem("mlas-theme");
   theme = themeMode === "auto" ? sysTheme() : themeMode;
   applyChrome(); };
+const _isb = $("#iconStyleBtn"); if (_isb) _isb.onclick = openIconStylePanel;
 $("#filterBtn").onclick = () => { const fp = $("#filterPanel");
   fp.hidden = !fp.hidden;
   if (!fp.hidden) { const f = fp.querySelector("select,input"); if (f) f.focus(); }
