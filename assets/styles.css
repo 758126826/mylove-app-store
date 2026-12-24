@@ -1178,3 +1178,143 @@ button:active .col-ico::after,button:active .cat-ico::after{opacity:.42}
 html[data-theme="dark"] .btn-ico::after,html[data-theme="dark"] .util-ico::after,
 html[data-theme="dark"] .col-ico::after,html[data-theme="dark"] .cat-ico::after,
 html[data-theme="dark"] .avatar.initial::after,html[data-theme="dark"] .logo::after{opacity:.38}
+
+/* ===== 真实键帽弧度+阴影（Young 定）：凸面受光 + 三层真实阴影 =====
+   光源左上：面中心偏左上微亮，向右下边缘连续变深（凸面弧度），无白边反光。
+   阴影三层：接触阴影(紧贴底边、深而小) + 近距投影 + 环境投影(向下扩散、带暖粉底色染色非纯黑)。
+   厚度侧壁靠底部内阴影连续过渡，不用硬底边线。按下：下沉、阴影收缩变实。 */
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.logo,.search-box>svg,
+.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico,
+.boards .btn-ico,.isr-tiles .btn-ico,.fav .btn-ico{
+  corner-shape:squircle;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.50),
+    inset 0 7px 9px -6px rgba(255,255,255,.30),
+    inset 0 -6px 9px -5px rgba(0,0,0,.30),
+    0 1px 1px rgba(74,32,48,.22),
+    0 3px 5px rgba(74,32,48,.18),
+    0 11px 19px -5px rgba(120,50,80,.24)}
+/* 凸面弧度光影层：左上受光 -> 中心 -> 右下背光，连续过渡 */
+.btn-ico::before,.util-ico::before,.col-ico::before,.cat-ico::before,
+.avatar.initial::before,.logo::before{
+  content:""!important;display:block!important;position:absolute;inset:0;z-index:0;
+  border-radius:inherit;pointer-events:none;
+  background:
+    radial-gradient(130% 130% at 32% 14%,rgba(255,255,255,.32),rgba(255,255,255,.08) 38%,transparent 60%),
+    radial-gradient(145% 145% at 36% 26%,transparent 56%,rgba(0,0,0,.06) 82%,rgba(0,0,0,.15) 100%),
+    linear-gradient(180deg,rgba(255,255,255,.10),transparent 40%,transparent 68%,rgba(0,0,0,.11))}
+.btn-ico svg,.util-ico svg,.col-ico svg,.cat-ico svg,.avatar.initial svg{
+  filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.28))}
+/* 大圆角 squircle 弧度（比例约 37%） */
+.util-ico,.cat-ico{border-radius:19px}
+.col-ico{border-radius:18px}
+.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico{border-radius:16px}
+.boards .btn-ico,.isr-tiles .btn-ico{border-radius:13px}
+.fav .btn-ico{border-radius:14px}
+.btn-ico{border-radius:10px}
+.avatar{border-radius:20px}
+.d-head .avatar{border-radius:26px}
+.logo{border-radius:18px}
+@media(max-width:640px){
+  .util-ico,.cat-ico{border-radius:19px}
+  .col-ico{border-radius:18px}
+  .top-actions .icon-btn .btn-ico{border-radius:16px}
+}
+/* 按下：下沉 + 阴影收缩变实（接触面变大、环境影收拢） */
+button:active .btn-ico,button:active .util-ico,button:active .col-ico,
+button:active .cat-ico,.top-actions .icon-btn:active .btn-ico,
+.drawer .close:active .btn-ico,.fav:active .btn-ico{
+  transform:translateY(3px);filter:brightness(.98);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.38),
+    inset 0 5px 7px -5px rgba(255,255,255,.22),
+    inset 0 -5px 7px -4px rgba(0,0,0,.40),
+    0 1px 2px rgba(74,32,48,.30),
+    0 2px 4px rgba(74,32,48,.20),
+    0 5px 9px -3px rgba(120,50,80,.20)}
+.util-tile:active .util-ico,.collection:active .col-ico,.cat-tile:active .cat-ico{transform:none}
+/* 白色键帽/卡片：同样三层阴影（暖粉染色），去掉硬粉底座线 */
+.util-tile,.collection,.cat-tile,.chip,.filter-btn,.col-more,.load-more,.cat-more,
+.card,.own-card,.seg,.boards,.search-box,.filter-panel,.review-bar,.rel,.review,.icon-style-row{
+  corner-shape:squircle;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -6px 9px -6px rgba(194,24,91,.14),
+    0 1px 1px rgba(110,55,75,.10),
+    0 3px 6px rgba(110,55,75,.10),
+    0 12px 22px -8px rgba(160,80,110,.20)}
+.card-actions .btn,.d-actions .btn{
+  corner-shape:squircle;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.45),
+    inset 0 -7px 9px -5px rgba(0,0,0,.34),
+    0 1px 1px rgba(90,20,50,.28),
+    0 3px 6px rgba(120,30,70,.24),
+    0 11px 19px -5px rgba(160,40,90,.34)}
+.card-actions .btn.ghost,.seg button,.boards button,.d-tabs button{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -5px 8px -6px rgba(194,24,91,.14),
+    0 1px 1px rgba(110,55,75,.10),
+    0 2px 5px rgba(110,55,75,.10),
+    0 8px 15px -6px rgba(160,80,110,.18)}
+/* 选中粉键：凸面受光 + 染色阴影 */
+.chip.on,.seg button.on,.boards button.on,.d-tabs button.on,.review-tabs button.on{
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.45),
+    inset 0 -6px 8px -5px rgba(0,0,0,.30),
+    0 1px 1px rgba(90,20,50,.26),
+    0 3px 6px rgba(120,30,70,.22),
+    0 9px 16px -5px rgba(160,40,90,.30)}
+.cat-tile.on,.collection.on,.icon-style-row.on,.btn.ghost.on{
+  box-shadow:
+    inset 0 0 0 1.5px rgba(194,24,91,.45),
+    inset 0 -5px 8px -6px rgba(194,24,91,.16),
+    0 1px 2px rgba(110,55,75,.14),
+    0 4px 9px -3px rgba(160,80,110,.22)}
+/* 白键按下：阴影收缩变实 */
+.util-tile:active,.collection:active,.cat-tile:active,.chip:active,.filter-btn:active,
+.col-more:active,.load-more:active,.cat-more:active,.card-actions .btn:active,
+.d-actions .btn:active,.icon-style-row:active,.seg button:active,.boards button:active,
+.chip.on:active,.seg button.on:active,.boards button.on:active,
+.cat-tile.on:active,.collection.on:active{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.6),
+    inset 0 -4px 6px -5px rgba(0,0,0,.18),
+    0 1px 2px rgba(90,40,60,.22),
+    0 2px 5px rgba(110,55,75,.16),
+    0 5px 10px -4px rgba(160,80,110,.18)}
+/* 头像：真实投影三层，无黑边 */
+.avatar,.d-head .avatar,.avatar.sm{
+  corner-shape:squircle;
+  box-shadow:0 1px 1px rgba(110,55,75,.14),0 4px 9px rgba(110,55,75,.14),0 12px 20px -8px rgba(160,80,110,.24)}
+/* 深色：光源逻辑不变，阴影更沉、染色转深 */
+html[data-theme="dark"] .btn-ico,html[data-theme="dark"] .util-ico,html[data-theme="dark"] .col-ico,
+html[data-theme="dark"] .cat-ico,html[data-theme="dark"] .avatar.initial,html[data-theme="dark"] .logo{
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.38),
+    inset 0 7px 9px -6px rgba(255,255,255,.20),
+    inset 0 -8px 10px -5px rgba(0,0,0,.50),
+    0 1px 1px rgba(0,0,0,.45),
+    0 3px 6px rgba(0,0,0,.42),
+    0 12px 20px -6px rgba(0,0,0,.55)}
+html[data-theme="dark"] .util-tile,html[data-theme="dark"] .collection,html[data-theme="dark"] .cat-tile,
+html[data-theme="dark"] .chip,html[data-theme="dark"] .filter-btn,html[data-theme="dark"] .col-more,
+html[data-theme="dark"] .card,html[data-theme="dark"] .seg,html[data-theme="dark"] .boards,
+html[data-theme="dark"] .search-box,html[data-theme="dark"] .icon-style-row{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.12),
+    inset 0 -6px 9px -6px rgba(0,0,0,.40),
+    0 1px 1px rgba(0,0,0,.40),
+    0 3px 7px rgba(0,0,0,.38),
+    0 13px 23px -8px rgba(0,0,0,.50)}
+html[data-theme="dark"] .util-tile:active,html[data-theme="dark"] .collection:active,
+html[data-theme="dark"] .cat-tile:active,html[data-theme="dark"] .chip:active,
+html[data-theme="dark"] .card-actions .btn:active,html[data-theme="dark"] .d-actions .btn:active{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.08),
+    inset 0 -4px 6px -5px rgba(0,0,0,.45),
+    0 1px 2px rgba(0,0,0,.50),
+    0 3px 7px rgba(0,0,0,.42)}
+html[data-theme="dark"] .avatar{
+  box-shadow:0 1px 1px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.42),0 12px 20px -8px rgba(0,0,0,.55)}
