@@ -90,8 +90,9 @@ def head_ok(url):
         req=urllib.request.Request(url,headers={**UA,"Range":"bytes=0-1023"})
         with urllib.request.urlopen(req,timeout=15,context=ctx) as r:
             data=r.read(1024); final=r.geturl()
-            if r.status in (200,206) and data[:2]==b"PK" and (".apk" in final.lower() or "apk" in r.headers.get_content_type()):
-                return final,int((r.headers.get("Content-Range") or "/0").split("/")[-1] or 0),r.headers.get_content_type()
+            total=int((r.headers.get("Content-Range") or "/0").split("/")[-1] or 0)
+            if r.status in (200,206) and data[:2]==b"PK" and (".apk" in final.lower() or "apk" in r.headers.get_content_type() or total>1000000):
+                return final,total,r.headers.get_content_type()
     except Exception: pass
     return None
 def verify_apk(url,pkg,referer=None):
@@ -198,6 +199,11 @@ def extract(html,base):
     c=sorted(set(re.findall(r'https?://[^"\'\s<>\\]+?\.apk(?:\?[^"\'\s<>\\]*)?',h,re.I)))
     c+=[urllib.parse.urljoin(base,u) for u in re.findall(r'["\']([^"\']+\.apk(?:\?[^"\']*)?)["\']',h,re.I)]
     return list(dict.fromkeys(c))
+def extract_json_downloads(html,base):
+    h=clean_html(html); out=[]
+    for u in re.findall(r'"(?:apkUrl|downloadUrl|downUrl|apk_url|download_url|fileUrl)"\s*:\s*"([^"]+)"',h,re.I):
+        out.append(urllib.parse.urljoin(base,u))
+    return list(dict.fromkeys(out))
 def extract_download_endpoints(html,base):
     """无 .apk 后缀的下载端点（小米/豌豆荚等 /download 链接），靠包名核对把关。"""
     h=clean_html(html); out=[]
@@ -213,7 +219,7 @@ def src_page_candidates(urls):
     for u in urls:
         try:
             final,html=fetch(u,timeout=12)
-            found=extract(html,final)+extract_download_endpoints(html,final)
+            found=extract(html,final)+extract_json_downloads(html,final)+extract_download_endpoints(html,final)
             cands+=[(c,final) for c in found]
             if not found: notes.append(f"{urllib.parse.urlparse(u).netloc}页无直链")
         except Exception as e:
@@ -222,18 +228,36 @@ def src_page_candidates(urls):
     for c in cands:
         if c[0] not in seen: seen.add(c[0]); uniq.append(c)
     return uniq[:8],";".join(notes)
-def src_yingyongbao(pkg):
-    return src_page_candidates([f"https://sj.qq.com/appdetail/{pkg}",
+def src_yingyongbao(name,pkg):
+    cands,note=src_page_candidates([f"https://sj.qq.com/appdetail/{pkg}",
                                 f"https://sj.qq.com/myapp/detail.htm?apkName={pkg}"])
-def src_xiaomi(pkg):
-    return src_page_candidates([f"https://app.mi.com/details?id={pkg}"])
-def src_wandoujia(pkg):
-    cands,note=src_page_candidates([f"https://www.wandoujia.com/apps/{pkg}"])
+    for u in (f"https://sj.qq.com/myapp/searchAjax.htm?kw={urllib.parse.quote(name)}",
+              f"https://android.myapp.com/myapp/detail.htm?apkName={pkg}"):
+        try:
+            final,html=fetch(u,timeout=12)
+            cands+=[(c,final) for c in extract(html,final)+extract_json_downloads(html,final)]
+        except Exception as e:
+            note+=f";myapp失败:{type(e).__name__}"
+    seen=set(); uniq=[]
+    for c in cands:
+        if c[0] not in seen: seen.add(c[0]); uniq.append(c)
+    return uniq[:8],note
+def src_xiaomi(name,pkg):
+    cands,note=src_page_candidates([f"https://app.mi.com/details?id={pkg}"])
+    try:
+        final,html=fetch(f"https://app.mi.com/details?id={pkg}",timeout=12)
+        for app_id in list(dict.fromkeys(re.findall(r'"appId"\s*:\s*(\d+)',clean_html(html))))[:3]:
+            cands.append((f"https://app.mi.com/download/{app_id}?id={pkg}&ref=search",final))
+    except Exception as e:
+        note+=f";mi-appid失败:{type(e).__name__}"
+    return cands[:8],note
+def src_wandoujia(name,pkg):
+    cands,note=src_page_candidates([f"https://www.wandoujia.com/apps/{pkg}",f"http://www.wandoujia.com/apps/{pkg}"])
     cands.append((f"https://www.wandoujia.com/apps/{pkg}/download",f"https://www.wandoujia.com/apps/{pkg}"))
     return cands,note
-def src_appchina(pkg):
+def src_appchina(name,pkg):
     return src_page_candidates([f"https://www.appchina.com/app/{pkg}"])
-def src_apkpure(pkg):
+def src_apkpure(name,pkg):
     cands=[(f"https://d.apkpure.com/b/APK/{pkg}?version=latest",f"https://apkpure.com/search?q={pkg}")]
     notes=[]
     try:
@@ -249,22 +273,24 @@ def src_apkpure(pkg):
     for c in cands:
         if c[0] not in seen: seen.add(c[0]); uniq.append(c)
     return uniq[:8],";".join(x for x in notes if x)
-def src_aptoide(pkg):
+def src_aptoide(name,pkg):
     cands=[]; notes=[]
     for host in ("ws75.aptoide.com","ws2.aptoide.com"):
+      for q in (pkg,name):
         try:
-            _,body=fetch(f"https://{host}/api/7/apps/search/query={urllib.parse.quote(pkg)}/limit=10",timeout=12)
+            _,body=fetch(f"https://{host}/api/7/apps/search/query={urllib.parse.quote(q)}/limit=10",timeout=12)
             data=json.loads(body)
             for app in ((data.get("data") or {}).get("list") or []):
                 if app.get("package")==pkg:
                     path=((app.get("file") or {}).get("path") or "")
                     if path: cands.append((path,f"https://{host}/api/7/apps/search/query={pkg}"))
             if cands: break
-            notes.append(f"{host}无此包")
         except Exception as e:
             notes.append(f"{host}失败:{type(e).__name__}")
+      if cands: break
+      notes.append(f"{host}无此包")
     return cands[:4],";".join(notes)
-def src_uptodown(pkg):
+def src_uptodown(name,pkg):
     notes=[]
     try:
         final,html=fetch(f"https://en.uptodown.com/android/search/{urllib.parse.quote(pkg)}",timeout=12)
@@ -283,7 +309,7 @@ def src_uptodown(pkg):
         return [],";".join(notes) or "uptodown搜索无结果"
     except Exception as e:
         return [],f"uptodown失败:{type(e).__name__}"
-def src_apkcombo(pkg):
+def src_apkcombo(name,pkg):
     notes=[]
     try:
         final,html=fetch(f"https://apkcombo.com/search/{urllib.parse.quote(pkg)}",timeout=12)
@@ -293,29 +319,57 @@ def src_apkcombo(pkg):
         return src_page_candidates([page+"download/apk",page])
     except Exception as e:
         return [],f"apkcombo失败:{type(e).__name__}"
-def src_360(pkg):
+def src_360(name,pkg):
     try:
-        final,html=fetch(f"https://zhushou.360.cn/search/index/?kw={urllib.parse.quote(pkg)}",timeout=12)
+        final,html=fetch(f"https://zhushou.360.cn/search/index/?kw={urllib.parse.quote(name)}",timeout=12)
         ids=list(dict.fromkeys(re.findall(r"soft_id/(\d+)",clean_html(html))))
         if not ids: return [],"360搜索无结果"
         return src_page_candidates([f"https://zhushou.360.cn/detail/index/soft_id/{i}" for i in ids[:2]])
     except Exception as e:
         return [],f"360失败:{type(e).__name__}"
+def src_search_pages(search_urls,link_pat,page_suffixes=("",)):
+    notes=[]
+    for su in search_urls:
+        try:
+            final,html=fetch(su,timeout=12)
+            links=list(dict.fromkeys(urllib.parse.urljoin(final,u) for u in re.findall(link_pat,clean_html(html),re.I)))
+            for link in links[:3]:
+                cands,note=src_page_candidates([link+x for x in page_suffixes])
+                if cands: return cands,""
+                notes.append(note)
+            if not links: notes.append(f"{urllib.parse.urlparse(su).netloc}搜索无结果")
+        except Exception as e:
+            notes.append(f"{urllib.parse.urlparse(su).netloc}失败:{type(e).__name__}")
+    return [],";".join(x for x in notes if x)
+def src_baidu(name,pkg):
+    return src_search_pages([f"https://shouji.baidu.com/s?wd={urllib.parse.quote(name)}"],
+                            r'href=["\']([^"\']*software/\d+\.html[^"\']*)["\']')
+def src_pp(name,pkg):
+    return src_search_pages([f"https://www.25pp.com/android/search_app_{urllib.parse.quote(name)}/"],
+                            r'href=["\']([^"\']*detail_\d+[^"\']*)["\']')
+def src_anzhi(name,pkg):
+    return src_search_pages([f"http://www.anzhi.com/search.php?keyword={urllib.parse.quote(name)}"],
+                            r'href=["\']([^"\']*soft_\d+\.html[^"\']*)["\']')
+def src_apkfab(name,pkg):
+    return src_search_pages([f"https://apkfab.com/search?q={urllib.parse.quote(pkg)}"],
+                            r'href=["\']([^"\']*/'+re.escape(pkg)+r'[^"\']*)["\']',
+                            page_suffixes=("/download",""))
 THIRD_PARTY=[("应用宝",src_yingyongbao),("小米应用商店",src_xiaomi),("豌豆荚",src_wandoujia),
              ("应用汇",src_appchina),("APKPure",src_apkpure),("Aptoide",src_aptoide),
-             ("Uptodown",src_uptodown),("APKCombo",src_apkcombo),("360手机助手",src_360)]
+             ("Uptodown",src_uptodown),("APKCombo",src_apkcombo),("360手机助手",src_360),
+             ("百度手机助手",src_baidu),("PP助手",src_pp),("安智市场",src_anzhi),("APKFab",src_apkfab)]
 FOREIGN_PREFIX=("com.google.","com.instagram.","com.twitter.","com.whatsapp","com.spotify.",
                 "com.netflix.","com.openai.","com.microsoft.","org.mozilla.","notion.")
 def third_party_order(pkg):
     if pkg.startswith(FOREIGN_PREFIX):
-        names=["APKPure","Aptoide","Uptodown","APKCombo","应用宝","小米应用商店","豌豆荚","应用汇","360手机助手"]
+        names=["APKPure","Aptoide","Uptodown","APKCombo","APKFab","应用宝","小米应用商店","豌豆荚","应用汇","360手机助手","百度手机助手","PP助手","安智市场"]
         return sorted(THIRD_PARTY,key=lambda x:names.index(x[0]))
     return THIRD_PARTY
 def probe_third_party(name,pkg,page):
     tried={}
     for label,fn in third_party_order(pkg):
         try:
-            cands,note=fn(pkg)
+            cands,note=fn(name,pkg)
         except Exception as e:
             tried[label]=f"异常:{type(e).__name__}"; continue
         reasons=[]
