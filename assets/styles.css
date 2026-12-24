@@ -1869,7 +1869,7 @@ html.page-hidden body::before,html.page-hidden .featured .card,
    （白字形在银面上看不见）；收藏激活字形粉色。
    按键：银白金属面+切角，下载主按钮粉色金属强调；胶囊/分段/搜索/
    榜单/标签同银白切角。深色深银+亮字形。品牌头像原图不动。 */
-.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.search-box>svg{
+.search-box>svg{
   --icut:7px;border:none!important;border-radius:0!important;color:#39424f;
   clip-path:polygon(0 0,calc(100% - var(--icut)) 0,100% var(--icut),
     100% 100%,var(--icut) 100%,0 calc(100% - var(--icut)));
@@ -1881,18 +1881,8 @@ html.page-hidden body::before,html.page-hidden .featured .card,
              inset 0 1px 0 rgba(255,255,255,.95),
              inset 0 -5px 7px -5px rgba(105,118,135,.55)!important;
   filter:drop-shadow(0 2px 3px rgba(90,100,115,.30))}
-.util-ico,.col-ico,.cat-ico{--icut:10px}
-.btn-ico svg g,.util-ico svg g,.col-ico svg g,.cat-ico svg g,
-.avatar.initial svg g,.search-box>svg g{stroke:#39424f}
-.btn-ico svg [fill="#fff"],.util-ico svg [fill="#fff"],.col-ico svg [fill="#fff"],
-.cat-ico svg [fill="#fff"],.btn-ico svg [fill="white"],.util-ico svg [fill="white"],
-.col-ico svg [fill="white"],.cat-ico svg [fill="white"]{fill:#39424f}
-.btn-ico svg,.util-ico svg,.col-ico svg,.cat-ico svg,.avatar.initial svg{
-  filter:none;color:#39424f}
 .search-box>svg{color:#c2185b}
 .search-box>svg g{stroke:#c2185b}
-.fav.on .btn-ico svg g{stroke:#c2185b}
-.fav.on .btn-ico svg [fill="#fff"]{fill:#c2185b}
 button:active .btn-ico,button:active .util-ico,button:active .col-ico,
 button:active .cat-ico{filter:drop-shadow(0 1px 2px rgba(90,100,115,.35)) brightness(.97)}
 /* 按键银白金属面+切角 */
@@ -1944,9 +1934,7 @@ button:active .cat-ico{filter:drop-shadow(0 1px 2px rgba(90,100,115,.35)) bright
 .avatar{border-radius:0;
   clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 /* 深色：深银图标底衬+亮字形，深银按键 */
-html[data-theme="dark"] .btn-ico,html[data-theme="dark"] .util-ico,
-html[data-theme="dark"] .col-ico,html[data-theme="dark"] .cat-ico,
-html[data-theme="dark"] .avatar.initial,html[data-theme="dark"] .search-box>svg{
+html[data-theme="dark"] .search-box>svg{
   color:#e6ebf2;
   background:
     linear-gradient(115deg,transparent 28%,rgba(255,255,255,.28) 44%,rgba(255,255,255,.06) 54%,transparent 68%),
@@ -1959,14 +1947,7 @@ html[data-theme="dark"] .avatar.initial,html[data-theme="dark"] .search-box>svg{
 html[data-theme="dark"] .btn-ico svg g,html[data-theme="dark"] .util-ico svg g,
 html[data-theme="dark"] .col-ico svg g,html[data-theme="dark"] .cat-ico svg g,
 html[data-theme="dark"] .avatar.initial svg g{stroke:#e6ebf2}
-html[data-theme="dark"] .btn-ico svg [fill="#fff"],
-html[data-theme="dark"] .util-ico svg [fill="#fff"],
-html[data-theme="dark"] .col-ico svg [fill="#fff"],
-html[data-theme="dark"] .cat-ico svg [fill="#fff"]{fill:#e6ebf2}
-html[data-theme="dark"] .btn-ico svg,html[data-theme="dark"] .util-ico svg,
-html[data-theme="dark"] .col-ico svg,html[data-theme="dark"] .cat-ico svg{color:#e6ebf2}
 html[data-theme="dark"] .search-box>svg g{stroke:#f28bab}
-html[data-theme="dark"] .fav.on .btn-ico svg g{stroke:#f28bab}
 html[data-theme="dark"] .card-actions .btn.ghost,
 html[data-theme="dark"] .d-actions .btn.ghost,html[data-theme="dark"] .chip,
 html[data-theme="dark"] .filter-btn,html[data-theme="dark"] .mini-btn,
@@ -1996,3 +1977,89 @@ html[data-theme="dark"] .hot-row button{color:#c9ccd4;background:none;box-shadow
   clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 .boards button.on .btn-ico,.seg button.on .btn-ico{
   filter:drop-shadow(0 1px 2px rgba(80,5,35,.35))}
+
+/* ===== 保留动态液态金属光泽颜色，只修图标/按键/紧凑（Young 纠正）=====
+   金属背景/卡片颜色不动。图标改回模块彩色：饱和渐变圆角底衬、白色
+   字形、凸面光泽、按压下沉、放大、完整无裁切（去切角，字形约六成
+   留安全边距）。按键彩色实心。卡片紧凑+标题层级。 */
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial{
+  clip-path:none!important;color:#fff!important;border:none!important;
+  overflow:hidden;filter:saturate(1.12);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),
+    inset 0 8px 10px -6px rgba(255,255,255,.35),
+    inset 0 -7px 10px -5px rgba(0,0,0,.32),
+    0 2px 4px rgba(74,32,48,.20),0 10px 18px -6px rgba(120,50,80,.30)!important}
+.btn-ico svg g,.util-ico svg g,.col-ico svg g,.cat-ico svg g,
+.avatar.initial svg g{stroke:#fff}
+.btn-ico svg [fill="#fff"],.util-ico svg [fill="#fff"],.col-ico svg [fill="#fff"],
+.cat-ico svg [fill="#fff"],.avatar.initial svg [fill="#fff"]{fill:#fff}
+.btn-ico svg,.util-ico svg,.col-ico svg,.cat-ico svg,.avatar.initial svg{
+  color:#fff;overflow:visible;flex:none;
+  filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.30))}
+.util-ico,.cat-ico{width:56px;height:56px;min-width:56px;border-radius:19px!important}
+.col-ico{width:50px;height:50px;min-width:50px;border-radius:17px!important}
+.util-ico svg,.cat-ico svg{width:33px;height:33px}
+.col-ico svg{width:29px;height:29px}
+.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico{
+  width:46px;height:46px;min-width:46px;border-radius:16px!important}
+.top-actions .icon-btn .btn-ico svg,#themeBtn .btn-ico svg,
+.drawer .close .btn-ico svg{width:27px;height:27px}
+.boards .btn-ico,.isr-tiles .btn-ico{width:38px;height:38px;min-width:38px;border-radius:13px!important}
+.boards .btn-ico svg,.isr-tiles .btn-ico svg{width:22px;height:22px}
+.fav .btn-ico{width:40px;height:40px;min-width:40px;border-radius:14px!important}
+.fav .btn-ico svg{width:23px;height:23px}
+.btn-ico{width:29px;height:29px;min-width:29px;border-radius:10px!important}
+.btn-ico svg{width:17px;height:17px}
+.search-box>svg{clip-path:none!important;border-radius:10px!important;color:#fff;
+  background:linear-gradient(145deg,#f9a8c9,#e75480 60%,#c2185b)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),
+    inset 0 -6px 9px -5px rgba(0,0,0,.32),
+    0 6px 12px -4px rgba(194,24,91,.40)!important;filter:none}
+.search-box>svg g,html[data-theme="dark"] .search-box>svg g{stroke:#fff}
+button:active .btn-ico,button:active .util-ico,button:active .col-ico,
+button:active .cat-ico{transform:translateY(3px);filter:saturate(1.12) brightness(.97)}
+.util-tile:active .util-ico,.collection:active .col-ico,
+.cat-tile:active .cat-ico{transform:translateY(2px)}
+html[data-theme="dark"] .btn-ico,html[data-theme="dark"] .util-ico,
+html[data-theme="dark"] .col-ico,html[data-theme="dark"] .cat-ico,
+html[data-theme="dark"] .avatar.initial{color:#fff!important}
+/* 卡片紧凑+标题层级（不改金属颜色） */
+.card,.own-card{padding:12px 13px;gap:5px}
+.card-head h3,.card h3{font-size:17px;font-weight:800;letter-spacing:.2px}
+.card .author{font-weight:600}
+.rate-line{font-weight:700}
+.collection b,.cat-tile .cn,.util-lab{font-weight:800}
+/* 按键彩色实心，文字完整 */
+.card-actions .btn,.d-actions .btn{white-space:normal;overflow:visible;
+  text-overflow:clip;word-break:break-word;line-height:1.25}
+.card-actions .btn .btn-ico,.d-actions .btn .btn-ico{
+  width:23px;height:23px;min-width:23px;border-radius:8px!important;margin-right:3px}
+.card-actions .btn .btn-ico svg,.d-actions .btn .btn-ico svg{width:13.5px;height:13.5px}
+.d-actions .btn:first-child .btn-ico{width:27px;height:27px;min-width:27px}
+.d-actions .btn:first-child .btn-ico svg{width:16px;height:16px}
+.card-actions .btn.ghost,.d-actions .btn.ghost{
+  clip-path:none;border-radius:11px!important;border:none;font-weight:800;filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 -5px 8px -4px rgba(0,0,0,.28),0 3px 7px rgba(60,72,88,.28)}
+.card-actions .btn.ghost:nth-child(2),.d-actions .btn.ghost:nth-child(2){
+  background:linear-gradient(158deg,#bfe3ff,#6db9f2 55%,#2f8fe0);color:#0b2f52}
+.card-actions .btn.ghost:nth-child(3),.d-actions .btn.ghost:nth-child(3){
+  background:linear-gradient(158deg,#ddd0ff,#a78bfa 55%,#7c3aed);color:#2a1060}
+.card-actions .btn.ghost:nth-child(4),.d-actions .btn.ghost:nth-child(4){
+  background:linear-gradient(158deg,#ffd9b8,#f59e5b 55%,#e65100);color:#4a1e00}
+.card-actions .btn.ghost:nth-child(5),.d-actions .btn.ghost:nth-child(5){
+  background:linear-gradient(158deg,#b8f0dd,#4cc9a8 55%,#0d9488);color:#04382f}
+.card-actions .btn.ghost:nth-child(6),.d-actions .btn.ghost:nth-child(6){
+  background:linear-gradient(158deg,#c7d2fe,#818cf8 55%,#4f46e5);color:#1a1460}
+.card-actions .btn:not(.ghost),.d-actions .btn:not(.ghost){
+  clip-path:none;border-radius:11px!important;font-weight:800;filter:none}
+@media(max-width:640px){
+  .util-ico,.cat-ico{width:54px;height:54px;min-width:54px}
+  .util-ico svg,.cat-ico svg{width:32px;height:32px}
+  .col-ico{width:46px;height:46px;min-width:46px}
+  .col-ico svg{width:27px;height:27px}
+  .card-actions .btn,.d-actions .btn{font-size:11.5px}
+  .card-actions .btn .btn-ico,.d-actions .btn .btn-ico{
+    width:21px;height:21px;min-width:21px}
+  .card-actions .btn .btn-ico svg,.d-actions .btn .btn-ico svg{width:12.5px;height:12.5px}
+}
