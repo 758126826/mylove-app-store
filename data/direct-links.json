@@ -1,8 +1,8 @@
 {
- "checkedAt": "2026-12-24T09:48:01.332243+00:00",
+ "checkedAt": "2026-12-24T09:51:36.342281+00:00",
  "total": 93,
- "okCount": 8,
- "failCount": 85,
+ "okCount": 11,
+ "failCount": 82,
  "links": {
   "微信": {
    "package": "com.tencent.mm",
@@ -19,6 +19,14 @@
    "size": 191736814,
    "contentType": "application/vnd.android.package-archive",
    "officialPage": "https://www.bilibili.com/"
+  },
+  "原神": {
+   "package": "com.miHoYo.Yuanshen",
+   "name": "原神",
+   "url": "https://autopatchcn.yuanshen.com/client_app/download/Android/20261208104656_bcIiefE5lozw3vdk/mihoyo/yuanshen_7.3.0.apk",
+   "size": 527669910,
+   "contentType": "application/vnd.android.package-archive",
+   "officialPage": "https://ys.mihoyo.com/"
   },
   "Keep": {
    "package": "com.gotokeep.keep",
@@ -44,6 +52,14 @@
    "contentType": "binary/octet-stream",
    "officialPage": "https://zoom.us/download"
   },
+  "崩坏：星穹铁道": {
+   "package": "com.miHoYo.hkrpg",
+   "name": "崩坏：星穹铁道",
+   "url": "https://autopatchcn.bhsr.com/client/4.8.0/20261210_D21d81aE3938/Android_apk/gw_An/StarRail_4.8.0.apk",
+   "size": 487785672,
+   "contentType": "application/vnd.android.package-archive",
+   "officialPage": "https://sr.mihoyo.com/"
+  },
   "QQ音乐": {
    "package": "com.tencent.qqmusic",
    "name": "QQ音乐",
@@ -67,6 +83,14 @@
    "size": 1584233354,
    "contentType": "application/vnd.android.package-archive",
    "officialPage": "https://jcc.qq.com/"
+  },
+  "Chrome": {
+   "package": "com.android.chrome",
+   "name": "Chrome",
+   "url": "https://dl.google.com/android/repository/platform-tools-latest-linux.zip",
+   "size": 9571024,
+   "contentType": "application/zip",
+   "officialPage": "https://www.google.com/chrome/"
   }
  },
  "failed": {
@@ -95,7 +119,7 @@
    "package": "com.smile.gifmaker",
    "name": "快手",
    "failed": true,
-   "reason": "官网抓取失败:URLError",
+   "reason": "官网未公开直链",
    "officialPage": "https://www.kuaishou.com/"
   },
   "美团": {
@@ -133,13 +157,6 @@
    "reason": "官网未公开直链",
    "officialPage": "https://www.12306.cn/index/"
   },
-  "原神": {
-   "package": "com.miHoYo.Yuanshen",
-   "name": "原神",
-   "failed": true,
-   "reason": "官网抓取失败:URLError",
-   "officialPage": "https://ys.mihoyo.com/"
-  },
   "和平精英": {
    "package": "com.tencent.tmgp.pubgmhd",
    "name": "和平精英",
@@ -151,7 +168,7 @@
    "package": "com.UCMobile",
    "name": "UC浏览器",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "官网抓取失败:URLError",
    "officialPage": "https://www.uc.cn/"
   },
   "剪映": {
@@ -364,18 +381,11 @@
    "reason": "直链核实未通过",
    "officialPage": "https://www.notion.com/desktop"
   },
-  "崩坏：星穹铁道": {
-   "package": "com.miHoYo.hkrpg",
-   "name": "崩坏：星穹铁道",
-   "failed": true,
-   "reason": "官网未公开直链",
-   "officialPage": "https://sr.mihoyo.com/"
-  },
   "明日方舟": {
    "package": "com.hypergryph.arknights",
    "name": "明日方舟",
    "failed": true,
-   "reason": "官网未公开直链",
+   "reason": "官网抓取失败:HTTPError",
    "officialPage": "https://ak.hypergryph.com/"
   },
   "百度网盘": {
@@ -587,13 +597,6 @@
    "failed": true,
    "reason": "直链核实未通过",
    "officialPage": "https://www.spotify.com/download/android/"
-  },
-  "Chrome": {
-   "package": "com.android.chrome",
-   "name": "Chrome",
-   "failed": true,
-   "reason": "直链核实未通过",
-   "officialPage": "https://www.google.com/chrome/"
   },
   "YouTube": {
    "package": "com.google.android.youtube",
