@@ -73,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/catalog.json data/catalog-full.json data/reviews.json data/apple.json data/discovery.json feed.xml
+          git add data/catalog.json data/catalog-full.json data/reviews.json data/apple.json data/discovery.json data/source-health.json data/recheck.json data/linkcheck.json data/blocklist.json data/shards feed.xml
           if git diff --cached --quiet; then echo "数据无变化"; else
             git commit -m "data: 每日同步软件目录与评价 $(date -u +%F)"; git push; fi
       - name: 清理中间文件后部署

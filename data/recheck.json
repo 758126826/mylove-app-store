@@ -1,0 +1,249 @@
+{
+ "checkedAt": "2026-12-24T00:19:19Z",
+ "checked": 24,
+ "ok": 24,
+ "range": 24,
+ "changed": [],
+ "results": [
+  {
+   "id": "deskflow-deskflow",
+   "name": "deskflow",
+   "version": "continuous",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 1266826,
+   "catalogSize": 1266826,
+   "sha256": "6c544243528e87221b7e028595cbe1c48946f934c9548c80a5265a79cedc3e63"
+  },
+  {
+   "id": "koreader-koreader",
+   "name": "koreader",
+   "version": "ota",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 29372055,
+   "catalogSize": 29372055,
+   "sha256": "8e0f4a652fc38998572750958c90a2efb23aae5ac6d5a960e2210e3b593aca10"
+  },
+  {
+   "id": "flameshot-org-flameshot",
+   "name": "flameshot",
+   "version": "v15.0.0",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 38997972,
+   "catalogSize": 38997972,
+   "sha256": "ff2f63fb630992385a8738f45fb819051dd6a30ff87909a8e98bfbf21170df3d"
+  },
+  {
+   "id": "ente-io-ente",
+   "name": "ente",
+   "version": "ente-cli-v0.4.10",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 12453201,
+   "catalogSize": 12453201,
+   "sha256": "1accf5456a75bad899ea0229b14e80d47a8680e86762c6376eba6dfc484e1cc8"
+  },
+  {
+   "id": "keepassxreboot-keepassxc",
+   "name": "keepassxc",
+   "version": "2.8.0",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 51272200,
+   "catalogSize": 51272200,
+   "sha256": "ead773e5b2903e23695157c0c955fe294761b1bd00b78c697b67727fd13e61cc"
+  },
+  {
+   "id": "rxhanson-rectangle",
+   "name": "Rectangle",
+   "version": "v2.0.7",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 5452788,
+   "catalogSize": 5452788,
+   "sha256": "b01cbc6308cbaa9130c80dd51e326abe404eda78e1485c5f090167270173827a"
+  },
+  {
+   "id": "gopeedlab-gopeed",
+   "name": "gopeed",
+   "version": "v2.0.0",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 36116327,
+   "catalogSize": 36116327,
+   "sha256": "52017248d29c6e0ee8904643431c47dc06ebe69f988e384daee3f9ef90df8292"
+  },
+  {
+   "id": "jordanbaird-ice",
+   "name": "Ice",
+   "version": "0.11.13-dev.2",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 3833231,
+   "catalogSize": 3833231,
+   "sha256": "c1bbaa71f61ebfe5ee928f790af60963a9f202364d63f78d2c6b3ec5105cf4a0"
+  },
+  {
+   "id": "notepad-plus-plus-notepad-plus-plus",
+   "name": "notepad-plus-plus",
+   "version": "v8.9.9.1",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 6717024,
+   "catalogSize": 6717024,
+   "sha256": "e5ac20348d83693a2816f4ed8e4a3118d5759f258af07c8cec525d1e0cc026e9"
+  },
+  {
+   "id": "wez-wezterm",
+   "name": "wezterm",
+   "version": "20240203-110809-5046fc22",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 42321770,
+   "catalogSize": 42321770,
+   "sha256": ""
+  },
+  {
+   "id": "signalapp-signal-android",
+   "name": "Signal-Android",
+   "version": "v8.40.2",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 119075551,
+   "catalogSize": 119075551,
+   "sha256": "59f15e1d08e9744c8e86e140a1217f79b1403062c696807999cfbbe34851257e"
+  },
+  {
+   "id": "python-telegram-bot-python-telegram-bot",
+   "name": "python-telegram-bot",
+   "version": "v22.8",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 1551700,
+   "catalogSize": 1551700,
+   "sha256": "f9d3847fcb23ee603477e442800b33bb4adf851a73e0619d2050be879decf1ef"
+  },
+  {
+   "id": "nickemanarin-screentogif",
+   "name": "ScreenToGif",
+   "version": "2.43.2",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 5283363,
+   "catalogSize": 5283363,
+   "sha256": "3d07dca04ea75200f2e5e9df4532e483c76438d211b6834ee1b7e21d432c0302"
+  },
+  {
+   "id": "microsoft-cascadia-code",
+   "name": "cascadia-code",
+   "version": "v2407.24",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 150454761,
+   "catalogSize": 150454761,
+   "sha256": ""
+  },
+  {
+   "id": "readest-readest",
+   "name": "readest",
+   "version": "v0.12.26",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 142036713,
+   "catalogSize": 142036713,
+   "sha256": "ed785ed1312e44f2e4836a001209f97da081f476ce99e0e7c11a15f3c11cd729"
+  },
+  {
+   "id": "lxgw-lxgwwenkai",
+   "name": "LxgwWenKai",
+   "version": "v1.530",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 81916519,
+   "catalogSize": 81916519,
+   "sha256": "a23c3730f21a3fe91881cd282eb15dcdeada17c65718dbc69b0d261ca7c1e103"
+  },
+  {
+   "id": "c0re100-qbittorrent-enhanced-edition",
+   "name": "qBittorrent-Enhanced-Edition",
+   "version": "release-5.3.1.10",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 30935560,
+   "catalogSize": 30935560,
+   "sha256": "3db041cf9917754539226ace6e0c44ffb7b98c600f0795f6faa98990f58327d6"
+  },
+  {
+   "id": "langbot-app-langbot",
+   "name": "LangBot",
+   "version": "v4.12.4",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 109409843,
+   "catalogSize": 109409843,
+   "sha256": "e38835389e8bca9d37ca75533b0abb875525d35c201fe0ed2f38f86b38244902"
+  },
+  {
+   "id": "lucide-icons-lucide",
+   "name": "lucide",
+   "version": "1.96.0",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 6084456,
+   "catalogSize": 6084456,
+   "sha256": "7f16fa041cbc36777fdf41b4ccfc2c6b3725d297faf94ebd4c75ec0f365101f4"
+  },
+  {
+   "id": "mihonapp-mihon",
+   "name": "mihon",
+   "version": "v0.21.3",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 27755052,
+   "catalogSize": 27755052,
+   "sha256": "0026bd25ce5b1c6bdc5bd2c9589a08a811ddc4fa7c994cf937729d5b7010619d"
+  },
+  {
+   "id": "ql-win-quicklook",
+   "name": "QuickLook",
+   "version": "latest",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 53305344,
+   "catalogSize": 53305344,
+   "sha256": "ba3ca98189c964de4e6b94a045ac101d144af1a5adfb32919170c3fda24c407e"
+  },
+  {
+   "id": "openlistteam-openlist",
+   "name": "OpenList",
+   "version": "beta",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 99292035,
+   "catalogSize": 99292035,
+   "sha256": "5204a5681ace6a1e8252b4fd47f06cc4727b19fdd57e1460fcfbe3e4fb003927"
+  },
+  {
+   "id": "lsposed-lsposed",
+   "name": "LSPosed",
+   "version": "v2.2.3",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 6155062,
+   "catalogSize": 6155062,
+   "sha256": "1851c6e7a7decdb08620ee51377c2afc7051facfcd9a31d385bc7f8097190d31"
+  },
+  {
+   "id": "handbrake-handbrake",
+   "name": "HandBrake",
+   "version": "1.12.0",
+   "method": "range",
+   "status": "ok",
+   "remoteSize": 19820264,
+   "catalogSize": 19820264,
+   "sha256": "9debfe988de1818d2053079007e9c13f8875379f07b5abf27942d11195b8de73"
+  }
+ ]
+}

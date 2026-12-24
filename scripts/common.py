@@ -26,6 +26,7 @@ def write_items(name, items):
 
 # 关键词 -> 本站分类（按顺序匹配，先具体后宽泛）
 KEYWORD_RULES = [
+    ("shizuku", r"shizuku"),
     ("userscript", r"userscript|tampermonkey|violentmonkey|油猴|用户脚本"),
     ("font", r"\bfont\b|typeface|字体|nerd font"),
     ("iconpack", r"icon pack|icon theme|icons library|图标包|图标库"),

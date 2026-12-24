@@ -44,7 +44,7 @@ jobs:
                   seeds.append({"repo":v['repo'],"category":v['category'],"platforms":v['platforms'],
                     "zh":v['desc'] or v['name'],"source":"GitHub",
                     "securityCheck":{"date":datetime.date.today().isoformat(),
-                      "result":v['clamav'],"permissions":v['permissions'],"trackers":v['trackers'],"sha256":v['sha256']}})
+                      "result":v['clamav'],"permissions":v['permissions'],"trackers":v['trackers'],"sha256":v['sha256'],"apk":v.get('apk') or {}}})
                   json.dump(seeds,open('data/seeds.json','w'),ensure_ascii=False,indent=1)
                   print('seed added')
           PY

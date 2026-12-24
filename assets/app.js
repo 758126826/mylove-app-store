@@ -95,6 +95,7 @@ const CAT_STYLE = {
   "library": ["#aecdf2", "#6495d6", "db"],
   "dataset": ["#a5dcd2", "#4d9c8c", "db"],
   "smarthome": ["#b3dfb5", "#63a866", "home"],
+  "shizuku": ["#a9dcf2", "#4ea3c9", "bolt"],
   "game-classic": ["#f6b8c9", "#d96a8c", "game"],
   "game-indie": ["#f6b8c9", "#d96a8c", "game"],
   "game-board": ["#f6b8c9", "#d96a8c", "game"],
@@ -204,7 +205,7 @@ const SYNONYMS = {"代理":["clash","proxy","vpn","sing-box","v2ray"],"科学上
  "翻墙":["clash","proxy"],"剪辑":["video editor","剪映","capcut"],"修图":["photo editor","gimp","醒图"],
  "下载":["downloader","yt-dlp"],"密码":["password","bitwarden","keepass"],"笔记":["notes","obsidian","joplin"],
  "去广告":["adblock","广告拦截"],"游戏":["game"],"weixin":["微信"],"zhifubao":["支付宝"],"taobao":["淘宝"],
- "bilibili":["哔哩哔哩"],"wangyiyun":["网易云音乐"],"内核":["kernel","s23 ultra","sm-s918b","三星"],"s23u":["s23 ultra","sm-s918b"],"字体":["font"],"自托管":["self-hosted","docker","家庭服务器"],"提示词":["prompt","prompts"],"rom":["lineageos","刷机"],"命令行":["cli","terminal"],"图标":["icon"],"壁纸":["wallpaper","theme"],"油猴":["userscript","tampermonkey"],"机器人":["bot"],"数据集":["dataset"],"智能家居":["home assistant","smart home"],"插件":["plugin","extension"]};
+ "bilibili":["哔哩哔哩"],"wangyiyun":["网易云音乐"],"内核":["kernel","s23 ultra","sm-s918b","三星"],"s23u":["s23 ultra","sm-s918b"],"字体":["font"],"自托管":["self-hosted","docker","家庭服务器"],"提示词":["prompt","prompts"],"rom":["lineageos","刷机"],"命令行":["cli","terminal"],"图标":["icon"],"壁纸":["wallpaper","theme"],"油猴":["userscript","tampermonkey"],"机器人":["bot"],"数据集":["dataset"],"智能家居":["home assistant","smart home"],"插件":["plugin","extension"],"shizuku":["shizuku"],"免root":["shizuku","无root"],"严选":["严选"]};
 function descOf(it) {
   if (lang === "en") return it.en || it.zh || "";
   if (lang === "orig") return it.en || it.zh || "";
@@ -357,6 +358,9 @@ function card(it) {
   const badges = [];
   if (cat) badges.push(`<span class="tag">${esc(catLabel(cat))}</span>`);
   badges.push(`<span class="tag plat">${esc(it.source)}</span>`);
+  if (isStrict(it)) badges.push(`<span class="tag strict">严选</span>`);
+  const fn = followNew(it);
+  if (fn) badges.push(`<span class="tag newver">新版 ${esc(fn)} → ${esc(it.version)}</span>`);
   return `<article class="card" data-id="${esc(it.id)}">
     ${isGame(it) && it.screenshots && it.screenshots[0] ? `<img class="game-cover" src="${esc(it.screenshots[0])}" alt="" loading="lazy" onerror="this.remove()">` : ""}
     <div class="card-head">${iconHtml(it)}
@@ -366,7 +370,7 @@ function card(it) {
     </div>
     <p class="desc">${esc(descOf(it))}</p>
     ${rateLine(it)}
-    <div class="badges">${badges.slice(0, 2).join("")}
+    <div class="badges">${badges.slice(0, 4).join("")}
       ${lang === "zh" && !it.zh && it.en ? `<span class="tag plat">${t().origTag}</span>` : ""}</div>
     <div class="meta">
       ${it.stars ? `<span>★ ${fmtStars(it.stars)}</span>` : ""}
@@ -378,8 +382,10 @@ function card(it) {
     </div>
     <div class="card-actions">
       <a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener"
-         onclick="event.stopPropagation()">${it.storeEntry ? t().goStore : t().download}</a>
+         onclick="event.stopPropagation()" data-dl="${esc(it.id)}">${it.storeEntry ? t().goStore : t().download}</a>
       <button class="btn ghost ${compareSet.has(it.id)?"on":""}" data-compare="${esc(it.id)}">对比</button>
+      <button class="btn ghost ${basket.has(it.id)?"on":""}" data-basket="${esc(it.id)}">${basket.has(it.id)?"已在篮":"+收集篮"}</button>
+      <button class="btn ghost ${follows[it.id]?"on":""}" data-follow="${esc(it.id)}">${follows[it.id]?"已关注":"关注"}</button>
       <button class="btn ghost" data-copy="${esc(it.repoUrl || it.downloadUrl || "")}">${t().copy}</button>
     </div>
   </article>`;
@@ -388,7 +394,10 @@ function bindCards(scope) {
   scope.querySelectorAll(".card").forEach((el) => el.onclick = () => openDetail(el.dataset.id));
   scope.querySelectorAll("[data-fav]").forEach((b) => b.onclick = (e) => {
     e.stopPropagation();
-    favs.has(b.dataset.fav) ? favs.delete(b.dataset.fav) : favs.add(b.dataset.fav);
+    if (favs.has(b.dataset.fav)) { favs.delete(b.dataset.fav);
+      showUndo("已取消收藏", () => { favs.add(b.dataset.fav);
+        localStorage.setItem("mlas-favs", JSON.stringify([...favs])); render(); }); }
+    else favs.add(b.dataset.fav);
     localStorage.setItem("mlas-favs", JSON.stringify([...favs]));
     render();
   });
@@ -400,6 +409,23 @@ function bindCards(scope) {
     renderCompareBar(); render(); });
   scope.querySelectorAll("[data-copy]").forEach((b) => b.onclick = (e) => {
     e.stopPropagation(); copyText(b.dataset.copy, b); });
+  scope.querySelectorAll("[data-basket]").forEach((b) => b.onclick = (e) => {
+    e.stopPropagation();
+    if (basket.has(b.dataset.basket)) { basket.delete(b.dataset.basket);
+      showUndo("已移出收集篮", () => { basket.add(b.dataset.basket); saveBasket(); render(); }); }
+    else basket.add(b.dataset.basket);
+    saveBasket(); render(); });
+  scope.querySelectorAll("[data-follow]").forEach((b) => b.onclick = (e) => {
+    e.stopPropagation();
+    const it = allItems().find((i) => i.id === b.dataset.follow);
+    if (follows[b.dataset.follow]) { const old = follows[b.dataset.follow];
+      delete follows[b.dataset.follow];
+      showUndo("已取消关注", () => { follows[b.dataset.follow] = old; saveFollows(); render(); }); }
+    else if (it) follows[it.id] = { version: it.version || "", name: it.name };
+    saveFollows(); render(); });
+  scope.querySelectorAll("[data-dl]").forEach((a) => a.onclick = (e) => {
+    e.stopPropagation();
+    recordDownload(allItems().find((i) => i.id === a.dataset.dl), a.href); });
 }
 function render() {
   applyChrome();
@@ -413,7 +439,7 @@ function render() {
   const more = $("#loadMore");
   more.hidden = show.length >= list.length;
   more.textContent = t().loadMore(list.length - show.length);
-  renderBoardsCollections(); renderHotRecent();
+  renderBoardsCollections(); renderHotRecent(); renderUtility();
   const isDefault = !state.q.trim() && state.tier === "curated" && state.platform === "all" &&
     state.category === "all" && state.source === "all" && !state.onlyFav;
   $("#featuredWrap").hidden = !isDefault;
@@ -450,6 +476,8 @@ const COLLECTIONS = [
   ["数据集", "公开数据资源", "#cdeadd,#a5dcd2", "db", (i) => i.category === "dataset"],
   ["智能家居", "Home Assistant 生态", "#d3ecd9,#b3dfb5", "home", (i) => i.category === "smarthome"],
   ["限免活动", "免费与限免官方入口", "#f7ecc8,#f6dd9a", "download", (i) => /免费|Free/i.test(i.price||"") || i.source==="Epic"],
+  ["Shizuku专区", "免 Root 玩机应用", "#d3ecf7,#a9dcf2", "bolt", (i) => i.category === "shizuku"],
+  ["严选", "官方仓库+活跃+检测通过", "#fde3ec,#f6b8c9", "shield", (i) => isStrict(i)],
   ["手机内核", "按品牌型号分板块", "#d3e3f7,#aecdf2", "bolt", (i) => i.platforms.includes("kernel")],
 ];
 let activeCollection = -1;
@@ -558,7 +586,8 @@ function assetRow(a) {
       <span class="fn">${esc(a.name)}</span></div>
     <span class="sz">${fmtSize(a.size)}</span>
     ${a.sha256 ? `<button class="sha-btn" data-sha="${esc(a.sha256)}">${t().shaCopy}</button>` : ""}
-    <a class="dl" href="${esc(a.url)}" target="_blank" rel="noopener">${t().download}</a></div>`;
+    <button class="sha-btn" data-qr="${esc(a.url)}">扫码</button>
+    <a class="dl" href="${esc(a.url)}" target="_blank" rel="noopener" data-dl-url="${esc(a.url)}">${t().download}</a></div>`;
 }
 function versionsHtml(it) {
   if (it.storeEntry) return `<p class="risk">${t().storeNote}<br>
@@ -606,7 +635,9 @@ function aboutHtml(it) {
     <p class="full-desc">${esc(descOf(it))}</p>
     ${lang === "zh" && it.zh && it.en ? `<p class="orig-desc">${t().origDesc}：${esc(cleanText(it.en))}</p>` : ""}
     ${!it.features && it.homepage ? `<p class="orig-desc">${t().moreInfo}：<a href="${esc(it.homepage)}" target="_blank" rel="noopener">${esc(it.homepage)}</a></p>` : ""}
+    ${sourceCompareHtml(it)}
     <h4>${t().sources}</h4>${srcRows}
+    ${permissionsHtml(it)}
     ${installCmds(it) ? `<h4>${t().install}</h4>${installCmds(it)}` : ""}
     ${it.type === "module" ? `<p class="risk">⚠️ ${t().moduleRisk}</p>` : ""}
     ${it.type === "jailbreak" ? `<p class="risk">⚠️ ${t().jbRisk}</p>` : ""}
@@ -681,6 +712,8 @@ function openDetail(id) {
         ${cat ? `<span class="tag">${esc(catLabel(cat))}</span>` : ""}
         <span class="tag plat">${it.platforms.map(platLabel).join(" / ")}</span>
         ${it.openSource ? `<span class="tag plat">${t().openSource}</span>` : ""}
+        ${isStrict(it) ? `<span class="tag strict" title="严选口径：官方仓库+近2年更新+中文说明+检测通过/验证等级高">严选</span>` : ""}
+        ${followNew(it) ? `<span class="tag newver">新版 ${esc(follows[it.id].version)} → ${esc(it.version)}</span>` : ""}
       </div></div>
     </div>
     <p class="d-purpose">${esc(descOf(it))}</p>
@@ -693,6 +726,10 @@ function openDetail(id) {
         : `<a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener">${it.storeEntry ? t().goStore : t().download + (it.version ? " " + esc(it.version) : "")}</a>`}
       ${it.repoUrl ? `<a class="btn ghost" href="${esc(it.repoUrl)}" target="_blank" rel="noopener">${t().repo}</a>` : ""}
       ${it.homepage ? `<a class="btn ghost" href="${esc(it.homepage)}" target="_blank" rel="noopener">${t().homepage}</a>` : ""}
+      <button class="btn ghost" id="qrBtn">扫码装机</button>
+      <button class="btn ghost ${basket.has(it.id)?"on":""}" id="basketBtn">${basket.has(it.id)?"已在收集篮":"+收集篮"}</button>
+      <button class="btn ghost ${follows[it.id]?"on":""}" id="followBtn">${follows[it.id]?"已关注":"关注更新"}</button>
+      <button class="btn ghost" id="shareTextBtn">复制分享文案</button>
       <button class="btn ghost" id="shareBtn">分享</button>
       <button class="btn ghost" id="favGroupBtn">收藏分组</button>
       ${it.funding ? `<a class="btn ghost" href="${esc(it.funding)}" target="_blank" rel="noopener">捐赠作者</a>` : ""}
@@ -710,7 +747,7 @@ function openDetail(id) {
         <p>${esc(r.text)}…</p><span>${esc(r.source)} · ${esc(r.author)} · ${esc(r.date)}</span></div>`).join("")}
       ${it.extReviews && it.extReviews.length ? `<div class="pin-mini">外部评论摘录同步于 ${esc(it.extReviewsAt||"")}，<a target="_blank" rel="noopener" href="${esc(it.downloadUrl||it.repoUrl||"#")}">去原商店看全部评价</a></div>` : ""}
       ${it.storeEntry && !(it.extReviews||[]).length ? `<div class="pin-mini"><a target="_blank" rel="noopener" href="${esc(it.downloadUrl||it.repoUrl||"#")}">去原商店看评价</a>（该商店无官方评论接口，不搬运）</div>` : ""}
-      ${it.securityCheck ? `<div class="pin-mini"><b>安全检测</b> ${esc(it.securityCheck.date||"")} · ${esc(it.securityCheck.result||"")}${it.securityCheck.permissions&&it.securityCheck.permissions.length?" · 敏感权限："+esc(it.securityCheck.permissions.join("、")):""}${it.securityCheck.trackers&&it.securityCheck.trackers.length?" · 追踪标注："+esc(it.securityCheck.trackers.join("、")):""}（静态检测，不承诺绝对安全）</div>` : ""}
+      ${securityHtml(it)}
     </div>
     <div class="d-tabs" role="tablist">
       <button data-dtab="about" class="on">${t().tabAbout}</button>
@@ -733,13 +770,23 @@ function openDetail(id) {
     if(g===null)return; groups[it.id]=g.trim(); favs.add(it.id);
     localStorage.setItem("mlas-fav-groups",JSON.stringify(groups));
     localStorage.setItem("mlas-favs",JSON.stringify([...favs])); alert("已加入收藏分组："+(g.trim()||"未分组")); };
+  const dlUrl = (rec && rec.a.url) || it.downloadUrl || it.repoUrl || "";
+  const qrBtn = $("#qrBtn"); if (qrBtn) qrBtn.onclick = () => showQr(dlUrl, it.name);
+  const basketBtn = $("#basketBtn"); if (basketBtn) basketBtn.onclick = () => {
+    basket.has(it.id) ? basket.delete(it.id) : basket.add(it.id); saveBasket(); openDetail(it.id); };
+  const followBtn = $("#followBtn"); if (followBtn) followBtn.onclick = () => {
+    if (follows[it.id]) delete follows[it.id];
+    else follows[it.id] = { version: it.version || "", name: it.name };
+    saveFollows(); openDetail(it.id); };
+  const stBtn = $("#shareTextBtn"); if (stBtn) stBtn.onclick = (e) =>
+    copyText(shareText(it, dlUrl), e.target, "文案已复制");
+  document.querySelectorAll("#drawer [data-dl]").forEach((a) => a.onclick = () =>
+    recordDownload(it, a.href));
   const shareBtn = $("#shareBtn");
   if (shareBtn) shareBtn.onclick = async () => {
     const url = location.origin + location.pathname + "#app/" + encodeURIComponent(it.id);
     await copyText(url, shareBtn, "链接已复制");
-    $("#qrBox").innerHTML = `<p class="orig-desc">扫码打开本页：<br>
-      <img width="140" height="140" alt="二维码"
-      src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(url)}"></p>`;
+    showQr(url, it.name);
   };
   bindDetail(it);
 }
@@ -756,12 +803,15 @@ function bindDetail(it) {
   document.querySelectorAll("[data-cmd]").forEach((b) => b.onclick = () => copyText(b.dataset.cmd, b));
   document.querySelectorAll("[data-sha]").forEach((b) => b.onclick = () =>
     copyText(b.dataset.sha, b, t().shaCopied));
+  document.querySelectorAll("[data-qr]").forEach((b) => b.onclick = () =>
+    showQr(b.dataset.qr, b.dataset.qrname || it.name));
+  document.querySelectorAll("[data-dl-url]").forEach((a) => a.onclick = () =>
+    recordDownload(it, a.href));
   bindReviewTabs(it);
 }
 function closeDetail() { $("#drawerWrap").hidden = true; document.body.style.overflow = "";
   history.replaceState(null, "", location.pathname); }
 $("#drawerMask").onclick = closeDetail;
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDetail(); });
 
 /* ---- 评价区 ---- */
 function reviewCard(r, pinnedLabel, kind) {
@@ -916,6 +966,342 @@ function exportScript(){
     const a=document.createElement("a");a.href=URL.createObjectURL(b);
     a.download="mylove-install-list.txt";a.click();URL.revokeObjectURL(a.href);};
 }
+
+/* ---- App Hub / ShizuStore 借鉴：收集篮 / 关注 / 扫码 / 版本对照 / 严选 / 权限解释 ---- */
+let basket = new Set(JSON.parse(localStorage.getItem("mlas-basket") || "[]"));
+let follows = JSON.parse(localStorage.getItem("mlas-follows") || "{}"); // id -> {version,name}
+let downloads = JSON.parse(localStorage.getItem("mlas-downloads") || "[]");
+let followSettings = Object.assign({ freq: "open", wifiOnly: false },
+  JSON.parse(localStorage.getItem("mlas-follow-settings") || "{}"));
+const saveBasket = () => { localStorage.setItem("mlas-basket", JSON.stringify([...basket])); renderUtility(); };
+const saveFollows = () => { localStorage.setItem("mlas-follows", JSON.stringify(follows)); renderUtility(); };
+const saveDownloads = () => localStorage.setItem("mlas-downloads", JSON.stringify(downloads.slice(0, 40)));
+
+let toastTimer = null;
+function showUndo(msg, restore) {
+  const el = $("#toast"); if (!el) return;
+  el.hidden = false;
+  el.innerHTML = `<span>${esc(msg)}</span><button id="toastUndo">撤销</button>`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 6000);
+  $("#toastUndo").onclick = () => { restore(); el.hidden = true; };
+}
+function showToast(msg) { showUndo(msg, () => {}); const b = $("#toastUndo"); if (b) b.remove(); }
+
+function isStrict(it) {
+  // 严选口径：精选层 + 官方仓库 + 近2年更新 + 有中文说明 + (检测通过或验证等级官方/作者)
+  if (it.tier !== "curated" || !it.zh) return false;
+  const official = (it.source === "GitHub" && it.repoUrl) || it.verify === "official" || it.pinned;
+  const fresh = it.updatedAt && (Date.now() - Date.parse(it.updatedAt)) < 730 * 864e5;
+  const checked = !!(it.securityCheck || it.verify === "official" || it.verify === "author");
+  return !!(official && fresh && checked);
+}
+function followNew(it) {
+  const f = follows[it.id];
+  return f && it.version && f.version && f.version !== it.version ? f.version : "";
+}
+function verNums(v) {
+  const m = String(v || "").match(/\d+(?:\.\d+)*/);
+  return m ? m[0].split(".").map(Number) : null;
+}
+function cmpVer(a, b) {
+  const x = verNums(a), y = verNums(b);
+  if (!x || !y) return 0;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) {
+    const d = (x[i] || 0) - (y[i] || 0);
+    if (d) return d;
+  }
+  return 0;
+}
+function sourceCompareHtml(it) {
+  const srcs = (it.sources && it.sources.length) ? it.sources
+    : [{ source: it.source, url: it.downloadUrl || it.repoUrl, packageId: it.fullName,
+         version: it.version, updatedAt: it.updatedAt }];
+  if (srcs.length < 2) return "";
+  const known = srcs.filter((s) => verNums(s.version));
+  let latest = null;
+  known.forEach((s) => { if (!latest || cmpVer(s.version, latest.version) > 0) latest = s; });
+  const rows = srcs.map((s) => {
+    const isLatest = latest && verNums(s.version) && cmpVer(s.version, latest.version) === 0;
+    const lag = latest && verNums(s.version) && cmpVer(s.version, latest.version) < 0;
+    const badge = isLatest ? '<span class="ver-latest">最新</span>'
+      : lag ? '<span class="ver-lag">滞后</span>' : '<span class="ver-unknown">版本以来源为准</span>';
+    return `<tr><td><b>${esc(s.source)}</b></td>
+      <td>${esc(verNums(s.version) ? s.version : "—")}</td>
+      <td>${esc(s.updatedAt || "—")}</td><td>${badge}</td>
+      <td>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" data-dl="${esc(it.id)}">去下载</a>
+        <button class="mini-btn" data-qr="${esc(s.url)}" data-qrname="${esc(it.name)}">扫码</button>` : ""}</td></tr>`;
+  }).join("");
+  return `<h4>多来源版本对照</h4>
+    <p class="orig-desc">同一软件在各官方来源的版本，推荐下载指向最新来源；闭源商店不提供版本号的如实标“以来源为准”，不猜。</p>
+    <div class="cmp-wrap"><table class="cmp src-cmp">
+    <tr><th>来源</th><th>版本</th><th>更新时间</th><th>状态</th><th>下载</th></tr>${rows}</table></div>`;
+}
+const PERM_EXPLAIN = [
+  [/READ_CONTACTS|通讯录/, "读通讯录：能读取联系人姓名电话，非通讯类应用要这个权限需警惕"],
+  [/READ_SMS|读短信/, "读短信：能读取短信内容，含验证码，非短信类应用需警惕"],
+  [/SEND_SMS|发短信/, "发短信：能替你发短信，可能产生费用"],
+  [/ACCESS_FINE_LOCATION|精确定位/, "精确定位：能获取准确位置"],
+  [/ACCESS_COARSE_LOCATION|粗略定位/, "粗略定位：能获取大概位置"],
+  [/ACCESS_BACKGROUND_LOCATION|后台定位/, "后台定位：不在使用时也能持续获取位置"],
+  [/RECORD_AUDIO|录音/, "录音：能使用麦克风录音"],
+  [/CAMERA|相机/, "相机：能拍照录像"],
+  [/READ_CALL_LOG|通话记录/, "通话记录：能读取拨打接听记录"],
+  [/READ_PHONE_STATE|设备标识/, "设备标识：能读取 IMEI 等设备编号，用于识别设备"],
+  [/READ_EXTERNAL_STORAGE|读存储|MANAGE_EXTERNAL_STORAGE/, "读存储：能读取手机里的文件照片"],
+  [/QUERY_ALL_PACKAGES|枚举已装应用/, "枚举已装应用：能看到你装了哪些应用"],
+  [/REQUEST_INSTALL_PACKAGES|安装其他应用/, "安装其他应用：能弹出安装其他软件的请求"],
+  [/WRITE_SECURE_SETTINGS/, "改安全设置：能修改系统安全设置（Shizuku 授权后常用）"],
+  [/INTERNET|网络/, "联网：能访问网络上传下载数据"],
+  [/POST_NOTIFICATIONS|通知/, "发通知：能在通知栏推送消息"],
+  [/FOREGROUND_SERVICE|前台服务/, "前台服务：能在后台持续运行并显示通知"],
+  [/RECEIVE_BOOT_COMPLETED|开机自启/, "开机自启：手机重启后自动运行"],
+  [/SYSTEM_ALERT_WINDOW|悬浮窗/, "悬浮窗：能在其他应用上层显示窗口"],
+  [/ACCESSIBILITY|无障碍/, "无障碍：能读取屏幕内容并模拟点击，权限很高"],
+  [/API_V23|shizuku/i, "Shizuku 接口：通过 Shizuku 服务调用系统级功能"],
+];
+function permExplain(p) {
+  for (const [re, text] of PERM_EXPLAIN) if (re.test(p)) return text;
+  return "";
+}
+function permissionsHtml(it) {
+  const blocks = [];
+  const sc = it.securityCheck || {};
+  const apkPerms = (sc.apk && sc.apk.permissions) || [];
+  if (apkPerms.length) {
+    blocks.push(`<p class="orig-desc">来源：上传检测报告（静态解析安装包清单）</p>
+      <ul class="perm-list">${apkPerms.map((p) =>
+        `<li><code>${esc(p.split(".").pop())}</code>${permExplain(p) ? " — " + esc(permExplain(p)) : ""}</li>`).join("")}</ul>`);
+  } else if (sc.permissions && sc.permissions.length) {
+    blocks.push(`<p class="orig-desc">来源：上传检测报告</p>
+      <ul class="perm-list">${sc.permissions.map((p) =>
+        `<li>${esc(p)}${permExplain(p) ? " — " + esc(permExplain(p)) : ""}</li>`).join("")}</ul>`);
+  }
+  if (it.antiFeatures && it.antiFeatures.length) {
+    blocks.push(`<p class="orig-desc">来源：F-Droid 标注</p>
+      <ul class="perm-list">${it.antiFeatures.map((a) =>
+        `<li>⚠ ${esc(ANTI_LABEL[a] || a)}</li>`).join("")}</ul>`);
+  }
+  if (it.category === "shizuku") {
+    blocks.push(`<p class="orig-desc">${esc(it.compat || "需先运行 Shizuku 服务；无需 Root")}。Shizuku 通过 ADB 给普通应用系统级权限，重启手机后服务需重新启动；只给信任的应用授权。</p>`);
+  }
+  if (!blocks.length) return "";
+  return `<h4>权限与隐私</h4>${blocks.join("")}`;
+}
+function securityHtml(it) {
+  const sc = it.securityCheck;
+  if (!sc) return "";
+  const apk = sc.apk || {};
+  const lines = [`<b>安全检测</b> ${esc(sc.date || "")} · ${esc(sc.result || "")}`];
+  if (apk.package) lines.push(`包名 ${esc(apk.package)} · 版本 ${esc(apk.versionName || "?")} (${esc(apk.versionCode ?? "?")}) · minSdk ${esc(apk.minSdk ?? "?")} / targetSdk ${esc(apk.targetSdk ?? "?")}${apk.abi && apk.abi.length ? " · ABI " + esc(apk.abi.join("/")) : ""}`);
+  if (apk.certSha256 && apk.certSha256.length) lines.push(`签名证书 SHA256：<code class="cert">${esc(apk.certSha256[0])}</code>`);
+  if (sc.permissions && sc.permissions.length) lines.push("敏感权限：" + esc(sc.permissions.join("、")));
+  if (sc.trackers && sc.trackers.length) lines.push("追踪标注：" + esc(sc.trackers.join("、")));
+  lines.push("静态检测，不承诺绝对安全");
+  return `<div class="pin-mini">${lines.join("<br>")}</div>`;
+}
+function shareText(it, url) {
+  const size = (() => { const a = ((it.history || [])[0] || {}).assets || [];
+    return a.length ? fmtSize(Math.min(...a.map((x) => x.size || 0))) : ""; })();
+  return `${it.name}${it.version ? " " + it.version : ""}${size ? "（" + size + "）" : ""}\n${descOf(it)}\n来源：${it.source}\n下载：${url || it.downloadUrl || it.repoUrl || ""}`;
+}
+function showQr(url, name) {
+  const box = $("#qrBox");
+  if (!box) return;
+  box.innerHTML = `<div class="qr-card"><p>手机扫码直达官方下载${name ? "：" + esc(name) : ""}</p>
+    <div id="qrImg" class="qr-img"></div>
+    <p class="orig-desc">${esc(url)}</p>
+    <button class="btn ghost" id="qrCopy">复制分享文案</button></div>`;
+  try {
+    new QRCode(document.getElementById("qrImg"),
+      { text: url, width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M });
+  } catch (e) { $("#qrImg").textContent = "二维码生成失败，请复制链接"; }
+  const it = allItems().find((i) => i.name === name) || {};
+  $("#qrCopy").onclick = (e) => copyText(it.id ? shareText(it, url) : url, e.target, "文案已复制");
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function recordDownload(it, url) {
+  if (!it) return;
+  downloads = downloads.filter((d) => !(d.id === it.id && d.url === url));
+  downloads.unshift({ id: it.id, name: it.name, version: it.version || "",
+    source: it.source, url, at: new Date().toISOString().slice(0, 10) });
+  saveDownloads(); renderUtility();
+}
+function openPanel(title, html) {
+  $("#drawer").innerHTML = `<button class="close" id="drawerClose" aria-label="Close">✕</button>
+    <h2 style="margin-bottom:12px">${esc(title)}</h2>${html}`;
+  $("#drawerWrap").hidden = false; document.body.style.overflow = "hidden";
+  $("#drawer").scrollTop = 0;
+  $("#drawerClose").onclick = closeDetail;
+}
+function basketItems() {
+  return [...basket].map((id) => allItems().find((i) => i.id === id)).filter(Boolean);
+}
+function installScriptFor(items, title) {
+  const lines = ["# My Love 软件商店 · " + title, "# 生成于 " + new Date().toISOString().slice(0, 10), ""];
+  const grp = (t2, fn) => { const ls = items.map(fn).filter(Boolean);
+    if (ls.length) lines.push("# ---- " + t2 + " ----", ...ls, ""); };
+  grp("Windows (winget)", (i) => i.install && i.install.winget ? `winget install --id ${i.install.winget} -e` : null);
+  grp("macOS (brew)", (i) => i.install && i.install.brew ? `brew install ${i.install.brew}` : null);
+  grp("Windows (scoop)", (i) => i.install && i.install.scoop ? `scoop install ${i.install.scoop}` : null);
+  grp("Linux (flatpak)", (i) => i.install && i.install.flatpak ? `flatpak install -y flathub ${i.install.flatpak}` : null);
+  const noCmd = items.filter((i) => !(i.install && (i.install.winget || i.install.brew || i.install.scoop || i.install.flatpak)));
+  if (noCmd.length) lines.push("# ---- 手动下载 ----", ...noCmd.map((i) => `# ${i.name}: ${i.downloadUrl || i.repoUrl || ""}`), "");
+  return lines.join("\n");
+}
+function downloadFile(name, text, type) {
+  const b = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b);
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+async function openBasket() {
+  if (basket.size) await ensureFull().catch(() => {});
+  const items = basketItems();
+  openPanel(`收集篮（${items.length}）`, `
+    <p class="orig-desc">跨搜索临时暂存，和收藏分开；导出后可清空，清空可撤销。</p>
+    ${items.length ? items.map((i) => `<div class="src-row"><b>${esc(i.name)}</b>
+      <span class="pkg">${esc(i.version || "")} · ${esc(i.source)}</span>
+      <button class="mini-btn" data-basket-rm="${esc(i.id)}">移除</button></div>`).join("")
+      : '<p class="empty" style="padding:26px 0">收集篮是空的，在卡片上点「+收集篮」暂存。</p>'}
+    <div class="d-actions">
+      <button class="btn" id="basketCsv" ${items.length ? "" : "disabled"}>导出 CSV</button>
+      <button class="btn ghost" id="basketJson" ${items.length ? "" : "disabled"}>导出 JSON</button>
+      <button class="btn ghost" id="basketScript" ${items.length ? "" : "disabled"}>安装命令脚本</button>
+      <button class="btn ghost" id="basketShare" ${items.length ? "" : "disabled"}>复制分享文案</button>
+      <button class="btn ghost" id="basketClear" ${items.length ? "" : "disabled"}>清空</button>
+    </div>`);
+  document.querySelectorAll("[data-basket-rm]").forEach((b) => b.onclick = () => {
+    basket.delete(b.dataset.basketRm); saveBasket(); openBasket(); render(); });
+  const csv = () => downloadFile("mylove-basket.csv",
+    "名称,版本,来源,平台,下载链接\n" + items.map((i) =>
+      [i.name, i.version || "", i.source, i.platforms.join("/"), i.downloadUrl || i.repoUrl || ""]
+        .map((x) => '"' + String(x).replace(/"/g, '""') + '"').join(",")).join("\n"), "text/csv;charset=utf-8");
+  const js = () => downloadFile("mylove-basket.json", JSON.stringify(items.map((i) =>
+    ({ name: i.name, version: i.version, source: i.source, platforms: i.platforms,
+       url: i.downloadUrl || i.repoUrl })), null, 1), "application/json");
+  const bc = $("#basketCsv"); if (bc) bc.onclick = csv;
+  const bj = $("#basketJson"); if (bj) bj.onclick = js;
+  const bs = $("#basketScript"); if (bs) bs.onclick = () =>
+    downloadFile("mylove-basket-install.txt", installScriptFor(items, "收集篮装机清单"));
+  const bh = $("#basketShare"); if (bh) bh.onclick = (e) =>
+    copyText(items.map((i) => shareText(i)).join("\n\n"), e.target, "文案已复制");
+  const bl = $("#basketClear"); if (bl) bl.onclick = () => {
+    const old = new Set(basket); basket.clear(); saveBasket(); openBasket(); render();
+    showUndo("收集篮已清空", () => { basket = old; saveBasket(); render(); }); };
+}
+async function openFollows() {
+  if (Object.keys(follows).length) await ensureFull().catch(() => {});
+  const items = Object.keys(follows).map((id) => allItems().find((i) => i.id === id)).filter(Boolean);
+  const updated = items.filter((i) => followNew(i));
+  openPanel(`关注更新（${items.length}）`, `
+    <p class="orig-desc">网页版在打开商店时检查更新并标记新版；静默安装需要安卓客户端 + Shizuku，已写入路线图，网页版不假装能装。</p>
+    <div class="follow-settings">
+      <label>检查频率 <select id="followFreq">
+        <option value="open">每次打开</option><option value="daily">每天一次</option>
+        <option value="weekly">每周一次</option></select></label>
+      <label class="check"><input type="checkbox" id="followWifi"> 仅 Wi-Fi 时提示</label>
+    </div>
+    ${updated.length ? `<p class="fav-banner">有 ${updated.length} 款新版：${updated.map((i) =>
+      `${esc(i.name)} 新版 ${esc(follows[i.id].version)} → ${esc(i.version)}`).join("；")}</p>` : ""}
+    ${items.length ? items.map((i) => `<div class="src-row"><b>${esc(i.name)}</b>
+      <span class="pkg">${followNew(i) ? `新版 ${esc(follows[i.id].version)} → ${esc(i.version)}` : "已是最新 " + esc(i.version || "")}</span>
+      <button class="mini-btn" data-follow-open="${esc(i.id)}">查看</button>
+      <button class="mini-btn" data-follow-rm="${esc(i.id)}">取消关注</button></div>`).join("")
+      : '<p class="empty" style="padding:26px 0">还没有关注，在卡片或详情点「关注」。</p>'}
+    <div class="d-actions"><button class="btn" id="followSeen" ${updated.length ? "" : "disabled"}>全部标为已看</button></div>`);
+  $("#followFreq").value = followSettings.freq;
+  $("#followWifi").checked = !!followSettings.wifiOnly;
+  const saveSet = () => { followSettings = { freq: $("#followFreq").value, wifiOnly: $("#followWifi").checked };
+    localStorage.setItem("mlas-follow-settings", JSON.stringify(followSettings)); };
+  $("#followFreq").onchange = saveSet; $("#followWifi").onchange = saveSet;
+  document.querySelectorAll("[data-follow-open]").forEach((b) => b.onclick = () => openDetail(b.dataset.followOpen));
+  document.querySelectorAll("[data-follow-rm]").forEach((b) => b.onclick = () => {
+    delete follows[b.dataset.followRm]; saveFollows(); openFollows(); render(); });
+  const fs = $("#followSeen"); if (fs) fs.onclick = () => {
+    items.forEach((i) => { if (i.version) follows[i.id].version = i.version; });
+    saveFollows(); openFollows(); render(); };
+}
+function openDownloads() {
+  openPanel(`最近下载（${downloads.length}）`, `
+    <p class="orig-desc">只保存在本机浏览器，最多 40 条。</p>
+    ${downloads.length ? downloads.map((d) => `<div class="src-row"><b>${esc(d.name)}</b>
+      <span class="pkg">${esc(d.version)} · ${esc(d.source)} · ${esc(d.at)}</span>
+      <a href="${esc(d.url)}" target="_blank" rel="noopener">重新下载</a></div>`).join("")
+      : '<p class="empty" style="padding:26px 0">还没有下载记录。</p>'}
+    <div class="d-actions"><button class="btn ghost" id="dlClear" ${downloads.length ? "" : "disabled"}>清空记录</button></div>`);
+  const c = $("#dlClear"); if (c) c.onclick = () => {
+    const old = downloads; downloads = []; saveDownloads(); openDownloads(); renderUtility();
+    showUndo("下载记录已清空", () => { downloads = old; saveDownloads(); renderUtility(); }); };
+}
+async function openHealth() {
+  openPanel("来源健康状态", '<p class="orig-desc">正在读取每日同步记录…</p>');
+  try {
+    const h = await fetch("data/source-health.json").then((r) => r.json());
+    openPanel("来源健康状态", `
+      <p class="orig-desc">数据来自每日同步日志，生成于 ${esc((h.generatedAt || "").slice(0, 16).replace("T", " "))} UTC。</p>
+      <div class="cmp-wrap"><table class="cmp src-cmp">
+      <tr><th>数据源</th><th>状态</th><th>条数</th><th>最近同步</th></tr>
+      ${h.sources.map((s) => `<tr><td><b>${esc(s.source)}</b></td>
+        <td>${s.ok ? '<span class="ver-latest">正常</span>' : '<span class="ver-lag">异常</span>'}</td>
+        <td>${s.count}</td><td>${esc((s.generatedAt || "—").slice(0, 16).replace("T", " "))}</td></tr>`).join("")}
+      </table></div>
+      <p class="orig-desc">目录内各来源条数：${Object.entries(h.catalogSources || {})
+        .sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</p>`);
+  } catch (e) {
+    openPanel("来源健康状态", '<p class="empty" style="padding:26px 0">健康记录暂未生成，明日同步后可见。</p>');
+  }
+}
+function openShortcuts() {
+  openPanel("键盘快捷键", `<ul class="perm-list">
+    <li><code>/</code> 或 <code>Ctrl+K</code> — 聚焦搜索框</li>
+    <li><code>Esc</code> — 关闭详情/面板</li>
+    <li><code>?</code> — 打开本帮助</li></ul>
+    <p class="orig-desc">严选口径：精选层 + 官方仓库 + 近2年更新 + 有中文说明 + 检测通过或验证等级为官方/作者，满足才标「严选」。</p>
+    <p class="orig-desc">路线图：安卓客户端 + Shizuku 静默安装、免登录评价、下载量统计、个性化推荐。</p>`);
+}
+function renderUtility() {
+  const el = $("#utilityRow"); if (!el) return;
+  const newCount = curated.filter((i) => followNew(i)).length;
+  el.innerHTML = `
+    <button data-util="basket">收集篮 ${basket.size}</button>
+    <button data-util="follows">关注 ${Object.keys(follows).length}${newCount ? ` · 新版${newCount}` : ""}</button>
+    <button data-util="downloads">最近下载 ${downloads.length}</button>
+    <button data-util="health">来源健康</button>
+    <button data-util="keys">快捷键 ?</button>`;
+  el.querySelectorAll("[data-util]").forEach((b) => b.onclick = () => {
+    ({ basket: openBasket, follows: openFollows, downloads: openDownloads,
+       health: openHealth, keys: openShortcuts })[b.dataset.util]();
+  });
+}
+document.addEventListener("keydown", (e) => {
+  const tag = (document.activeElement || {}).tagName;
+  const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault(); $("#search").focus(); $("#search").select(); return;
+  }
+  if (typing) return;
+  if (e.key === "/") { e.preventDefault(); $("#search").focus(); }
+  else if (e.key === "?") { openShortcuts(); }
+  else if (e.key === "Escape") { closeDetail(); }
+});
+function checkFollowUpdates() {
+  const last = +(localStorage.getItem("mlas-follow-checked") || 0);
+  const gap = { open: 0, daily: 864e5, weekly: 7 * 864e5 }[followSettings.freq] || 0;
+  if (Date.now() - last < gap) return;
+  if (followSettings.wifiOnly) {
+    const conn = navigator.connection || {};
+    if (conn.type && !["wifi", "ethernet"].includes(conn.type)) return;
+  }
+  localStorage.setItem("mlas-follow-checked", String(Date.now()));
+  const updated = curated.filter((i) => followNew(i));
+  if (updated.length) {
+    const b = $("#favBanner"); b.hidden = false;
+    b.textContent = "关注的软件有新版：" + updated.map((i) =>
+      `${i.name} 新版 ${follows[i.id].version} → ${i.version}`).join("；") + "（点上方「关注」查看）";
+  }
+  renderUtility();
+}
+
 /* ---- 事件 ---- */
 document.querySelectorAll("[data-lang]").forEach((b) => b.onclick = () => {
   lang = b.dataset.lang; localStorage.setItem("mlas-lang", lang); render(); });
@@ -972,7 +1358,7 @@ Promise.all([
   ReviewSource.load(),
 ]).then(async ([catalog, cats, reviews]) => {
   curated = catalog.items; meta = catalog; categories = cats; reviewsData = reviews;
-  render();
+  render(); checkFollowUpdates();
   try {
     const seen = JSON.parse(localStorage.getItem("mlas-seen") || "{}");
     const updated = curated.filter((i) => favs.has(i.id) && seen[i.id] && i.version && seen[i.id] !== i.version);

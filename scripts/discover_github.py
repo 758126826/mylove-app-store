@@ -34,7 +34,7 @@ QUERIES = [
     "topic:cli", "topic:self-hosted", "topic:docker", "topic:fonts", "topic:icon-pack",
     "topic:userscript", "topic:telegram-bot", "topic:dotfiles", "topic:awesome-list",
     "topic:custom-rom", "topic:home-assistant", "topic:dataset", "topic:prompt-engineering",
-    "topic:smart-home", "topic:vscode-extension", "topic:obsidian-plugin",
+    "topic:smart-home", "topic:vscode-extension", "topic:obsidian-plugin", "topic:shizuku",
 ]
 INSTALLABLE = re.compile(
     r"\.(apk|aab|ipa|tipa|exe|msi|msix|dmg|pkg|deb|rpm|appimage|flatpak|zip|7z|tar\.gz|tgz|tar\.xz|crx|xpi|vsix)$", re.I)

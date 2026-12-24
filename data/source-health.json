@@ -1,0 +1,92 @@
+{
+ "generatedAt": "2026-12-24T00:19:24Z",
+ "sources": [
+  {
+   "source": "GitHub 精选种子",
+   "ok": true,
+   "count": 501,
+   "generatedAt": "2026-12-23T23:33:27Z",
+   "note": ""
+  },
+  {
+   "source": "苹果 App Store",
+   "ok": true,
+   "count": 57,
+   "generatedAt": "2026-12-23T16:46:10Z",
+   "note": ""
+  },
+  {
+   "source": "F-Droid",
+   "ok": true,
+   "count": 4177,
+   "generatedAt": "2026-12-23T16:22:27Z",
+   "note": ""
+  },
+  {
+   "source": "Flathub",
+   "ok": true,
+   "count": 2081,
+   "generatedAt": "2026-12-23T16:14:32Z",
+   "note": ""
+  },
+  {
+   "source": "Homebrew",
+   "ok": true,
+   "count": 3000,
+   "generatedAt": "2026-12-23T16:14:56Z",
+   "note": ""
+  },
+  {
+   "source": "Scoop",
+   "ok": true,
+   "count": 4248,
+   "generatedAt": "2026-12-23T16:15:03Z",
+   "note": ""
+  },
+  {
+   "source": "Winget 精选",
+   "ok": true,
+   "count": 144,
+   "generatedAt": "2026-12-23T16:15:47Z",
+   "note": ""
+  },
+  {
+   "source": "Winget 全量索引",
+   "ok": true,
+   "count": 17532,
+   "generatedAt": "2026-12-23T16:15:17Z",
+   "note": ""
+  },
+  {
+   "source": "GitHub 自动发现",
+   "ok": true,
+   "count": 232,
+   "generatedAt": "2026-12-23T16:47:23Z",
+   "note": ""
+  }
+ ],
+ "catalogSources": {
+  "GitHub": 696,
+  "苹果 App Store": 57,
+  "应用宝": 32,
+  "三星应用商店": 34,
+  "小米应用商店": 31,
+  "华为应用市场": 36,
+  "Google Play": 19,
+  "Flathub": 2081,
+  "微软商店": 4,
+  "Homebrew": 2911,
+  "Winget": 17255,
+  "Scoop": 4238,
+  "官方网站": 2,
+  "插件源": 3,
+  "VS Code 市场": 4,
+  "Obsidian 插件": 4,
+  "My Love": 1,
+  "Steam": 8,
+  "Epic": 1,
+  "GOG": 1,
+  "itch.io": 1,
+  "F-Droid": 4176
+ }
+}

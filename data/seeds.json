@@ -1608,30 +1608,33 @@
  },
  {
   "repo": "MuntashirAkon/AppManager",
-  "category": "system",
+  "category": "shizuku",
   "platforms": [
    "android"
   ],
   "zh": "安卓应用管理器，查看权限、组件，批量停用和备份应用。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "compat": "可配合 Shizuku 使用；无需 Root"
  },
  {
   "repo": "RikkaApps/Shizuku",
-  "category": "system",
+  "category": "shizuku",
   "platforms": [
    "android"
   ],
   "zh": "让普通应用获得系统级权限的工具，许多玩机应用依赖它。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "compat": "Shizuku 服务本体；无需 Root，重启后需重新启动服务"
  },
  {
   "repo": "aistra0528/Hail",
-  "category": "system",
+  "category": "shizuku",
   "platforms": [
    "android"
   ],
   "zh": "冻结不常用应用的工具，减少后台占用和耗电。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "compat": "需先运行 Shizuku 服务；无需 Root"
  },
  {
   "repo": "d4rken-org/sdmaid-se",
@@ -1644,12 +1647,13 @@
  },
  {
   "repo": "samolego/Canta",
-  "category": "system",
+  "category": "shizuku",
   "platforms": [
    "android"
   ],
   "zh": "卸载预装应用的工具，配合 Shizuku 无需 Root。",
-  "source": "GitHub"
+  "source": "GitHub",
+  "compat": "需先运行 Shizuku 服务；无需 Root"
  },
  {
   "repo": "Genymobile/scrcpy",
@@ -5683,5 +5687,185 @@
    "trackers": [],
    "sha256": "4af87468b6e6fba108388ed5a87dcee9915d448eb5c9088358dd85efd8adc85a"
   }
+ },
+ {
+  "repo": "timschneeb/ShizuStore",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Shizuku 应用的严选商店，按分类浏览并从作者官方源下载。",
+  "source": "GitHub",
+  "compat": "可配合 Shizuku 使用；无需 Root"
+ },
+ {
+  "repo": "rushiranpise/Shizuku-Next",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Shizuku 的维护分支，配对更简单、带看门狗和应用权限管理。",
+  "source": "GitHub",
+  "compat": "Shizuku 服务本体（替代原版）；无需 Root"
+ },
+ {
+  "repo": "thejaustin/ShizukuPlus",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "Shizuku 增强分支，统一 Root/ADB/Dhizuku 并扩展接口。",
+  "source": "GitHub",
+  "compat": "Shizuku 服务本体（替代原版）；无需 Root"
+ },
+ {
+  "repo": "d4rken-org/porter",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "精简维护的 Shizuku 分支，给应用提供 ADB 级权限。",
+  "source": "GitHub",
+  "compat": "Shizuku 服务本体（替代原版）；无需 Root"
+ },
+ {
+  "repo": "Aefyr/SAI",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "分包 APK 安装器，装 .apks/.xapk 分包应用。",
+  "source": "GitHub",
+  "compat": "可配合 Shizuku 使用；无需 Root"
+ },
+ {
+  "repo": "Droid-ify/client",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "简洁的 F-Droid 客户端，浏览下载开源应用。",
+  "source": "GitHub",
+  "compat": "可配合 Shizuku 使用；无需 Root"
+ },
+ {
+  "repo": "F0x1d/LogFox",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "安卓日志查看器，排查应用崩溃和系统问题。",
+  "source": "GitHub",
+  "compat": "需先运行 Shizuku 服务；无需 Root"
+ },
+ {
+  "repo": "DP-Hridayan/aShellYou",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "手机上直接用 ADB 命令的终端工具。",
+  "source": "GitHub",
+  "compat": "需先运行 Shizuku 服务；无需 Root"
+ },
+ {
+  "repo": "ActivityLauncher/ActivityLauncher",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "启动应用隐藏页面并创建桌面快捷方式。",
+  "source": "GitHub",
+  "compat": "可配合 Shizuku 使用；无需 Root"
+ },
+ {
+  "repo": "DUpdateSystem/UpgradeAll",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "检查安卓应用和模块更新的工具。",
+  "source": "GitHub",
+  "compat": "可配合 Shizuku 使用；无需 Root"
+ },
+ {
+  "repo": "DmitryN71/apkupdater",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "查找已装应用新版本的开源更新检查器。",
+  "source": "GitHub",
+  "compat": "可配合 Shizuku 使用；无需 Root"
+ },
+ {
+  "repo": "BinTianqi/OwnDroid",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "用设备所有者权限管理手机，限制应用和系统行为。",
+  "source": "GitHub",
+  "compat": "需设备所有者（Device Owner）权限；无需 Root"
+ },
+ {
+  "repo": "C10udburst/Grayscaler",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "让手机保持黑白显示、指定应用保留彩色，护眼省电。",
+  "source": "GitHub",
+  "compat": "需先运行 Shizuku 服务；无需 Root"
+ },
+ {
+  "repo": "Akylas/EnforceDoze",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "息屏立即进入深度休眠，延长待机时间。",
+  "source": "GitHub",
+  "compat": "需先运行 Shizuku 服务；无需 Root"
+ },
+ {
+  "repo": "iamr0s/Dhizuku",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "把设备所有者权限分享给其他应用使用。",
+  "source": "GitHub",
+  "compat": "需设备所有者权限；无需 Root"
+ },
+ {
+  "repo": "wxxsfxyzm/InstallerX-Revived",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "更顺手的 APK 安装器，可静默安装和批量处理。",
+  "source": "GitHub",
+  "compat": "需先运行 Shizuku 服务；无需 Root"
+ },
+ {
+  "repo": "1zumiii/AppOpsNext",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "管理应用权限开关（AppOps），精细控制隐私权限。",
+  "source": "GitHub",
+  "compat": "需先运行 Shizuku 服务；无需 Root"
+ },
+ {
+  "repo": "ELowry/DNSToggle",
+  "category": "shizuku",
+  "platforms": [
+   "android"
+  ],
+  "zh": "下拉快捷开关一键切换私人 DNS。",
+  "source": "GitHub",
+  "compat": "需先运行 Shizuku 服务；无需 Root"
  }
 ]

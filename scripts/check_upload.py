@@ -19,7 +19,7 @@ CAT = {"软件应用":"life","游戏":"game-indie","命令行工具":"cli","自�
  "AI模型与提示词":"ai-model","字体":"font","图标包":"iconpack","主题壁纸":"theme","用户脚本":"userscript",
  "插件扩展":"plugin","机器人Bot":"bot","脚本工具":"script","配置模板":"config","教程合集":"awesome",
  "ROM固件":"rom","Recovery恢复":"recovery","开发库框架":"library","数据集":"dataset","智能家居":"smarthome",
- "Root模块":"root","iOS越狱":"jb-tool","手机内核":"system","其他":"other"}
+ "Root模块":"root","iOS越狱":"jb-tool","手机内核":"system","Shizuku专区":"shizuku","其他":"other"}
 PLAT = {"安卓":["android"],"Windows":["windows"],"macOS":["macos"],"Linux":["linux"],
  "iOS":["ios"],"Root模块":["android","root"],"浏览器扩展":["extension"],
  "多平台":["windows","macos","linux","android"]}
@@ -62,7 +62,10 @@ def main():
     m = re.match(r"https://github\.com/([\w.-]+/[\w.-]+)", link)
     repo = m.group(1).removesuffix(".git") if m else ""
     meta = gh(f"/repos/{repo}") if repo else None
-    asset_url, sha, clam, perms, trackers, hosts = "", "", "未扫描（无资产）", [], [], []
+    asset_url, sha, clam, perms, trackers, hosts, apk = "", "", "未扫描（无资产）", [], [], [], {}
+    claimed_pkg = ""
+    for k, v in f.items():
+        if k.startswith("包名"): claimed_pkg = v.strip()
     if repo:
         if not meta: rejects.append("GitHub 仓库不存在或非公开")
         else:
@@ -144,12 +147,29 @@ def main():
             if asset_url.lower().endswith(".apk") or data[:2]==b"PK":
                 try:
                     z = zipfile.ZipFile("/tmp/asset.bin")
-                    man = z.read("AndroidManifest.xml") if "AndroidManifest.xml" in z.namelist() else b""
-                    man_s = man.decode("utf-16le","ignore") + man.decode("utf-8","ignore")
-                    perms = [v for k,v in SENSITIVE.items() if k in man_s]
                     names = " ".join(z.namelist()).lower()
                     trackers = [v for k,v in TRACKERS.items() if k.replace(" ","") in names.replace("/","").replace("_","") or k in blob.decode("utf-8","ignore")]
-                except Exception: pass
+                    # 包名与签名验真（静态解析 AndroidManifest + 签名块）
+                    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+                    from apk_info import apk_info
+                    apk = apk_info("/tmp/asset.bin")
+                    if apk.get("package"):
+                        perms = [v for k,v in SENSITIVE.items()
+                                 if any(p.endswith(k) for p in apk.get("permissions",[]))]
+                        report.append("APK 验真：包名 %s，versionName %s，versionCode %s，minSdk %s，targetSdk %s，ABI %s" % (
+                            apk["package"], apk.get("versionName") or "?", apk.get("versionCode"),
+                            apk.get("minSdk"), apk.get("targetSdk"),
+                            "/".join(apk.get("abi") or []) or "通用（无原生库）"))
+                        if apk.get("certSha256"):
+                            report.append("签名证书 SHA256：" + "，".join(apk["certSha256"]))
+                        else:
+                            risks.append("未能提取签名证书指纹，转人工确认")
+                        if claimed_pkg and claimed_pkg != apk["package"]:
+                            risks.append(f"包名与宣称不符：宣称 {claimed_pkg}，包内实测 {apk['package']}，转人工确认")
+                    elif "AndroidManifest.xml" in z.namelist():
+                        risks.append("APK 清单解析失败，无法验真包名，转人工确认")
+                except Exception as e:
+                    risks.append(f"APK 验真失败：{e}")
             hosts = sorted(set(re.findall(rb"https?://([a-z0-9.-]+\.[a-z]{2,})", blob)))[:10]
             hosts = [h.decode() for h in hosts]
             if perms: risks.append("敏感权限："+"、".join(perms))
@@ -163,7 +183,7 @@ def main():
     else: verdict = "manual"
     result = {"verdict":verdict,"name":name,"repo":repo,"link":link,"desc":desc,
       "category":CAT.get(cat_zh,"other"),"platforms":PLAT.get(plat_zh,["android"]),
-      "sha256":sha,"clamav":clam,"permissions":perms,"trackers":trackers,
+      "sha256":sha,"clamav":clam,"permissions":perms,"trackers":trackers,"apk":apk,
       "risks":risks,"rejects":rejects,"report":report}
     json.dump(result, open("verdict.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
     vlabel = {"approve":"自动同意收录","manual":"待人工确认","reject":"自动拒绝"}[verdict]

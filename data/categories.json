@@ -303,5 +303,10 @@
   "id": "smarthome",
   "zh": "智能家居",
   "en": "Smart Home"
+ },
+ {
+  "id": "shizuku",
+  "zh": "Shizuku专区",
+  "en": "Shizuku Apps"
  }
 ]

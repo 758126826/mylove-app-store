@@ -49,7 +49,8 @@ def merge_key(it):
 
 def source_entry(it):
     return {"source": it["source"], "url": it.get("downloadUrl") or it.get("repoUrl") or "",
-            "packageId": it.get("fullName") or "", "install": it.get("install") or {}}
+            "packageId": it.get("fullName") or "", "install": it.get("install") or {},
+            "version": it.get("version") or "", "updatedAt": it.get("updatedAt") or ""}
 
 
 def absorb(dst, src):
@@ -238,6 +239,23 @@ def main():
                        xu.escape(it.get("updatedAt") or "")))
     rss.append("</channel></rss>")
     open(os.path.join(os.path.dirname(DATA), "feed.xml"), "w", encoding="utf-8").write("\n".join(rss))
+    # 来源健康状态：各数据源文件条数与生成时间（每日同步日志口径）
+    health = []
+    for fn, label in (("github.json","GitHub 精选种子"),("apple.json","苹果 App Store"),
+            ("fdroid.json","F-Droid"),("flathub.json","Flathub"),("homebrew.json","Homebrew"),
+            ("scoop.json","Scoop"),("winget.json","Winget 精选"),("winget-index.json","Winget 全量索引"),
+            ("discovery.json","GitHub 自动发现")):
+        d = load(fn, None)
+        if d is None:
+            health.append({"source": label, "ok": False, "count": 0, "generatedAt": "", "note": "本次同步无数据文件"})
+        else:
+            health.append({"source": label, "ok": bool(d.get("items")),
+                           "count": len(d.get("items", [])),
+                           "generatedAt": d.get("generatedAt", ""), "note": ""})
+    json.dump({"generatedAt": now, "sources": health,
+               "catalogSources": dict(src_counts)},
+              open(os.path.join(DATA, "source-health.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
     print(f"curated={len(curated)} full={len(full)} total={len(all_items)} "
           f"merged={merged_count} dropped={dropped} other={meta['otherCount']}")
     print("sources:", dict(src_counts))
