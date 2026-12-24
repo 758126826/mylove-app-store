@@ -1642,10 +1642,21 @@ Promise.all([
   if (m) { const id = decodeURIComponent(m[1]);
     if (!allItems().some((i) => i.id === id)) await ensureFull();
     openDetail(id); }
-  if ("serviceWorker" in navigator) { navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    // 自动更新：主动查新版 SW，新版接管后自动刷新一次（10 秒内不重复，防循环）
+    const hadController = !!navigator.serviceWorker.controller;
+    const reloadOnce = () => {
+      const last = +sessionStorage.getItem("mlas-sw-reload") || 0;
+      if (Date.now() - last < 10000) return;
+      sessionStorage.setItem("mlas-sw-reload", String(Date.now()));
+      location.reload();
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) reloadOnce(); });
     navigator.serviceWorker.addEventListener("message", (e) => {
-      if (e.data && e.data.type === "sw-updated" && sessionStorage.getItem("mlas-sw")) {
-        const b=$("#favBanner"); b.hidden=false; b.textContent="商店已更新到新版，刷新页面即可使用最新功能。";
-      } sessionStorage.setItem("mlas-sw","1"); }); }
+      if (e.data && e.data.type === "sw-updated" && hadController) reloadOnce();
+    });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+      .then((reg) => reg.update()).catch(() => {});
+  }
 }).catch((err) => { $("#empty").hidden = false;
   $("#empty").textContent = "数据加载失败：" + err.message; });
