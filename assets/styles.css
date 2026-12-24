@@ -1320,14 +1320,13 @@ html[data-theme="dark"] .avatar{
   box-shadow:0 1px 1px rgba(0,0,0,.45),0 4px 10px rgba(0,0,0,.42),0 12px 20px -8px rgba(0,0,0,.55)}
 
 /* ===== 银白金属卡片（Young 定，借鉴 SukiSU 管理器模块卡）=====
-   银白渐变面（亮银->浅灰）+ 斜向镜面光泽带 + 拉丝金属细纹 + 大圆角 + 柔和中性投影。
+   银白渐变面（亮银->浅灰）+ 斜向镜面光泽带（无纹理，光滑亮银） + 大圆角 + 柔和中性投影。
    专题/分类/工具/软件卡片/详情卡统一；图标按键现状不动。
    浅色银白、深色深银灰；文字对比度达标（正文/次文均 AA 以上）。 */
 .card,.own-card,.collection,.cat-tile,.util-tile,.filter-panel,
 .review,.rel,.review-bar,.ext-review,.icon-style-row,.empty{
   background:
     linear-gradient(115deg,transparent 26%,rgba(255,255,255,.60) 44%,rgba(255,255,255,.18) 57%,transparent 74%),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(125,135,150,.05) 1px 2px,transparent 2px 4px),
     linear-gradient(160deg,#fdfdfe 0%,#eef0f3 34%,#dde1e7 72%,#e9ecf0 100%);
   border:1px solid rgba(140,150,165,.38);
   box-shadow:
@@ -1363,7 +1362,6 @@ html[data-theme="dark"] .review-bar,html[data-theme="dark"] .ext-review,
 html[data-theme="dark"] .icon-style-row,html[data-theme="dark"] .empty{
   background:
     linear-gradient(115deg,transparent 26%,rgba(255,255,255,.15) 44%,rgba(255,255,255,.05) 57%,transparent 74%),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,.06) 1px 2px,transparent 2px 4px),
     linear-gradient(160deg,#3d414a 0%,#2e323a 38%,#23262d 76%,#2d313a 100%);
   border:1px solid rgba(255,255,255,.15);
   box-shadow:
@@ -1439,8 +1437,7 @@ html[data-theme="dark"] .avatar,html[data-theme="dark"] .d-head .avatar{
 .review,.rel,.review-bar,.ext-review,.icon-style-row,.empty{
   background:
     linear-gradient(115deg,transparent 24%,rgba(255,255,255,.72) 43%,rgba(255,255,255,.22) 56%,transparent 73%),
-    repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(110,122,140,.06) 1px 2px,transparent 2px 4px),
-    linear-gradient(160deg,#f7f8fa 0%,#e3e7ed 36%,#ccd3dd 74%,#dde2e9 100%)}
+    linear-gradient(160deg,#ffffff 0%,#f4f6f9 30%,#e2e7ee 62%,#f0f3f7 100%)}
 .card .desc,.card .author,.collection small,.cat-tile small,.util-lab,
 .review .muted,.rel .muted,.ext-review .muted{color:#424b58}
 /* 品牌头像原图不动：无滤镜、无饱和度调整，银灰细环+柔和投影衬托，
@@ -1449,3 +1446,15 @@ html[data-theme="dark"] .avatar,html[data-theme="dark"] .d-head .avatar{
   box-shadow:0 1px 1px rgba(70,80,95,.16),0 4px 10px rgba(70,80,95,.18),0 12px 20px -8px rgba(90,102,120,.30)}
 .logo img,.avatar img{filter:none}
 html[data-theme="dark"] .logo{outline:1px solid rgba(190,198,210,.35)}
+
+/* ===== 光滑亮银卡面（Young 定）：去掉竖纹拉丝纹理 =====
+   无任何纹理；亮银渐变 + 柔和斜向光泽带，深色深银。 */
+html[data-theme="dark"] .card,html[data-theme="dark"] .own-card,
+html[data-theme="dark"] .collection,html[data-theme="dark"] .cat-tile,
+html[data-theme="dark"] .util-tile,html[data-theme="dark"] .filter-panel,
+html[data-theme="dark"] .review,html[data-theme="dark"] .rel,
+html[data-theme="dark"] .review-bar,html[data-theme="dark"] .ext-review,
+html[data-theme="dark"] .icon-style-row,html[data-theme="dark"] .empty{
+  background:
+    linear-gradient(115deg,transparent 24%,rgba(255,255,255,.18) 43%,rgba(255,255,255,.06) 56%,transparent 73%),
+    linear-gradient(160deg,#454a54 0%,#333842 38%,#262a31 76%,#343943 100%)}
