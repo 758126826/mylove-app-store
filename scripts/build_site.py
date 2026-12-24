@@ -16,6 +16,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 BASE = "https://758126826.github.io/mylove-app-store/"
+THEME_SCRIPT = '<script>/* 主题：默认跟随系统（白天洁白/夜里深色），手动选择才固定 */\ntry{var _m=localStorage.getItem("mlas-theme-mode");\nvar _t=(_m==="light"||_m==="dark")?_m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");\ndocument.documentElement.dataset.theme=_t;}catch(e){}</script>'
+
 SKIP_DIRS = {".git", "_site", "__pycache__", "scripts", "tests", "docs"}
 SKIP_FILES = {"data/fdroid.json", "data/flathub.json", "data/homebrew.json",
               "data/scoop.json", "data/winget.json", "data/winget-index.json",
@@ -206,6 +208,7 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
                     for u in (it.get("screenshots") or []))
     return f'''<!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
+{THEME_SCRIPT}
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -218,7 +221,7 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 <meta property="og:url" content="{url}">
 <meta property="og:site_name" content="My Love 软件商店">
 <meta property="og:locale" content="zh_CN">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff6e8">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17181c">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/icons/favicon.ico" sizes="16x16 32x32 48x48">
@@ -371,10 +374,12 @@ def write_feed(items, build_day):
 def static_page(title, body, css_href, depth=1):
     pre = "../" * depth
     return f"""<!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8">
+<html lang="zh-CN" data-theme="light">
+{THEME_SCRIPT}
+<head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} - My Love 软件商店</title>
-<meta name="theme-color" content="#fff6e8">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="{pre}assets/icons/favicon.ico">
 <link rel="stylesheet" href="{pre}{css_href}"></head>
 <body><nav aria-label="面包屑"><a href="{pre}">My Love 软件商店</a> / {esc(title)}</nav>

@@ -111,10 +111,10 @@ const catIcon = (catId) => {
     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>`;
 };
 const I18N = {
-  zh: { title: "My Love 软件商店", search: "搜索软件名 / 说明 / 作者，如：剪辑、代理、Ollama",
+  zh: { title: "My Love 软件商店", search: "搜索软件，如：剪辑、代理、Ollama",
     sort: "排序", score: "综合推荐", rating: "评分最高", stars: "热度最高（星标）", updated: "最近更新", name: "名称 A-Z",
     onlyOpen: "只看开源", onlyFav: "我的收藏", download: "下载", copy: "复制链接", copied: "已复制",
-    results: (n) => `共 ${n} 个`, stats: (c, t, d) => `精选 ${c} · 全部 ${t} 个软件 · 更新于 ${d}`,
+    results: (n) => `共 ${n} 个`, stats: (c, t, d) => `精选 ${c} · 全部 ${t} 个软件`,
     empty: "没有符合条件的软件，换个关键词或分类试试。",
     foot: "本站只做目录与说明，安装包来自原作者或官方商店；闭源商店应用无法全量复制，历史版本以原作者保留为准。下载前核对作者与签名。",
     updatedNote: "每日自动同步最新版本", featured: "精选热门", list: "软件列表",
@@ -153,7 +153,7 @@ const I18N = {
     curatedTag: "精选", fullTag: "全量", retry: "重试", loadFail: "全量目录加载失败，检查网络后重试。",
     close: "关闭", priceLabel: "价格", recentLabel: "更新", onlyZhLabel: "有中文说明", rating4Label: "评分4星以上",
     archLabel: "架构", sizeLabel: "大小", exportList: "导出装机清单", recommend: "推荐收录", upload: "上传软件" },
-  en: { title: "My Love App Store", search: "Search name / description / author",
+  en: { title: "My Love App Store", search: "Search apps, e.g. Ollama",
     sort: "Sort", score: "Recommended", rating: "Highest rated", stars: "Most popular (stars)", updated: "Recently updated", name: "Name A-Z",
     onlyOpen: "Open source only", onlyFav: "My favorites", download: "Download", copy: "Copy link", copied: "Copied",
     results: (n) => `${n} apps`, stats: (c, t, d) => `${c} curated · ${t} total · updated ${d}`,
@@ -197,8 +197,13 @@ const I18N = {
     archLabel: "Architecture", sizeLabel: "Size", exportList: "Export install list", recommend: "Recommend", upload: "Submit app" },
 };
 let lang = localStorage.getItem("mlas-lang") || "zh";
-let theme = localStorage.getItem("mlas-theme") ||
-  (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+/* 主题模式：auto 跟随系统（默认，旧 mlas-theme 残留不再生效）/ light / dark 手动固定 */
+let themeMode = ["light", "dark"].includes(localStorage.getItem("mlas-theme-mode"))
+  ? localStorage.getItem("mlas-theme-mode") : "auto";
+const sysTheme = () => matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+let theme = themeMode === "auto" ? sysTheme() : themeMode;
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  if (themeMode === "auto") { theme = sysTheme(); applyChrome(); } });
 let favs = new Set(JSON.parse(localStorage.getItem("mlas-favs") || "[]"));
 let compareSet = new Set();
 const ALTERNATIVES = [["Photoshop","GIMP"],["Illustrator","Inkscape"],["Microsoft Office","LibreOffice"],["Notion","Obsidian"],["Slack","Element"],["Zoom","Jitsi Meet"],["Dropbox","Nextcloud"],["Google 相册","Immich"],["1Password","Bitwarden"],["TeamViewer","RustDesk"],["VMware","VirtualBox"],["Premiere","Kdenlive"],["Audition","Audacity"],["Chrome","Firefox"],["Windows 媒体播放器","VLC"],["迅雷","qBittorrent"]];
@@ -327,7 +332,11 @@ async function hydrate(ids) {
 function applyChrome() {
   document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
   document.documentElement.dataset.theme = theme;
-  $("#themeBtn").textContent = theme === "dark" ? "☀" : "◐";
+  const tb = $("#themeBtn");
+  tb.textContent = themeMode === "auto" ? "◐" : theme === "dark" ? "☀" : "☾";
+  tb.title = themeMode === "auto" ? "跟随系统（点按固定浅色）"
+    : themeMode === "light" ? "浅色（点按固定深色）" : "深色（点按跟随系统）";
+  tb.setAttribute("aria-label", "主题：" + tb.title);
   document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("on", b.dataset.lang === lang));
   document.querySelectorAll("[data-tier]").forEach((b) => b.classList.toggle("on", b.dataset.tier === state.tier));
   $("#siteTitle").textContent = t().title;
@@ -471,7 +480,7 @@ function card(it) {
   return `<article class="card" data-id="${esc(it.id)}">
     ${isGame(it) && it.screenshots && it.screenshots[0] ? `<img class="game-cover" src="${esc(it.screenshots[0])}" alt="" loading="lazy" onerror="this.remove()">` : ""}
     <div class="card-head">${iconHtml(it)}
-      <div class="tt"><h3><a class="detail-link" href="apps/${encodeURIComponent(it.id)}/" data-detail="${esc(it.id)}">${esc(it.name)}</a></h3>
+      <div class="tt"><h3><a class="detail-link" title="${esc(it.name)}" href="apps/${encodeURIComponent(it.id)}/" data-detail="${esc(it.id)}">${esc(it.name)}</a></h3>
       <p class="author">${esc(it.author || "")}${it.author ? " · " : ""}${it.platforms.map(platLabel).join(" / ")}</p></div>
       <button class="fav ${favs.has(it.id) ? "on" : ""}" data-fav="${esc(it.id)}" aria-label="${t().fav}">${favs.has(it.id) ? "♥" : "♡"}</button>
     </div>
@@ -485,7 +494,7 @@ function card(it) {
       ${it.updatedAt ? `<span>${esc(it.updatedAt)}</span>` : ""}
       ${it.price ? `<span>${esc(it.price)}</span>` : ""}
       ${it.ageRating ? `<span>${esc(it.ageRating)}</span>` : ""}
-      <span title="${lang==="en"?"Completeness":"完整度"}">${it.screenshots&&it.screenshots.length?(lang==="en"?"Screenshots · ":"有截图 · "):""}${it.zh?(lang==="en"?"Chinese desc · ":"中文说明 · "):""}${it.rating||reviewSummary(it).count?(lang==="en"?"Rated":"有评分"):""}</span>
+      <span title="${lang==="en"?"Completeness":"完整度"}">${[it.screenshots&&it.screenshots.length?(lang==="en"?"Screenshots":"有截图"):"",it.zh?(lang==="en"?"Chinese desc":"中文说明"):"",it.rating||reviewSummary(it).count?(lang==="en"?"Rated":"有评分"):""].filter(Boolean).join(" · ")}</span>
     </div>
     <div class="card-actions">
       <a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener"
@@ -586,16 +595,16 @@ function weeklyPicks() {
 }
 let weeklySet = null;
 const COLLECTIONS = [
-  ["本周精选", "严选与高分轮换 · 每周更新", "#fde3ec,#f6b8c9", "spark", (i) => (weeklySet || (weeklySet = weeklyPicks())).has(i.id)],
-  ["装机必备", "新机先装这些", "#fbd3de,#f6b8c9", "box", (i) => ["system","files","browser","download"].includes(i.category)],
+  ["本周精选", "严选高分轮换", "#fde3ec,#f6b8c9", "spark", (i) => (weeklySet || (weeklySet = weeklyPicks())).has(i.id)],
+  ["装机必备", "新机先装", "#fbd3de,#f6b8c9", "box", (i) => ["system","files","browser","download"].includes(i.category)],
   ["隐私工具", "密码与加密", "#cdeadd,#a5dcd2", "shield", (i) => i.category === "security"],
-  ["Root 玩家", "模块与验证分级", "#f6d3d3,#f2b3b3", "wrench", (i) => i.platforms.includes("root")],
-  ["iOS 越狱入门", "工具与插件源", "#e6d9f2,#d3bdf2", "unlock", (i) => i.platforms.includes("jailbreak")],
+  ["Root玩家", "模块分级", "#f6d3d3,#f2b3b3", "wrench", (i) => i.platforms.includes("root")],
+  ["iOS越狱", "工具插件源", "#e6d9f2,#d3bdf2", "unlock", (i) => i.platforms.includes("jailbreak")],
   ["热门游戏", "精选游戏", "#fbd3de,#f6b8c9", "game", (i) => isGame(i)],
   ["免费游戏", "免费畅玩", "#fde3c8,#f8cf9f", "game", (i) => isGame(i) && (!i.price || /免费|Free/i.test(i.price))],
   ["AI 工具", "本地大模型等", "#e0d6f7,#c9b8f2", "spark", (i) => i.category === "ai"],
-  ["开源替代", "闭源常用软件的开源替代", "#d3ecd9,#b3dfb5", "sync", (i) => ALTERNATIVES.some(([,alt]) => i.name.toLowerCase().includes(alt.toLowerCase()))],
-  ["命令行工具", "终端效率神器", "#d6ead9,#b8d8c9", "code", (i) => i.category === "cli"],
+  ["开源替代", "替代闭源软件", "#d3ecd9,#b3dfb5", "sync", (i) => ALTERNATIVES.some(([,alt]) => i.name.toLowerCase().includes(alt.toLowerCase()))],
+  ["命令行工具", "终端效率", "#d6ead9,#b8d8c9", "code", (i) => i.category === "cli"],
   ["自托管服务", "家庭服务器装这些", "#fde3d3,#f6cfb8", "home", (i) => i.category === "selfhost"],
   ["AI模型与提示词", "模型权重与提示词", "#e0d6f7,#c9b8f2", "spark", (i) => i.category === "ai-model"],
   ["字体", "编程与中文字体", "#f7e3c8,#f2d3b3", "note", (i) => i.category === "font"],
@@ -618,7 +627,7 @@ const COLLECTIONS = [
   ["手机内核", "按品牌型号分板块", "#d3e3f7,#aecdf2", "bolt", (i) => i.platforms.includes("kernel")],
 ];
 const COLLECTIONS_EN = [["Weekly picks","Strict & top-rated, rotates weekly"],["Essentials","Install these first"],["Privacy tools","Passwords & encryption"],["Root players","Modules by verification tier"],["iOS jailbreak","Tools & tweak repos"],["Popular games","Curated games"],["Free games","Free to play"],["AI tools","Local LLMs & more"],["Open alternatives","Replace closed-source staples"],["CLI tools","Terminal productivity"],["Self-hosted","Home server picks"],["AI models & prompts","Weights & prompts"],["Fonts","Coding & CJK fonts"],["Icon packs","Icon libraries & themes"],["Themes & wallpapers","Colors & customization"],["Userscripts","Tampermonkey & scripts"],["Plugins","VS Code / Obsidian"],["Bots","Chatbot frameworks"],["Script tools","Shell & terminal scripts"],["Config templates","dotfiles & starters"],["Tutorials","Awesome lists & learning"],["ROM firmware","Custom Android systems"],["Recovery","TWRP & flashing"],["Libraries","Well-known frameworks"],["Datasets","Public data"],["Smart home","Home Assistant ecosystem"],["Free & deals","Official free entries"],["Shizuku zone","No-root power apps"],["Strict picks","Official + active + checked"],["Phone kernels","By brand & model"]];
-let activeCollection = -1;
+let activeCollection = -1, colExpanded = false;
 function renderBoardsCollections() {
   const boardIds = ["", "today", "hot", "updated", "new", "rated"];
   const boards = boardIds.map((id, i) => [id, t().boards[i]]);
@@ -629,14 +638,25 @@ function renderBoardsCollections() {
   $("#collectionsWrap").hidden = false;
   const ct = document.querySelector("#collectionsWrap .section-title");
   if (ct) ct.textContent = t().collectionsTitle;
-  $("#collections").innerHTML = COLLECTIONS.map(([name, sub, grad, icon], idx) => {
+  const colCards = COLLECTIONS.map(([name, sub, grad, icon], idx) => {
     const n = curated.filter(COLLECTIONS[idx][4]).length;
     if (!n) return "";
     const [nm, sb] = lang === "en" ? (COLLECTIONS_EN[idx] || [name, sub]) : [name, sub];
     return `<button class="collection ${activeCollection===idx?"on":""}" data-col="${idx}" style="background:linear-gradient(145deg,${grad})">
       <span class="col-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>
-      <b>${nm}</b><span>${sb} · ${n}${lang === "en" ? "" : " 个"}</span></button>`;
-  }).join("");
+      <span class="col-txt"><b>${nm}</b><small>${sb}</small></span>
+      <span class="col-count">${n}</span></button>`;
+  }).filter(Boolean);
+  const COL_SHOW = 10;
+  $("#collections").innerHTML =
+    (colExpanded || activeCollection >= COL_SHOW ? colCards : colCards.slice(0, COL_SHOW)).join("") +
+    (colCards.length > COL_SHOW
+      ? `<button class="col-more" id="colMore">${colExpanded
+          ? (lang === "en" ? "Show less ▴" : "收起专题 ▴")
+          : (lang === "en" ? `All ${colCards.length} collections ▾` : `全部 ${colCards.length} 个专题 ▾`)}</button>`
+      : "");
+  const cm = $("#colMore");
+  if (cm) cm.onclick = () => { colExpanded = !colExpanded; renderBoardsCollections(); };
   document.querySelectorAll("[data-col]").forEach((b) => b.onclick = () => {
     const idx = +b.dataset.col;
     activeCollection = activeCollection === idx ? -1 : idx;
@@ -1054,14 +1074,17 @@ function renderManagerFilter() {
 function renderHotRecent(){
   const counts=JSON.parse(localStorage.getItem("mlas-search-counts")||"{}");
   const local=Object.entries(counts).sort((x,y)=>y[1]-x[1]).slice(0,5).map(x=>x[0]);
-  const hot=[...new Set([...local,...(lang==="en"?["WeChat","video editor","proxy","fonts","self-hosted","games","adblock","AI"]:["微信","剪辑","代理","字体","自托管","游戏","去广告","AI"])])].slice(0,8);
+  const hot=[...new Set([...local,...(lang==="en"?["WeChat","video editor","proxy","fonts","self-hosted","games","adblock","AI"]:["微信","剪辑","代理","字体","自托管","游戏","去广告","AI"])])].slice(0,6);
   $("#hotRow").innerHTML=`<span class="hot-lab">${local.length?t().localHot:t().hotSearch}</span>`+
-    hot.map(w=>`<button data-hot="${esc(w)}">${esc(w)}</button>`).join("");
+    hot.map(w=>`<button data-hot="${esc(w)}">${esc(w)}</button>`).join("")+
+    `<span class="hot-recent" id="hotRecent"></span>`;
   document.querySelectorAll("[data-hot]").forEach(b=>b.onclick=()=>{
     $("#search").value=b.dataset.hot; $("#search").dispatchEvent(new Event("input"));});
   const bh=JSON.parse(localStorage.getItem("mlas-browse")||"[]");
   const items=bh.map(id=>curated.find(i=>i.id===id)).filter(Boolean).slice(0,6);
-  $("#recentRow").innerHTML=items.length?`<span class="hot-lab">${t().recentBrowse}</span>`+
+  $("#recentRow").innerHTML="";
+  const hr=$("#hotRecent");
+  if(hr) hr.innerHTML=items.length?`<span class="hot-sep">·</span><span class="hot-lab">${t().recentBrowse}</span>`+
     items.map(i=>`<button data-recent="${esc(i.id)}">${esc(i.name)}</button>`).join(""):"";
   document.querySelectorAll("[data-recent]").forEach(b=>b.onclick=()=>openDetail(b.dataset.recent));
   $("#searchHints").innerHTML=[...new Set([...hot,...curated.slice(0,200).map(i=>i.name),
@@ -1454,12 +1477,18 @@ function openShortcuts() {
 function renderUtility() {
   const el = $("#utilityRow"); if (!el) return;
   const newCount = curated.filter((i) => followNew(i)).length;
-  el.innerHTML = `
-    <button data-util="basket">${t().utilBasket} ${basket.size}</button>
-    <button data-util="follows">${t().utilFollows} ${Object.keys(follows).length}${newCount ? ` · 新版${newCount}` : ""}</button>
-    <button data-util="downloads">${t().utilDownloads} ${downloads.length}</button>
-    <button data-util="health">${t().utilHealth}</button>
-    <button data-util="keys">${t().utilKeys}</button>`;
+  const util = [
+    ["basket", "box", t().utilBasket, basket.size || ""],
+    ["follows", "heart", t().utilFollows, newCount ? `新${newCount}` : (Object.keys(follows).length || "")],
+    ["downloads", "download", t().utilDownloads, downloads.length || ""],
+    ["health", "shield", t().utilHealth, ""],
+    ["keys", "gear", t().utilKeys.replace(" ?", ""), ""],
+  ];
+  el.innerHTML = util.map(([id, icon, label, badge]) =>
+    `<button data-util="${id}" class="util-tile">
+      <span class="util-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</svg></span>
+      <span class="util-lab">${label}</span>${badge !== "" ? `<span class="util-badge">${badge}</span>` : ""}
+    </button>`).join("");
   el.querySelectorAll("[data-util]").forEach((b) => b.onclick = () => {
     ({ basket: openBasket, follows: openFollows, downloads: openDownloads,
        health: openHealth, keys: openShortcuts })[b.dataset.util]();
@@ -1502,8 +1531,12 @@ document.querySelectorAll("[data-tier]").forEach((b) => b.onclick = async () => 
   if (state.tier === "full") await ensureFull();
   render(); });
 $("#themeBtn").onclick = () => {
-  theme = theme === "dark" ? "light" : "dark";
-  localStorage.setItem("mlas-theme", theme); applyChrome(); };
+  themeMode = themeMode === "auto" ? "light" : themeMode === "light" ? "dark" : "auto";
+  if (themeMode === "auto") localStorage.removeItem("mlas-theme-mode");
+  else localStorage.setItem("mlas-theme-mode", themeMode);
+  localStorage.removeItem("mlas-theme");
+  theme = themeMode === "auto" ? sysTheme() : themeMode;
+  applyChrome(); };
 $("#filterBtn").onclick = () => { const fp = $("#filterPanel");
   fp.hidden = !fp.hidden;
   if (!fp.hidden) { const f = fp.querySelector("select,input"); if (f) f.focus(); }

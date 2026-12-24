@@ -349,3 +349,209 @@ html[data-theme="dark"] .tag.trust{background:#173a26;color:var(--green)}
 .filter-panel select{min-height:40px}
 .check{min-height:40px}
 .sha-btn{min-height:36px}
+
+/* ===== 2026-12-24 UI 精修：洁白浅色 + 专题宫格 + 工具图标行 ===== */
+:root{
+  --bg:#ffffff;--card:#ffffff;--card2:#fffafc;--soft:#fff1f5;--text:#2e1b22;--muted:#6d5560;
+  --line:#f0d9e1;--pink:#c2185b;--pink2:#ff8a3d;--pink-soft:rgba(247,168,184,.16);
+  --shadow:0 3px 14px rgba(194,24,91,.07);
+}
+body{background:radial-gradient(720px 300px at 85% -80px,rgba(255,214,228,.5),transparent 70%),var(--bg)}
+html[data-theme="dark"] body{background:var(--bg)}
+/* 洁白底靠描边+柔影分层，去粗黑描边硬阴影 */
+.card,.cat-tile,.collection,.own-card,.search-box,.chip{
+  border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.card:active,.cat-tile:active{transform:translateY(1px);box-shadow:0 1px 6px rgba(194,24,91,.10)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .cat-tile,
+html[data-theme="dark"] .own-card,html[data-theme="dark"] .search-box,
+html[data-theme="dark"] .chip{border-color:var(--line);box-shadow:var(--shadow)}
+.search-box{border-color:#f3c3d4}
+html[data-theme="dark"] .search-box{border-color:var(--line)}
+.seg,.icon-btn,.filter-btn{border-color:var(--line)}
+/* 顶栏：小屏不挤，语言段与图标按钮等高 */
+.topbar{gap:8px}
+.seg-sm button{min-height:40px}
+.icon-btn{flex:none}
+/* 工具图标行：5 格等宽宫格，图标+名称+角标 */
+.utility-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 0}
+.util-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px;
+  padding:11px 2px 9px;box-shadow:var(--shadow);min-height:68px;min-width:0}
+.util-ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#fde3ec,#f6b8c9);color:#a4133c}
+.util-ico svg{width:19px;height:19px}
+html[data-theme="dark"] .util-ico{background:#3a2430;color:#ffb3c9}
+.util-lab{font-size:12px;font-weight:700;color:var(--text);white-space:nowrap}
+.util-badge{position:absolute;top:6px;right:6px;background:var(--pink);color:#fff;
+  border-radius:999px;font-size:11px;font-weight:800;padding:1px 7px;line-height:1.5}
+/* 热搜+最近：合并一行安静文字链，不再胶囊按钮排 */
+.hot-row{margin:10px 2px 0;gap:4px 10px}
+.hot-row button{background:none;border:none;border-radius:6px;padding:4px 2px;
+  min-height:32px;font-size:13px;color:var(--muted)}
+.hot-row button:hover{color:var(--pink);text-decoration:underline}
+.hot-sep{color:var(--muted);opacity:.5}
+.hot-recent{display:inline-flex;gap:4px 10px;align-items:center;flex-wrap:wrap}
+/* 榜单：整段分段控件，等分对齐 */
+.boards{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;overflow:visible;
+  background:var(--soft);border:1.5px solid var(--line);border-radius:999px;
+  padding:3px;margin:14px 0 2px;-webkit-mask-image:none;mask-image:none}
+.boards button{border:none;background:transparent;border-radius:999px;padding:8px 2px;
+  font-size:13px;color:var(--muted);min-height:40px;white-space:nowrap;overflow:hidden}
+.boards button.on{background:#fff;color:#a4133c;font-weight:800;
+  box-shadow:0 2px 8px rgba(194,24,91,.14),inset 0 0 0 1.5px #f3c3d4}
+html[data-theme="dark"] .boards button.on{background:#3a2430;color:#ffd7e4;box-shadow:inset 0 0 0 1.5px #f28bab}
+@media(max-width:480px){.boards button{font-size:12px}}
+/* 专题合集：整齐宫格卡，图标+名称+说明+数量，等高 */
+.collections{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;overflow:visible;
+  padding:2px 0 4px;-webkit-mask-image:none;mask-image:none}
+@media(min-width:640px){.collections{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.collections{grid-template-columns:repeat(5,1fr)}}
+.collection{flex-direction:row;align-items:center;gap:10px;min-height:72px;min-width:0;
+  border:1.5px solid rgba(36,26,18,.14);border-radius:20px;padding:12px;
+  box-shadow:0 3px 10px rgba(194,24,91,.06);text-align:left}
+html[data-theme="dark"] .collection{border-color:rgba(255,255,255,.12)}
+.col-ico{width:40px;height:40px;border-radius:14px;flex:none;background:rgba(255,255,255,.65)}
+.col-ico svg{width:21px;height:21px}
+.col-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.collection b{font-size:14.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collection small{font-size:11.5px;line-height:1.3;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col-count{flex:none;background:rgba(255,255,255,.7);color:#a4133c;font-weight:800;
+  font-size:12px;border-radius:999px;padding:2px 9px}
+.col-more{grid-column:1/-1;background:var(--soft);color:var(--pink);font-weight:700;
+  font-size:13.5px;border-radius:999px;padding:11px;min-height:44px}
+/* 平台胶囊：选中更克制，滚动渐隐保留 */
+.chip{min-height:42px}
+/* 分类宫格：图标色统一低饱和已具，选中描边+字重，数量小字对齐 */
+.cat-tile{border-radius:20px}
+.cat-tile .cc{font-variant-numeric:tabular-nums}
+/* 卡片：信息层级与操作排 */
+.card{gap:7px;min-height:0}
+.badges{gap:5px}
+.tag{font-size:11.5px;padding:2px 8px}
+.meta{font-size:12px;gap:8px}
+.card-actions{gap:7px}
+.card-actions .btn{padding:9px 6px;font-size:13.5px;border-radius:12px}
+.rate-line{gap:6px}
+/* 详情抽屉洁白 */
+.drawer{background:var(--bg)}
+.d-tabs button{min-height:42px}
+/* 页脚链接排：分隔更透气 */
+footer{line-height:2}
+/* toast/对比条深浅一致 */
+html[data-theme="dark"] .toast{background:#f2f3f5;color:#17181c}
+
+/* ===== UI 审计 20+ 项精修 ===== */
+/* 1 顶栏小屏不换行挤压 */
+@media(max-width:640px){
+  .topbar{flex-wrap:nowrap;padding-top:12px}
+  .logo,.logo img{width:42px;height:42px;border-radius:13px}
+  .brand{gap:9px}.brand h1{font-size:17px}
+  .brand p{font-size:11px;white-space:nowrap}
+  .top-actions{gap:6px}
+  .seg-sm button{padding:5px 7px;font-size:12px;min-height:38px}
+  .icon-btn{width:38px;height:38px;min-width:38px;font-size:14px}
+}
+/* 2 精选/全部切换不折行 */
+.tier-row{gap:8px}
+.tier-seg{flex:1;min-width:0}
+.tier-seg button{flex:1;white-space:nowrap;padding:9px 6px;font-size:14px;min-height:44px}
+.filter-btn{white-space:nowrap;flex:none;min-height:44px}
+.result-count{flex:none}
+/* 3 搜索框层级 */
+.search-box{padding:12px 16px}
+.search-box input{font-size:15px}
+.search-box input::placeholder{color:var(--muted);opacity:.75}
+/* 4 筛选面板两列网格对齐 */
+.filter-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;border-radius:20px}
+.filter-panel label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700}
+.filter-panel select{width:100%;max-width:none;min-height:42px;border-radius:12px}
+.filter-panel .check{flex-direction:row;align-items:center;gap:8px;font-size:13.5px}
+.filter-panel .filter-btn{text-align:center}
+@media(min-width:760px){.filter-panel{grid-template-columns:repeat(4,1fr)}}
+/* 5 专题名/说明不截断成省略号 */
+.collection b{white-space:normal}
+.collection small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.collection{min-height:80px}
+/* 6 深色专题粉彩降亮不刺眼 */
+html[data-theme="dark"] .collection{filter:brightness(.8) saturate(.85)}
+html[data-theme="dark"] .cat-ico{filter:brightness(.9)}
+/* 7 分类宫格等高、长名两行对齐 */
+.cat-tile{min-height:96px;justify-content:flex-start;padding-top:13px}
+.cat-ico{width:42px;height:42px}
+.cat-tile .cn{font-size:12px;line-height:1.3;min-height:31px;display:flex;align-items:center}
+/* 8 平台胶囊 */
+.platforms{padding-top:16px}
+.chip{font-size:13.5px;padding:8px 14px}
+/* 9 卡片图标不裁切 logo */
+.avatar{object-fit:contain;background:#fff;padding:3px}
+html[data-theme="dark"] .avatar{background:#2a2c33}
+.avatar.initial{padding:0}
+/* 10 卡片密度/徽章/底部小字 */
+.card{padding:16px;border-radius:24px}
+.desc{min-height:0}
+@media(min-width:760px){.desc{min-height:42px}}
+.badges{min-height:22px}
+.meta{row-gap:3px}
+/* 11 卡片操作排三列两行等宽 */
+.card-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.card-actions .btn{padding:10px 4px;font-size:13.5px;white-space:nowrap;overflow:hidden}
+.card-actions .btn.ghost{background:var(--soft)}
+/* 12 精选横滑卡宽与露边提示 */
+.featured .card{flex:0 0 min(300px,84vw)}
+/* 13 评分行星标对齐 */
+.rate-line{min-height:20px}
+/* 14 抽屉层级/下载主按钮/次要操作降噪 */
+.d-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.d-actions .btn{min-width:0;padding:11px 6px;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-actions .btn:first-child{grid-column:1/-1;padding:14px;font-size:15.5px}
+.kv-line{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.kv-line span{border-radius:12px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drawer .close{box-shadow:var(--shadow)}
+/* 15 评价区 */
+.review-bar{border-radius:20px}
+.review{border-radius:18px}
+/* 16 截图横滑统一圆角高度 */
+.shots img{height:180px;border-radius:16px}
+/* 17 版本历史排版 */
+.rel{border-radius:18px}
+.asset a.dl{min-height:40px;display:inline-flex;align-items:center}
+/* 18 空状态/骨架 */
+.skel{border-radius:24px;min-height:210px}
+.empty{border-radius:24px}
+/* 19 toast/对比条安全区 */
+.toast{bottom:calc(76px + env(safe-area-inset-bottom));max-width:92vw;text-align:center}
+.compare-bar{bottom:calc(14px + env(safe-area-inset-bottom));max-width:94vw;flex-wrap:wrap;justify-content:center}
+/* 20 页脚链接排 */
+footer p{margin:2px 0}
+footer a{padding:2px 1px}
+/* 21 字体层级/间距节奏 */
+.section-title{margin:26px 2px 12px;font-size:17.5px;letter-spacing:.2px}
+h1,h2,h3{letter-spacing:.2px}
+/* 22 选中态/按压反馈统一 */
+button:active,.chip:active,.collection:active,.util-tile:active{transform:scale(.97)}
+.collection.on{outline:2.5px solid var(--pink);outline-offset:1px}
+/* 23 长英文名/作者截断 */
+.author{max-width:100%}
+/* 24 数字对齐 */
+.meta,.col-count,.util-badge,.chip b{font-variant-numeric:tabular-nums}
+/* 25 深色各区面色层次 */
+html[data-theme="dark"] .filter-panel,html[data-theme="dark"] .review-bar,
+html[data-theme="dark"] .rel,html[data-theme="dark"] .review{background:var(--card)}
+html[data-theme="dark"] .boards{background:#22242a}
+/* 移动顶栏防重叠 + 专题小屏文字 */
+@media(max-width:640px){
+  .brand h1{font-size:16px}
+  .brand p{font-size:11px}
+  .seg-sm button{padding:5px 6px;font-size:11.5px}
+  .collection{gap:8px;padding:10px;min-height:76px}
+  .col-ico{width:34px;height:34px;border-radius:12px}
+  .col-ico svg{width:18px;height:18px}
+  .collection b{font-size:13.5px;white-space:nowrap}
+  .collection small{font-size:11px}
+  .col-count{font-size:11px;padding:1px 7px}
+}
+@media(max-width:640px){
+  .topbar{flex-wrap:wrap;row-gap:8px}
+  .brand{flex:1 1 auto}
+  .top-actions{margin-left:auto}
+}

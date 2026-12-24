@@ -3,7 +3,7 @@
  "short_name": "My Love商店",
  "start_url": ".",
  "display": "standalone",
- "background_color": "#fff6e8",
+ "background_color": "#ffffff",
  "theme_color": "#c2185b",
  "icons": [
   {

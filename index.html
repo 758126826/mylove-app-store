@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
-<script>/* 主题：手动选择优先，否则跟随系统（中文默认不变） */
-try{var _t=localStorage.getItem("mlas-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+<script>/* 主题：默认跟随系统（白天洁白/夜里深色），手动选择才固定 */
+try{var _m=localStorage.getItem("mlas-theme-mode");
+var _t=(_m==="light"||_m==="dark")?_m:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <head>
 <meta charset="UTF-8">
@@ -21,7 +22,7 @@ document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <meta property="og:url" content="https://758126826.github.io/mylove-app-store/">
 <meta property="og:site_name" content="My Love 软件商店">
 <meta property="og:locale" content="zh_CN">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff6e8">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17181c">
 <link rel="alternate" hreflang="zh-CN" href="https://758126826.github.io/mylove-app-store/">
 <link rel="alternate" hreflang="x-default" href="https://758126826.github.io/mylove-app-store/">
