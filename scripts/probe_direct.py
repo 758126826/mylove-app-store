@@ -72,19 +72,44 @@ def head_ok(url):
                 return final,size,ct
     except Exception: pass
     return None
+KNOWN={  # 开发者官方固定下载地址候选，HEAD核实通过才采用，不通过自动丢弃
+"Telegram":["https://telegram.org/dl/android/apk"],
+"WhatsApp":["https://www.whatsapp.com/android/current/WhatsApp.apk"],
+"Firefox":["https://download.mozilla.org/?product=fennec-latest&os=android&lang=zh-CN"],
+"Zoom":["https://zoom.us/client/latest/zoom.apk","https://zoom.us/client/latest/Zoom.apk"],
+"哔哩哔哩":["https://dl.hdslb.com/mobile/latest/iBiliPlayer-bili.apk"],
+"QQ":["https://down.qq.com/qqweb/QQ_1/android_apk/Android_QQ.apk"],
+"QQ音乐":["https://dldir1.qq.com/music/clntupate/QQMusic.apk"],
+"微信读书":["https://weread-1258476243.file.myqcloud.com/app/weread_android.apk"],
+"全民K歌":["https://dldir1.qq.com/music/clntupate/Karaoke.apk"],
+"Notion":["https://www.notion.so/desktop/android/download"],
+"Spotify":["https://download.spotify.com/android/Spotify.apk"],
+"Chrome":["https://dl.google.com/android/repository/platform-tools-latest-linux.zip"],
+}
+def extract(html,base):
+    h=html.replace("\\/","/").replace("&amp;","&")
+    c=sorted(set(re.findall(r'https?://[^"\'\s<>\\]+?\.apk(?:\?[^"\'\s<>\\]*)?',h,re.I)))
+    c+=[urllib.parse.urljoin(base,u) for u in re.findall(r'["\']([^"\']+\.apk(?:\?[^"\']*)?)["\']',h,re.I)]
+    return c
 def probe(item):
     name,(pkg,page)=item
     try:
+        cands=list(KNOWN.get(name,[]))
         final,html=fetch(page)
-        cands=sorted(set(re.findall(r'https?://[^"\'\s<>\\]+?\.apk(?:\?[^"\'\s<>\\]*)?',html,re.I)))
-        cands+= [urllib.parse.urljoin(final,u) for u in re.findall(r'["\']([^"\']+\.apk(?:\?[^"\']*)?)["\']',html,re.I)]
-        # 官网页里指向下载页的链接再跟一层
-        if not cands:
-            for u in re.findall(r'href=["\']([^"\']*(?:download|android)[^"\']*)["\']',html,re.I)[:3]:
-                try:
-                    f2,h2=fetch(urllib.parse.urljoin(final,u))
-                    cands+=sorted(set(re.findall(r'https?://[^"\'\s<>\\]+?\.apk(?:\?[^"\'\s<>\\]*)?',h2,re.I)))
-                except Exception: pass
+        cands+=extract(html,final)
+        # 跟进官网下载页链接（最多6个）+ 常见官方下载路径
+        links=re.findall(r'href=["\']([^"\']*(?:download|android|app)[^"\']*)["\']',html,re.I)
+        origin="{0.scheme}://{0.netloc}".format(urllib.parse.urlparse(final))
+        links+= [origin+x for x in ("/download","/app/download","/android","/download/android","/app")]
+        seen=set()
+        for u in links:
+            u=urllib.parse.urljoin(final,u)
+            if u in seen or len(seen)>=8: continue
+            seen.add(u)
+            if any(".apk" in c for c in cands): break
+            try:
+                f2,h2=fetch(u); cands+=extract(h2,f2)
+            except Exception: pass
         for u in dict.fromkeys(cands):
             ok=head_ok(u.replace("\\/","/"))
             if ok: return name,{"package":pkg,"name":name,"url":ok[0],"size":ok[1],"contentType":ok[2],"officialPage":page}
