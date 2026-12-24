@@ -47,10 +47,7 @@ PAGES={
 "建设银行":("com.chinamworld.main","https://www.ccb.com/"),"美团外卖":("com.sankuai.meituan.takeoutnew","https://www.meituan.com/"),
 "蛋仔派对":("com.netease.party","https://party.163.com/"),"金铲铲之战":("com.tencent.jkchess","https://jcc.qq.com/"),
 "中国大学MOOC":("com.netease.edu.ucmooc","https://www.icourse163.org/"),"Canva可画":("cn.canva.editor","https://www.canva.cn/"),
-"WhatsApp":("com.whatsapp","https://www.whatsapp.com/android"),"原神":["https://ys-api.mihoyo.com/event/download_porter/link/ys_cn/official/android_default"],
-"崩坏：星穹铁道":["https://api-takumi.mihoyo.com/event/download_porter/link/hkrpg_cn/official/android_default"],
-"明日方舟":["https://ak.hypergryph.com/downloads/android_lastest"],
-"Firefox2":[],"Spotify":("com.spotify.music","https://www.spotify.com/download/android/"),
+"WhatsApp":("com.whatsapp","https://www.whatsapp.com/android"),"Spotify":("com.spotify.music","https://www.spotify.com/download/android/"),
 "Chrome":("com.android.chrome","https://www.google.com/chrome/"),"YouTube":("com.google.android.youtube","https://www.youtube.com/"),
 "Instagram":("com.instagram.android","https://www.instagram.com/"),"X":("com.twitter.android","https://x.com/"),
 "Gmail":("com.google.android.gm","https://mail.google.com/"),"Google Maps":("com.google.android.apps.maps","https://www.google.com/maps"),
@@ -82,7 +79,11 @@ def head_ok(url):
                 return final,int((r.headers.get("Content-Range") or "/0").split("/")[-1] or 0),r.headers.get_content_type()
     except Exception: pass
     return None
-KNOWN={  # 开发者官方固定下载地址候选，HEAD核实通过才采用，不通过自动丢弃
+KNOWN={
+"原神":["https://ys-api.mihoyo.com/event/download_porter/link/ys_cn/official/android_default"],
+"崩坏：星穹铁道":["https://api-takumi.mihoyo.com/event/download_porter/link/hkrpg_cn/official/android_default"],
+"明日方舟":["https://ak.hypergryph.com/downloads/android_lastest"],
+  # 开发者官方固定下载地址候选，HEAD核实通过才采用，不通过自动丢弃
 "Telegram":["https://telegram.org/dl/android/apk"],
 "WhatsApp":["https://www.whatsapp.com/android/current/WhatsApp.apk"],
 "Firefox":["https://download.mozilla.org/?product=fennec-latest&os=android&lang=zh-CN"],
@@ -93,10 +94,7 @@ KNOWN={  # 开发者官方固定下载地址候选，HEAD核实通过才采用�
 "微信读书":["https://weread-1258476243.file.myqcloud.com/app/weread_android.apk"],
 "全民K歌":["https://dldir1.qq.com/music/clntupate/Karaoke.apk"],
 "Notion":["https://www.notion.so/desktop/android/download"],
-"原神":["https://ys-api.mihoyo.com/event/download_porter/link/ys_cn/official/android_default"],
-"崩坏：星穹铁道":["https://api-takumi.mihoyo.com/event/download_porter/link/hkrpg_cn/official/android_default"],
-"明日方舟":["https://ak.hypergryph.com/downloads/android_lastest"],
-"Firefox2":[],"Spotify":["https://download.spotify.com/android/Spotify.apk"],
+"Spotify":["https://download.spotify.com/android/Spotify.apk"],
 "Chrome":["https://dl.google.com/android/repository/platform-tools-latest-linux.zip"],
 }
 def extract(html,base):
