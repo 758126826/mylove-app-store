@@ -63,6 +63,9 @@ jobs:
         run: |
           python3 scripts/recheck_curated.py
           python3 scripts/check_links.py
+      - name: 真实商店版本快照积累
+        continue-on-error: true
+        run: python3 scripts/snapshot_store_history.py
       - name: 双层合并去重 + RSS
         run: python3 scripts/merge_catalog.py
       - name: 同步评价与点赞
@@ -73,7 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/catalog.json data/catalog-full.json data/reviews.json data/apple.json data/discovery.json data/source-health.json data/recheck.json data/linkcheck.json data/blocklist.json data/shards feed.xml
+          git add data/catalog.json data/catalog-full.json data/reviews.json data/apple.json data/discovery.json data/source-health.json data/recheck.json data/linkcheck.json data/blocklist.json data/store-history.json data/shards feed.xml
           if git diff --cached --quiet; then echo "数据无变化"; else
             git commit -m "data: 每日同步软件目录与评价 $(date -u +%F)"; git push; fi
       - name: 清理中间文件后部署

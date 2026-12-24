@@ -36,6 +36,8 @@ def load(name, default):
 
 
 def merge_key(it):
+    if it.get("discontinued"):
+        return "id:" + it["id"]
     full = (it.get("fullName") or "").lower()
     if full.count(".") >= 2 and "/" not in full:  # 包名 com.example.app
         return "pkg:" + full
@@ -81,7 +83,7 @@ def absorb(dst, src):
         dst["updatedAt"] = src["updatedAt"]
     dst["stars"] = max(dst.get("stars") or 0, src.get("stars") or 0)
     dst["openSource"] = bool(dst.get("openSource") or src.get("openSource"))
-    for k in ("screenshots","antiFeatures","price","ageRating","pinned","features","audience","funding","rating","ratingCount","extReviews","extReviewsAt","fileSize","minOs","securityCheck"):
+    for k in ("screenshots","antiFeatures","price","ageRating","pinned","features","audience","funding","rating","ratingCount","extReviews","extReviewsAt","fileSize","minOs","securityCheck","realApp","chartRank","discontinued"):
         if not dst.get(k) and src.get(k):
             dst[k]=src[k]
     for t in src.get("topics") or []:
@@ -111,10 +113,12 @@ def main():
     else:
         github_items = github.get("items", [])
     blocklist = set(load("blocklist.json", []))
-    curated_raw = (github_items
-                   + load("apple.json", {"items": []}).get("items", [])
+    apple_items = load("apple.json", {"items": []}).get("items", [])
+    apple_curated = [i for i in apple_items if i.get("curatedStore")]
+    apple_full = [i for i in apple_items if i not in apple_curated]
+    curated_raw = (github_items + apple_curated
                    + load("store-seeds.json", {"entries": []}).get("entries", []))
-    full_raw = []
+    full_raw = list(apple_full)
     for name in ("fdroid.json", "flathub.json", "homebrew.json", "scoop.json",
                  "winget.json", "winget-index.json", "discovery.json"):
         full_raw += load(name, {"items": []}).get("items", [])
@@ -187,6 +191,14 @@ def main():
             by_key[key] = it
             by_id[it["id"]] = it
 
+    store_hist = load("store-history.json", {})
+    for it in curated + full:
+        rows = store_hist.get(it["id"])
+        if rows and not it.get("history"):
+            it["history"] = rows
+        elif rows and it.get("history"):
+            seen = {r.get("version") for r in it["history"]}
+            it["history"] = it["history"] + [r for r in rows if r.get("version") not in seen]
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     old_added = {}
     for fn in ("catalog.json", "catalog-full.json"):

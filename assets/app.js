@@ -285,8 +285,11 @@ const catLabel = (c) => (lang === "en" ? c.en : c.zh);
 const platLabel = (p) => (PLAT_LABEL[p] ? (lang === "en" ? PLAT_LABEL[p].en : PLAT_LABEL[p].zh) : p);
 const fmtStars = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : "" + (n || 0));
 const fmtSize = (n) => !n ? "" : n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+const REAL_SOURCES = new Set(["苹果 App Store","华为应用市场","小米应用商店","应用宝","Google Play","三星应用商店","微软商店","豌豆荚","酷安","应用汇","APKPure","Aptoide","Steam","Epic","GOG","itch.io"]);
+const isRealApp = (it) => !!it.realApp || (it.sources || [{source: it.source}]).some((x) => REAL_SOURCES.has(x.source));
 const score = (it) => Math.log10((it.stars || 0) + 10) * 10 +
-  (Date.parse(it.updatedAt) > Date.now() - 180 * 864e5 ? 5 : 0) + (it.tier === "curated" ? 3 : 0);
+  (Date.parse(it.updatedAt) > Date.now() - 180 * 864e5 ? 5 : 0) + (it.tier === "curated" ? 3 : 0) +
+  (isRealApp(it) ? 14 + Math.log10((it.ratingCount || 0) + 10) * 2 : 0);
 const isGame = (it) => (it.category || "").startsWith("game");
 const SYNONYMS = {"代理":["clash","proxy","vpn","sing-box","v2ray"],"科学上网":["clash","proxy","vpn"],
  "翻墙":["clash","proxy"],"剪辑":["video editor","剪映","capcut"],"修图":["photo editor","gimp","醒图"],
@@ -478,6 +481,17 @@ function renderFilters() {
   const more = $("#catMore");
   more.hidden = cats.length <= 11;
   more.textContent = state.catsExpanded ? t().collapseCats : t().expandCats;
+  const sc = $("#sourceChips");
+  if (sc) {
+    const counts = {};
+    base.forEach((i) => (i.sources || [{source: i.source}]).forEach((x) => {
+      if (REAL_SOURCES.has(x.source)) counts[x.source] = (counts[x.source] || 0) + 1; }));
+    sc.innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1])
+      .map(([src, n]) => `<button class="chip ${state.source === src ? "on" : ""}" data-src="${esc(src)}">${esc(src)}<b>${n}</b></button>`).join("");
+    sc.querySelectorAll("[data-src]").forEach((b) => b.onclick = () => {
+      state.source = state.source === b.dataset.src ? "all" : b.dataset.src;
+      state.page = 1; render(); });
+  }
   document.querySelectorAll("[data-plat]").forEach((b) => b.onclick = () => {
     state.platform = b.dataset.plat; state.category = "all"; state.page = 1; render(); });
   document.querySelectorAll("[data-cat]").forEach((b) => b.onclick = () => {
@@ -645,6 +659,16 @@ function render() {
   const isDefault = !state.q.trim() && state.tier === "curated" && state.platform === "all" &&
     state.category === "all" && state.source === "all" && !state.onlyFav;
   $("#featuredWrap").hidden = !isDefault;
+  const hotWrap = $("#hotAppsWrap");
+  if (hotWrap) {
+    hotWrap.hidden = !isDefault;
+    if (isDefault) {
+      const hot = curated.filter((i) => isRealApp(i) && !i.discontinued)
+        .sort((a, b) => (b.ratingCount || 0) - (a.ratingCount || 0) || score(b) - score(a)).slice(0, 12);
+      $("#hotApps").innerHTML = hot.map(card).join("");
+      bindCards($("#hotApps"));
+    }
+  }
   if (isDefault) {
     const top = curated.filter((i) => !i.pinned).sort((a, b) => score(b) - score(a)).slice(0, 12);
     $("#featured").innerHTML = top.map(card).join("");
@@ -824,8 +848,16 @@ function assetRow(a) {
     <a class="dl" href="${esc(a.url)}" target="_blank" rel="noopener" data-dl-url="${esc(a.url)}">${t().download}</a></div>`;
 }
 function versionsHtml(it) {
-  if (it.storeEntry) return `<p class="risk">${t().storeNote}<br>
-    ${it.source === "苹果 App Store" ? t().appleHistory : t().storeHistory}</p>`;
+  if (it.discontinued) return `<p class="risk">【已停运】该商店已停止服务，本站仅作历史归档记录，不提供下载。</p>`;
+  if (it.storeEntry) {
+    const hist = it.history || [];
+    const rows = hist.map((r) => `<div class="rel"><div class="rel-head"><b>${esc(r.version || "")}</b>
+      <time>${esc(r.date || r.snapshotAt || "")}</time>${r.size ? `<span class="tag plat">${fmtSize(r.size)}</span>` : ""}
+      ${r.source ? `<span class="tag plat">${esc(r.source)}</span>` : ""}</div>
+      ${r.notes ? `<p class="change">${esc(cleanText(r.notes))}</p>` : ""}</div>`).join("");
+    return `<p class="risk">${t().storeNote}<br>历史记录自收录日起积累，旧版下载以官方商店为准，不提供历史安装包。</p>` +
+      (rows ? `<h4 style="margin:12px 0 6px;font-size:14px">版本历史（快照积累 ${hist.length} 条）</h4>${rows}` : "");
+  }
   const history = it.history || [];
   if (!history.length) return `<p class="risk">${t().historyNote}</p>`;
   const relHtml = (rel, open) => {
