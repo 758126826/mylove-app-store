@@ -950,7 +950,7 @@ html[data-theme="dark"] .card-actions .btn:active,html[data-theme="dark"] .d-act
              0 5px 0 rgba(0,0,0,.20),
              0 12px 18px rgba(0,0,0,.20)}
 /* 穹顶光影层：上亮下深 + 底部反光 */
-.btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,.avatar.initial::after,.logo::after{
+.btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,.avatar.initial::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;display:block;
   background:
     radial-gradient(115% 80% at 50% -12%,rgba(255,255,255,.55),rgba(255,255,255,.12) 42%,transparent 62%),
@@ -1064,7 +1064,7 @@ html[data-theme="dark"] .cat-ico,html[data-theme="dark"] .avatar.initial,html[da
 .btn-ico::before,.util-ico::before,.col-ico::before,.cat-ico::before,
 .avatar.initial::before,.logo::before,
 .btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,
-.avatar.initial::after,.logo::after{display:none!important;content:none!important}
+.avatar.initial::after{display:none!important;content:none!important}
 .btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.logo,.search-box>svg,
 .top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico,
 .boards .btn-ico,.isr-tiles .btn-ico,.fav .btn-ico{
@@ -2422,3 +2422,146 @@ html[data-theme="dark"] body::before{
     radial-gradient(28% 24% at 34% 66%,rgba(170,145,255,.30),transparent 70%),
     linear-gradient(158deg,#23272f 0%,#171a20 34%,#20242c 56%,#12151a 82%,#1d2129 100%);
   background-size:140px 140px,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%}
+
+/* ===== 按钮/图标跟随卡片熔融流动（Young：按钮没跟随）=====
+   病根：旧按钮层与按钮同尺寸、色斑淡白低对比、位移小，且只覆盖
+   卡片/详情按钮，胶囊/分段/榜单/筛选等没覆盖，看着像没动。
+   修法与卡片同款：双层超大色斑（亮银白+淡金 / 中银灰+玫瑰金+
+   钛蓝紫）反向漂移变形融合，银为主多金属色，彩色底保留；
+   全按钮覆盖。只动 transform，隐藏暂停，减动效停。 */
+.btn,.chip,.seg button,.boards button,.filter-btn,.mini-btn,
+.col-more,.load-more,.cat-more,.review-tabs button,.d-tabs button,
+.icon-btn,.fav{position:relative;overflow:hidden;isolation:isolate}
+.drawer .close{overflow:hidden;isolation:isolate}
+.btn.btn::before,.chip.chip::before,.seg.seg button::before,.boards.boards button::before,
+.filter-btn.filter-btn::before,.mini-btn.mini-btn::before,.col-more.col-more::before,
+.load-more.load-more::before,.cat-more.cat-more::before,.review-tabs.review-tabs button::before,
+.d-tabs.d-tabs button::before,.icon-btn.icon-btn::before,.fav.fav::before,
+.drawer.drawer .close::before,
+.btn.btn::after,.chip.chip::after,.seg.seg button::after,.boards.boards button::after,
+.filter-btn.filter-btn::after,.mini-btn.mini-btn::after,.col-more.col-more::after,
+.load-more.load-more::after,.cat-more.cat-more::after,.review-tabs.review-tabs button::after,
+.d-tabs.d-tabs button::after,.icon-btn.icon-btn::after,.fav.fav::after,
+.drawer.drawer .close::after{
+  content:"";position:absolute;pointer-events:none;z-index:1;
+  opacity:1;mix-blend-mode:normal;inset:-85% -45%;border-radius:50%;will-change:transform}
+.btn.btn::before,.chip.chip::before,.seg.seg button::before,.boards.boards button::before,
+.filter-btn.filter-btn::before,.mini-btn.mini-btn::before,.col-more.col-more::before,
+.load-more.load-more::before,.cat-more.cat-more::before,.review-tabs.review-tabs button::before,
+.d-tabs.d-tabs button::before,.icon-btn.icon-btn::before,.fav.fav::before,
+.drawer.drawer .close::before{
+  background:
+    radial-gradient(38% 46% at 30% 36%,rgba(255,255,255,.62),transparent 70%),
+    radial-gradient(34% 42% at 72% 62%,rgba(243,214,150,.52),transparent 72%),
+    radial-gradient(28% 36% at 56% 20%,rgba(255,240,214,.55),transparent 70%);
+  animation:lm-melt-btn-a 9s ease-in-out infinite alternate}
+.btn.btn::after,.chip.chip::after,.seg.seg button::after,.boards.boards button::after,
+.filter-btn.filter-btn::after,.mini-btn.mini-btn::after,.col-more.col-more::after,
+.load-more.load-more::after,.cat-more.cat-more::after,.review-tabs.review-tabs button::after,
+.d-tabs.d-tabs button::after,.icon-btn.icon-btn::after,.fav.fav::after,
+.drawer.drawer .close::after{
+  background:
+    radial-gradient(40% 48% at 64% 58%,rgba(88,102,122,.42),transparent 72%),
+    radial-gradient(34% 42% at 26% 32%,rgba(244,183,178,.48),transparent 72%),
+    radial-gradient(28% 36% at 82% 24%,rgba(170,160,255,.42),transparent 72%),
+    radial-gradient(24% 30% at 44% 80%,rgba(150,190,255,.40),transparent 72%);
+  animation:lm-melt-btn-b 12s ease-in-out infinite alternate}
+@keyframes lm-melt-btn-a{
+  0%{transform:translate(-13%,-9%) rotate(-5deg) scale(1,1)}
+  45%{transform:translate(11%,12%) rotate(6deg) scale(1.18,.84)}
+  100%{transform:translate(19%,-5%) rotate(-3deg) scale(.92,1.16)}}
+@keyframes lm-melt-btn-b{
+  0%{transform:translate(12%,8%) rotate(5deg) scale(1.06,.94)}
+  50%{transform:translate(-13%,-11%) rotate(-7deg) scale(.88,1.16)}
+  100%{transform:translate(-20%,4%) rotate(4deg) scale(1.16,.88)}}
+.btn.btn>*,.chip.chip>*,.seg.seg button>*,.boards.boards button>*,.filter-btn.filter-btn>*,
+.mini-btn.mini-btn>*,.col-more.col-more>*,.load-more.load-more>*,.cat-more.cat-more>*,
+.review-tabs.review-tabs button>*,.d-tabs.d-tabs button>*,.icon-btn.icon-btn>*,.fav.fav>*,
+.drawer.drawer .close>*{position:relative;z-index:2}
+/* 图标同款：超大双色斑层（::after），镜面弧 ::before 保留 */
+.btn-ico.btn-ico::after,.util-ico.util-ico::after,.col-ico.col-ico::after,.cat-ico.cat-ico::after,
+.avatar.initial::after{
+  content:""!important;display:block!important;position:absolute;
+  inset:-70%;border-radius:50%;pointer-events:none;z-index:2;
+  opacity:1;mix-blend-mode:normal;
+  background:
+    radial-gradient(36% 42% at 30% 34%,rgba(255,255,255,.58),transparent 70%),
+    radial-gradient(34% 40% at 72% 66%,rgba(243,214,150,.50),transparent 72%),
+    radial-gradient(32% 38% at 62% 24%,rgba(88,102,122,.36),transparent 72%),
+    radial-gradient(28% 34% at 24% 76%,rgba(244,183,178,.46),transparent 72%),
+    radial-gradient(24% 30% at 84% 40%,rgba(170,160,255,.40),transparent 72%);
+  animation:lm-melt-ico-b 8s ease-in-out infinite alternate}
+@keyframes lm-melt-ico-b{
+  0%{transform:translate(-16%,-12%) rotate(-9deg) scale(1,1)}
+  50%{transform:translate(13%,14%) rotate(8deg) scale(1.16,.86)}
+  100%{transform:translate(20%,-8%) rotate(-5deg) scale(.9,1.18)}}
+html[data-theme="dark"] .btn.btn::before,html[data-theme="dark"] .chip.chip::before,
+html[data-theme="dark"] .seg.seg button::before,html[data-theme="dark"] .boards.boards button::before{
+  background:
+    radial-gradient(38% 46% at 30% 36%,rgba(230,238,248,.40),transparent 70%),
+    radial-gradient(34% 42% at 72% 62%,rgba(220,180,110,.42),transparent 72%),
+    radial-gradient(28% 36% at 56% 20%,rgba(255,240,214,.34),transparent 70%)}
+html[data-theme="dark"] .btn.btn::after,html[data-theme="dark"] .chip.chip::after,
+html[data-theme="dark"] .seg.seg button::after,html[data-theme="dark"] .boards.boards button::after{
+  background:
+    radial-gradient(40% 48% at 64% 58%,rgba(6,8,12,.46),transparent 72%),
+    radial-gradient(34% 42% at 26% 32%,rgba(230,150,145,.40),transparent 72%),
+    radial-gradient(28% 36% at 82% 24%,rgba(150,140,255,.40),transparent 72%)}
+html.page-hidden .btn.btn::before,html.page-hidden .btn.btn::after,
+html.page-hidden .chip.chip::before,html.page-hidden .chip.chip::after,
+html.page-hidden .btn-ico.btn-ico::after,html.page-hidden .util-ico.util-ico::after,
+html.page-hidden .col-ico.col-ico::after,html.page-hidden .cat-ico.cat-ico::after{
+  animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .btn.btn::before,.btn.btn::after,.chip.chip::before,.chip.chip::after,
+  .seg.seg button::before,.seg.seg button::after,.boards.boards button::before,
+  .boards.boards button::after,.filter-btn.filter-btn::before,.filter-btn.filter-btn::after,
+  .mini-btn.mini-btn::before,.mini-btn.mini-btn::after,.col-more.col-more::before,.col-more.col-more::after,
+  .load-more.load-more::before,.load-more.load-more::after,.cat-more.cat-more::before,.cat-more.cat-more::after,
+  .icon-btn.icon-btn::before,.icon-btn.icon-btn::after,.fav.fav::before,.fav.fav::after,
+  .btn-ico.btn-ico::after,.util-ico.util-ico::after,.col-ico.col-ico::after,.cat-ico.cat-ico::after,
+  .avatar.initial::after{animation:none}}
+
+/* 卡片功能特点 + 详情使用方法（Young：卡片没介绍说明和使用方法） */
+.card-feat{font-size:12.5px;line-height:1.55;color:#43536a;margin:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-feat b{color:#a4133c}
+html[data-theme="dark"] .card-feat{color:#c3cede}
+html[data-theme="dark"] .card-feat b{color:#f9a8c9}
+.usage{border:1px solid rgba(100,113,130,.45);border-radius:16px;
+  padding:12px 14px;margin:10px 0;
+  background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(219,225,234,.55) 55%,rgba(243,214,150,.28));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 8px rgba(90,100,115,.14)}
+.usage h4{margin:0 0 7px;font-size:14.5px}
+.usage ol{margin:0;padding-left:20px;font-size:13.5px;line-height:1.65}
+.usage p{margin:7px 0 0;font-size:13.5px;line-height:1.6}
+.usage-note{color:#5b6a7e;font-size:12.5px!important}
+html[data-theme="dark"] .usage{
+  background:linear-gradient(160deg,rgba(86,94,106,.55),rgba(43,48,56,.6) 55%,rgba(120,95,55,.30));
+  border-color:rgba(210,218,228,.28)}
+html[data-theme="dark"] .usage-note{color:#aebacd}
+
+/* ===== 性能：离屏停动画 + 跳过离屏渲染，效果不减（Young：卡顿）=====
+   病根：每张卡 2 层熔融 + 每按键 2 层 + 每图标 1 层全在动，
+   首页几百层动画同时合成；滚动还每帧改根变量全站重绘（JS 已去掉）。 */
+.card,.own-card{content-visibility:auto;contain-intrinsic-size:auto 250px}
+.collection,.cat-tile,.util-tile{content-visibility:auto;contain-intrinsic-size:auto 96px}
+.review,.rel,.ext-review{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.anim-off::before,.anim-off::after,
+.anim-off .btn.btn::before,.anim-off .btn.btn::after,
+.anim-off .chip.chip::before,.anim-off .chip.chip::after,
+.anim-off .btn-ico.btn-ico::after,.anim-off .util-ico.util-ico::after,
+.anim-off .col-ico.col-ico::after,.anim-off .cat-ico.cat-ico::after,
+.anim-off .avatar.initial::after{
+  animation-play-state:paused!important}
+/* will-change 全去掉：几百层常驻 GPU 层吃显存反而卡，动画本身走合成 */
+.card::before,.card::after,.collection::before,.collection::after,
+.cat-tile::before,.cat-tile::after,.util-tile::before,.util-tile::after,
+.btn.btn::before,.btn.btn::after,.chip.chip::before,.chip.chip::after,
+.btn-ico.btn-ico::after,.util-ico.util-ico::after,
+.col-ico.col-ico::after,.cat-ico.cat-ico::after{will-change:auto}
+/* 卡阴影收一点模糊半径，滚动重绘便宜，观感基本不变 */
+.card,.own-card,.collection,.cat-tile,.util-tile{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -8px 12px -8px rgba(120,130,145,.35),
+    0 2px 5px rgba(90,100,115,.12),0 10px 20px -10px rgba(90,100,115,.28)}

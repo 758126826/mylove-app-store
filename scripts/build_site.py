@@ -124,6 +124,82 @@ def score(it, now):
     return s + 3  # 精选层
 
 
+def feat_line(it):
+    """功能特点：真实功能列表优先，其次从中文介绍后半句提炼，不编造。"""
+    feats = list(it.get("features") or [])[:3]
+    if not feats and it.get("zh"):
+        parts = [x.strip() for x in re.split(r"[，,；;]", it["zh"].rstrip("。")) if x.strip()]
+        if len(parts) > 1:
+            feats = [x for x in parts[1:4] if len(x) <= 24]
+    if not feats and it.get("audience"):
+        feats = ["适合：" + it["audience"]]
+    return feats
+
+
+def usage_html(it):
+    """使用方法：按类型/平台/来源的真实通用安装流程；专属操作只用已有
+    功能/适合人群资料，没有如实标注并给官方说明入口，不编造。"""
+    plats = it.get("platforms") or []
+    d = direct_for(it)
+    steps = []
+    if it.get("discontinued"):
+        steps.append("该商店已停运，本站仅作历史归档，不提供下载，也没有使用方法。")
+    elif it.get("type") == "module":
+        steps.append("点下载键下模块压缩包（不要解压）。")
+        mgr = " / ".join(it.get("managers") or []) or "Magisk / KernelSU / APatch"
+        steps.append(f"打开{mgr}管理器，进「模块」页选「从本地安装」选这个压缩包。")
+        steps.append("刷入后重启手机，再按模块自己的说明开启功能；刷前先备份，确认与机型和系统版本兼容。")
+    elif str(it.get("category") or "").startswith("kernel-"):
+        steps.append("只适用于本板块标注的机型，型号不对千万别刷，会变砖。")
+        steps.append("先备份原厂 boot 和 init_boot，再按仓库发布页的说明刷入；具体步骤以仓库说明为准。")
+    elif it.get("type") == "jailbreak":
+        steps.append("先核对支持的 iOS 版本和设备，不在范围内不要试。")
+        steps.append("从官方来源下载工具，按官方说明操作；先完整备份，越狱有变砖、丢数据和失去保修的风险。")
+    elif it.get("type") == "vscode-extension":
+        steps.append("在 VS Code 左侧扩展市场搜索这个名字点安装；或下载 .vsix 文件后在扩展页选「从 VSIX 安装」。")
+    elif it.get("type") == "obsidian-plugin":
+        steps.append("在 Obsidian 设置的「第三方插件」里浏览社区插件，搜索这个名字安装并启用。")
+    elif "ios" in plats and "android" not in plats:
+        steps.append("点下载键跳到苹果官方商店获取（iOS 系统限制，不能直接下安装包）。")
+        steps.append("装好打开，按应用内提示登录或开始使用。")
+    elif it.get("storeEntry"):
+        if d:
+            steps.append(f"点「直接下载」下安装包（来源：{d.get('source') or '直接下载'}"
+                         + ("，第三方直链，安装前核对签名" if d.get("sourceType") == "thirdparty" else "") + "）。")
+        else:
+            steps.append("去官方商店安装（该应用官网未公开直链，核实不到就不给假链接）。")
+        steps.append("下载完点安装包安装；系统拦「未知来源」时，只给浏览器或文件管理器开这一次安装权限。")
+        steps.append("装好打开，按应用内提示登录或开始使用。")
+    elif "android" in plats:
+        steps.append("下安卓安装包（.apk）安装，商店内详情「版本」页有全部文件可选。")
+        steps.append("下载完点安装包安装；系统拦「未知来源」时，只给浏览器或文件管理器开这一次安装权限。")
+        steps.append("装好打开，按应用内提示开始使用。")
+    elif it.get("install"):
+        steps.append("可以用安装命令一键安装（见商店内详情「安装方式」），也可以下对应系统的安装包手动装。")
+        steps.append("装好后从开始菜单/启动台打开使用；命令行工具在终端里敲命令运行，命令见官方说明。")
+    else:
+        steps.append("按你的系统选对应安装包下载（商店内详情「版本」页有按平台分组的全部文件）。")
+        steps.append("安装包双击安装，压缩包解压后运行里面的程序；装好打开即可使用。")
+    feats = list(it.get("features") or [])
+    use = ""
+    if feats:
+        use = "主要功能：" + "；".join(feats) + "。"
+    if it.get("audience"):
+        use += f"适合：{it['audience']}。"
+    official = it.get("homepage") or it.get("repoUrl")
+    if not feats and not it.get("audience"):
+        note = ("该软件暂无详细操作说明（来源未提供，不编造），功能见上方介绍"
+                + (f'，详细教程见<a href="{esc(official)}" target="_blank" rel="noopener">官方说明</a>' if official else "")
+                + "。")
+    else:
+        note = (f'安装步骤为该平台通用流程，软件专属操作以<a href="{esc(official)}" target="_blank" rel="noopener">官方说明</a>为准。'
+                if official else "")
+    lis = "".join(f"<li>{esc(x)}</li>" for x in steps)
+    return (f'<div class="usage"><h4>使用方法</h4><ol>{lis}</ol>'
+            + (f"<p>{esc(use)}</p>" if use else "")
+            + (f'<p class="usage-note">{note}</p>' if note else "") + "</div>")
+
+
 def card_html(it, cats):
     cat = cats.get(it.get("category"), {})
     badges = []
@@ -151,6 +227,7 @@ def card_html(it, cats):
       <p class="author">{esc(it.get("author"))}</p></div>
     </div>
     <p class="desc">{esc(it.get("zh") or it.get("en"))}</p>
+    {("<p class=\"card-feat\"><b>功能特点：</b>" + esc(" · ".join(feat_line(it))) + "</p>") if feat_line(it) else ""}
     {rate}
     <div class="badges">{''.join(badges)}</div>
     <div class="meta">{meta}</div>
@@ -265,6 +342,7 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 <h1>{esc(name)}</h1>
 <p class="author">{esc(it.get("author"))} · {esc(" / ".join(it.get("platforms") or []))}</p>
 <p class="d-purpose">{esc(desc)}</p>
+{usage_html(it)}
 {f'<p class="rate-line">{rating_line}</p>' if rating_line else '<p class="rate-line">☆ 暂无评价</p>'}
 <p>版本 {esc(it.get("version") or it.get("versionNote") or "以来源为准")} · 更新 {esc(it.get("updatedAt") or "—")} · 来源 {esc(it.get("source"))}{" · 价格 " + esc(it["price"]) if it.get("price") else ""}{" · 开源" if it.get("openSource") else ""}</p>
 {f'<div class="shots">{shots}</div>' if shots else ""}

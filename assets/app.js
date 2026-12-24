@@ -588,6 +588,7 @@ function card(it) {
       <button class="fav ${favs.has(it.id) ? "on" : ""}" data-fav="${esc(it.id)}" aria-label="${t().fav}">${btnIco("heart", favs.has(it.id) ? "pink" : "slate")}</button>
     </div>
     <p class="desc">${esc(descOf(it))}</p>
+    ${cardFeatHtml(it)}
     ${rateLine(it)}
     <div class="badges">${badges.slice(0, 5).join("")}
       ${lang === "zh" && !it.zh && it.en ? `<span class="tag plat">${t().origTag}</span>` : ""}</div>
@@ -848,6 +849,71 @@ function featuresOf(it) {
   if (it.openSource) feats.push("开源软件，可查看源码");
   return feats.slice(0, 5);
 }
+function cardFeatHtml(it) {
+  // 卡片功能特点：优先真实功能列表，其次从中文介绍后半句提炼，不编造
+  let feats = (it.features || []).slice(0, 3);
+  if (!feats.length && lang === "zh" && it.zh) {
+    const parts = it.zh.replace(/。$/, "").split(/[，,；;]/).map((x) => x.trim()).filter(Boolean);
+    if (parts.length > 1) feats = parts.slice(1, 4).filter((x) => x.length <= 24);
+  }
+  if (!feats.length && it.audience) feats = ["适合：" + it.audience];
+  if (!feats.length) return "";
+  return `<p class="card-feat"><b>${lang === "en" ? "Features" : "功能特点"}：</b>${esc(feats.join(" · "))}</p>`;
+}
+function usageHtml(it) {
+  // 使用方法：安装步骤按类型/平台/来源的真实通用流程；软件专属操作
+  // 只用已有功能/适合人群资料，没有就如实标注并给官方说明入口，不编造。
+  const plats = it.platforms || [];
+  const d = directFor(it);
+  const steps = [];
+  if (it.discontinued) {
+    steps.push("该商店已停运，本站仅作历史归档，不提供下载，也没有使用方法。");
+  } else if (it.type === "module") {
+    steps.push("点下方下载键下模块压缩包（不要解压）。");
+    steps.push(`打开${it.managers && it.managers.length ? it.managers.join(" / ") : "Magisk / KernelSU / APatch"}管理器，进「模块」页选「从本地安装」选这个压缩包。`);
+    steps.push("刷入后重启手机，再按模块自己的说明开启功能；刷前先备份，确认与机型和系统版本兼容。");
+  } else if ((it.category || "").startsWith("kernel-")) {
+    steps.push("只适用于本板块标注的机型，型号不对千万别刷，会变砖。");
+    steps.push("先备份原厂 boot 和 init_boot，再按仓库发布页的说明刷入；具体步骤以仓库说明为准。");
+  } else if (it.type === "jailbreak") {
+    steps.push("先核对支持的 iOS 版本和设备（见下方兼容说明），不在范围内不要试。");
+    steps.push("从官方来源下载工具，按官方说明操作；先完整备份，越狱有变砖、丢数据和失去保修的风险。");
+  } else if (it.type === "vscode-extension") {
+    steps.push("在 VS Code 左侧扩展市场搜索这个名字点安装；或下载 .vsix 文件后在扩展页选「从 VSIX 安装」。");
+  } else if (it.type === "obsidian-plugin") {
+    steps.push("在 Obsidian 设置的「第三方插件」里浏览社区插件，搜索这个名字安装并启用。");
+  } else if (plats.includes("ios") && !plats.includes("android")) {
+    steps.push("点下方「App Store下载」跳到苹果官方商店获取（iOS 系统限制，不能直接下安装包）。");
+    steps.push("装好打开，按应用内提示登录或开始使用。");
+  } else if (it.storeEntry) {
+    if (d) steps.push(`点下方「直接下载」下安装包（来源：${d.source || "直接下载"}${d.sourceType === "thirdparty" ? "，第三方直链，安装前核对签名" : ""}）。`);
+    else steps.push("点下方按钮去官方商店安装（该应用官网未公开直链，核实不到就不给假链接）。");
+    steps.push("下载完点安装包安装；系统拦「未知来源」时，只给浏览器或文件管理器开这一次安装权限。");
+    steps.push("装好打开，按应用内提示登录或开始使用。");
+  } else if (plats.includes("android")) {
+    steps.push("点下方下载键下安卓安装包（.apk），详情「版本」页有全部文件可选。");
+    steps.push("下载完点安装包安装；系统拦「未知来源」时，只给浏览器或文件管理器开这一次安装权限。");
+    steps.push("装好打开，按应用内提示开始使用。");
+  } else if (installCmds(it)) {
+    steps.push("可以用下方「安装方式」里的命令一键安装，也可以点下载键下对应系统的安装包手动装。");
+    steps.push("装好后从开始菜单/启动台打开使用；命令行工具在终端里敲命令运行，命令见官方说明。");
+  } else {
+    steps.push("点下方下载键，按你的系统选对应安装包（详情「版本」页有按平台分组的全部文件）。");
+    steps.push("安装包双击安装，压缩包解压后运行里面的程序；装好打开即可使用。");
+  }
+  const feats = (it.features && it.features.length) ? it.features : null;
+  const useLine = feats
+    ? `主要功能：${feats.join("；")}。${it.audience ? "适合：" + it.audience + "。" : ""}`
+    : (it.audience ? `适合：${it.audience}。` : "");
+  const official = it.homepage || it.repoUrl;
+  const noDetail = !feats && !it.audience;
+  return `<div class="usage"><h4>使用方法</h4>
+    <ol>${steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+    ${useLine ? `<p>${esc(useLine)}</p>` : ""}
+    ${noDetail ? `<p class="usage-note">该软件暂无详细操作说明（来源未提供，不编造），功能见上方介绍${official ? `，详细教程见<a href="${esc(official)}" target="_blank" rel="noopener">官方说明</a>` : ""}。</p>`
+      : official ? `<p class="usage-note">安装步骤为该平台通用流程，软件专属操作以<a href="${esc(official)}" target="_blank" rel="noopener">官方说明</a>为准。</p>` : ""}
+  </div>`;
+}
 function changeSummary(rel) {
   const text = cleanText(rel.notes);
   if (!text) return "";
@@ -1004,6 +1070,7 @@ async function openDetail(id) {
       </div></div>
     </div>
     <p class="d-purpose">${esc(descOf(it))}</p>
+    ${usageHtml(it)}
     ${(()=>{const alt=ALTERNATIVES.find(([,x])=>it.name.toLowerCase().includes(x.toLowerCase()));
       return alt?`<p class="alt-note">开源替代：可替代 ${esc(alt[0])}（人工核实对照）</p>`:"";})()}
     <div class="kv-line">${kv.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join("")}</div>
@@ -1770,16 +1837,19 @@ Promise.all([
       featured.classList.toggle("sheen-off", !e.isIntersecting);
     }, { rootMargin: "80px" }).observe(featured);
   }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    if (document.hidden) return;
-    const shift = (window.scrollY % 1400) / 1400 * 70;
-    root.style.setProperty("--sheen-shift", shift.toFixed(1) + "%");
-  };
-  addEventListener("scroll", () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
+  // 离屏暂停熔融动画：只有视口附近的卡片/按键/图标在动，其余全停，
+  // 动画层从几百降到几十，效果不减。滚动不再写根变量（旧扫光视差已废，
+  // 每帧改变量会让全站卡片重绘，是卡顿源之一）。
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.target.classList.toggle("anim-off", !e.isIntersecting);
+    }, { rootMargin: "240px 0px" });
+    const watch = () => document.querySelectorAll(
+      ".card:not([data-anim-w]),.collection:not([data-anim-w])," +
+      ".cat-tile:not([data-anim-w]),.util-tile:not([data-anim-w])")
+      .forEach((el) => { el.dataset.animW = "1"; el.classList.add("anim-off"); io.observe(el); });
+    watch();
+    new MutationObserver(() => watch()).observe(document.body,
+      { childList: true, subtree: true });
+  }
 })();
