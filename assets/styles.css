@@ -934,3 +934,126 @@ html[data-theme="dark"] .card-actions .btn:active,html[data-theme="dark"] .d-act
              inset 0 -1.5px 0 rgba(0,0,0,.4),
              0 1px 0 rgba(0,0,0,.55),
              0 3px 6px rgba(0,0,0,.4)}
+
+/* ===== 头像式凸面玻璃图标（Young 定）：像 My Love 头像那样真实 =====
+   头像质感：凸面穹顶(中心亮/边缘深)、右上镜面弧光、底部反光、柔和投影、图形浮雕。
+   图标放大：工具/专题/分类 40->54，顶栏 40->46，卡片小图标 23->27，图形占比 ~59%。
+   保留键帽按下下沉、无黑边。穹顶/弧光用伪元素叠在饱和渐变之上。 */
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.logo,.search-box>svg,
+.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico,
+.boards .btn-ico,.isr-tiles .btn-ico,.fav .btn-ico{
+  position:relative;overflow:hidden;border:none;isolation:isolate;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.75),
+             inset 0 -6px 8px rgba(0,0,0,.28),
+             inset 3px 0 6px rgba(255,255,255,.18),
+             inset -4px 0 7px rgba(0,0,0,.16),
+             0 5px 0 rgba(0,0,0,.20),
+             0 12px 18px rgba(0,0,0,.20)}
+/* 穹顶光影层：上亮下深 + 底部反光 */
+.btn-ico::after,.util-ico::after,.col-ico::after,.cat-ico::after,.avatar.initial::after,.logo::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;display:block;
+  background:
+    radial-gradient(115% 80% at 50% -12%,rgba(255,255,255,.55),rgba(255,255,255,.12) 42%,transparent 62%),
+    radial-gradient(90% 55% at 50% 118%,rgba(255,255,255,.38),transparent 60%),
+    linear-gradient(180deg,transparent 55%,rgba(0,0,0,.16) 100%)}
+/* 右上镜面弧光带（头像同款） */
+.btn-ico::before,.util-ico::before,.col-ico::before,.cat-ico::before,.avatar.initial::before,.logo::before{
+  content:"";position:absolute;z-index:3;pointer-events:none;
+  width:58%;height:26%;right:4%;top:3%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.35) 55%,transparent 72%);
+  transform:rotate(-24deg);filter:blur(.4px)}
+/* 图形白色浮雕：投影浮起 */
+.btn-ico svg,.util-ico svg,.col-ico svg,.cat-ico svg,.avatar.initial svg{
+  position:relative;z-index:1;
+  filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.35)) drop-shadow(0 -1px 0 rgba(255,255,255,.35))}
+/* 放大尺寸 */
+.util-ico,.cat-ico,.col-ico{width:54px;height:54px;min-width:54px;border-radius:18px}
+.util-ico svg,.cat-ico svg,.col-ico svg{width:32px;height:32px}
+.top-actions .icon-btn{width:46px;height:46px;min-width:46px}
+.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico{
+  width:46px;height:46px;min-width:46px;border-radius:16px}
+.top-actions .icon-btn .btn-ico svg,#themeBtn .btn-ico svg,.drawer .close .btn-ico svg{width:27px;height:27px}
+.top-actions .seg{height:46px;border-radius:16px}
+.top-actions .seg button{min-height:42px}
+.btn-ico{width:27px;height:27px;min-width:27px;border-radius:9px}
+.btn-ico svg{width:17px;height:17px}
+.boards .btn-ico,.isr-tiles .btn-ico{width:36px;height:36px;min-width:36px;border-radius:12px}
+.boards .btn-ico svg,.isr-tiles .btn-ico svg{width:22px;height:22px}
+.fav .btn-ico{width:38px;height:38px;min-width:38px;border-radius:13px}
+.fav .btn-ico svg{width:22px;height:22px}
+.search-box>svg{width:20px;height:20px;padding:8px;border-radius:12px}
+.avatar{width:56px;height:56px;border-radius:18px}
+.avatar.initial svg{width:33px;height:33px}
+.d-head .avatar{width:72px;height:72px;border-radius:22px}
+.logo{border-radius:16px}
+/* 布局随放大调整 */
+.util-tile{min-height:92px;padding:13px 2px 11px;gap:7px;border-radius:20px}
+.collection{min-height:88px;padding:13px;gap:12px;border-radius:22px}
+.cat-tile{min-height:112px;padding-top:14px;border-radius:22px}
+.utility-row{gap:8px;padding-bottom:12px}
+.collections{gap:11px;padding-bottom:12px}
+.cat-grid{gap:11px;padding-bottom:12px}
+@media(max-width:640px){
+  .util-ico,.cat-ico,.col-ico{width:52px;height:52px;min-width:52px;border-radius:17px}
+  .util-ico svg,.cat-ico svg,.col-ico svg{width:31px;height:31px}
+  .top-actions .icon-btn,.top-actions .icon-btn .btn-ico{width:44px;height:44px;min-width:44px}
+  .top-actions .icon-btn .btn-ico svg{width:26px;height:26px}
+  .collection{min-height:86px;padding:11px;gap:10px}
+  .cat-tile{min-height:108px}
+  .util-tile{min-height:90px}
+  .util-lab{font-size:11.5px}
+}
+/* 按下下沉保留（玻璃键帽） */
+button:active .btn-ico,button:active .util-ico,button:active .col-ico,
+button:active .cat-ico,.top-actions .icon-btn:active .btn-ico,
+.drawer .close:active .btn-ico,.fav:active .btn-ico{
+  transform:translateY(3.5px);filter:brightness(.95);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.5),
+             inset 0 -3px 5px rgba(0,0,0,.30),
+             0 1px 0 rgba(0,0,0,.20),
+             0 4px 8px rgba(0,0,0,.18)}
+.util-tile:active .util-ico,.collection:active .col-ico,.cat-tile:active .cat-ico{transform:none}
+/* 深色：穹顶保留，投影更沉 */
+html[data-theme="dark"] .btn-ico,html[data-theme="dark"] .util-ico,html[data-theme="dark"] .col-ico,
+html[data-theme="dark"] .cat-ico,html[data-theme="dark"] .avatar.initial,html[data-theme="dark"] .logo{
+  border:none;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.55),
+             inset 0 -6px 8px rgba(0,0,0,.45),
+             inset -4px 0 7px rgba(0,0,0,.25),
+             0 5px 0 rgba(0,0,0,.55),
+             0 12px 18px rgba(0,0,0,.5)}
+
+/* 玻璃键帽精修：薄镜面弧光(头像同款)+倒角内环+边缘暗角+接触阴影 */
+.btn-ico::before,.util-ico::before,.col-ico::before,.cat-ico::before,.avatar.initial::before,.logo::before{
+  width:72%;height:52%;right:-14%;top:-24%;border-radius:50%;
+  background:radial-gradient(closest-side,transparent 62%,rgba(255,255,255,.28) 74%,rgba(255,255,255,.95) 86%,rgba(255,255,255,.55) 93%,transparent 100%);
+  transform:rotate(-18deg);filter:blur(.3px)}
+.btn-ico,.util-ico,.col-ico,.cat-ico,.avatar.initial,.logo,.search-box>svg,
+.top-actions .icon-btn .btn-ico,#themeBtn .btn-ico,.drawer .close .btn-ico,
+.boards .btn-ico,.isr-tiles .btn-ico,.fav .btn-ico{
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.8),
+             inset 0 0 0 1px rgba(255,255,255,.28),
+             inset 0 -7px 9px rgba(0,0,0,.30),
+             inset 4px 0 8px rgba(255,255,255,.16),
+             inset -5px 0 9px rgba(0,0,0,.20),
+             inset 0 0 14px rgba(0,0,0,.14),
+             0 5px 0 rgba(0,0,0,.20),
+             0 7px 10px rgba(0,0,0,.16),
+             0 14px 20px rgba(0,0,0,.14)}
+.btn-ico svg,.util-ico svg,.col-ico svg,.cat-ico svg,.avatar.initial svg{
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.38)) drop-shadow(0 -1px 0 rgba(255,255,255,.4))}
+/* 专题标题不截断 */
+.collection b{white-space:normal;overflow:visible;text-overflow:clip}
+.collection small{white-space:normal}
+@media(max-width:640px){.collection b{font-size:14px}.col-count{padding:2px 7px}}
+/* 弧光收敛到右上角边缘（头像式），专题文字防折行 */
+.btn-ico::before,.util-ico::before,.col-ico::before,.cat-ico::before,.avatar.initial::before,.logo::before{
+  width:64%;height:46%;right:-22%;top:-30%;
+  background:radial-gradient(closest-side,transparent 74%,rgba(255,255,255,.18) 83%,rgba(255,255,255,.75) 90%,rgba(255,255,255,.30) 96%,transparent 100%)}
+@media(max-width:640px){
+  .col-ico{width:48px;height:48px;min-width:48px;border-radius:16px}
+  .col-ico svg{width:29px;height:29px}
+  .collection{gap:9px;padding:11px 10px}
+  .collection b{font-size:13.5px}
+  .collection small{font-size:11px}
+}
