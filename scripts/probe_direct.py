@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""批量核实热门安卓应用的开发者官网 APK 直链（只在 GitHub Actions 服务器跑）。
-抓官网页提取 .apk 链接，HEAD 核实可下载，写 data/direct-links.json。
-核实不到的不编造，记入 failed，前端保留官方商店链接并标注。"""
-import concurrent.futures as cf, datetime, json, re, ssl, urllib.parse, urllib.request
+"""批量核实热门安卓应用的 APK 直接下载链接（只在 GitHub Actions 服务器跑，Young 零点击）。
+顺序：开发者官网直链优先；官网未公开的，从第三方商店公开下载页提取直链
+（应用宝/小米应用商店/豌豆荚/应用汇/APKPure/Aptoide/Uptodown/APKCombo/360手机助手）。
+每条候选都用 HTTP Range 远程解析 APK 内的 AndroidManifest.xml，
+包名与条目完全一致才收，标注来源（官网直链 / 第三方直链·来源名），不冒充官网、不托管文件。
+核实不到的不编造，记入 failed 并写明原因，前端保留官方商店链接。每日复核，失效自动降回。"""
+import concurrent.futures as cf, datetime, json, re, ssl, struct, sys, urllib.parse, urllib.request, zlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from apk_info import parse_manifest
 # 应用名 -> (包名, 开发者官网/官方下载页)
 PAGES={
 "微信":("com.tencent.mm","https://weixin.qq.com/"),"QQ":("com.tencent.mobileqq","https://im.qq.com/index/"),
@@ -56,16 +61,26 @@ PAGES={
 "Microsoft Excel":("com.microsoft.office.excel","https://www.microsoft.com/zh-cn/microsoft-365/excel"),
 "手机淘宝特价版":("com.taobao.litetao","https://www.taobao.com/"),
 }
-UA={"User-Agent":"Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36","Accept-Language":"zh-CN"}
+UA={"User-Agent":"Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36","Accept-Language":"zh-CN,zh;q=0.9,en;q=0.8"}
 ctx=ssl.create_default_context()
-def fetch(url):
-    req=urllib.request.Request(url,headers=UA)
-    with urllib.request.urlopen(req,timeout=20,context=ctx) as r:
-        return r.geturl(),r.read(3000000).decode("utf-8","ignore")
+def fetch(url,timeout=15,referer=None):
+    h=dict(UA)
+    if referer: h["Referer"]=referer
+    req=urllib.request.Request(url,headers=h)
+    with urllib.request.urlopen(req,timeout=timeout,context=ctx) as r:
+        return r.geturl(),r.read(4000000).decode("utf-8","ignore")
+def range_get(url,start,end,timeout=20,referer=None):
+    """Range 取字节；服务器忽略 Range 返回 200 全文时只读需要的量并标记。返回 (final,status,headers,data)"""
+    h={**UA,"Range":f"bytes={start}-{end}"}
+    if referer: h["Referer"]=referer
+    req=urllib.request.Request(url,headers=h)
+    with urllib.request.urlopen(req,timeout=timeout,context=ctx) as r:
+        want=(end-start+1) if isinstance(start,int) and isinstance(end,int) else 70000
+        return r.geturl(),r.status,r.headers,r.read(max(want,0)+1024)
 def head_ok(url):
     try:
         req=urllib.request.Request(url,headers=UA,method="HEAD")
-        with urllib.request.urlopen(req,timeout=20,context=ctx) as r:
+        with urllib.request.urlopen(req,timeout=15,context=ctx) as r:
             size=int(r.headers.get("Content-Length") or 0); ct=r.headers.get_content_type()
             final=r.geturl()
             if r.status==200 and (size>1000000 or "apk" in ct or "octet" in ct) and (".apk" in final.lower() or "apk" in ct):
@@ -73,12 +88,90 @@ def head_ok(url):
     except Exception: pass
     try:  # HEAD被拒/无长度时用Range取首KB验ZIP/APK头
         req=urllib.request.Request(url,headers={**UA,"Range":"bytes=0-1023"})
-        with urllib.request.urlopen(req,timeout=20,context=ctx) as r:
+        with urllib.request.urlopen(req,timeout=15,context=ctx) as r:
             data=r.read(1024); final=r.geturl()
             if r.status in (200,206) and data[:2]==b"PK" and (".apk" in final.lower() or "apk" in r.headers.get_content_type()):
                 return final,int((r.headers.get("Content-Range") or "/0").split("/")[-1] or 0),r.headers.get_content_type()
     except Exception: pass
     return None
+def verify_apk(url,pkg,referer=None):
+    """Range 远程解析 APK 中央目录+AndroidManifest，包名一致才通过。
+    返回 (dict, None) 或 (None, 失败原因)。不下载整包、不托管文件。"""
+    # 后缀 Range：取文件尾 64KB+ 定位 EOCD
+    try:
+        h={**UA,"Range":"bytes=-65557"}
+        if referer: h["Referer"]=referer
+        req=urllib.request.Request(url,headers=h)
+        with urllib.request.urlopen(req,timeout=25,context=ctx) as r:
+            final,status,headers=r.geturl(),r.status,r.headers
+            tail=r.read(70000)
+    except Exception as e:
+        return None,f"直链请求失败:{type(e).__name__}"
+    if status!=206:
+        return None,f"服务器不支持Range核包(HTTP {status})"
+    cr=headers.get("Content-Range") or ""
+    m=re.match(r"bytes (\d+)-(\d+)/(\d+)",cr)
+    if not m: return None,"无Content-Range"
+    tail_start,total=int(m.group(1)),int(m.group(3))
+    if total<1000000: return None,f"文件过小({total}B)非完整APK"
+    eocd=tail.rfind(b"PK\x05\x06")
+    if eocd<0 or eocd+22>len(tail): return None,"非ZIP/APK(无中央目录)"
+    cd_size,cd_off=struct.unpack_from("<II",tail,eocd+12)
+    if cd_off==0xFFFFFFFF or cd_size==0xFFFFFFFF:  # ZIP64
+        loc=tail.rfind(b"PK\x06\x07",0,eocd)
+        if loc<0: return None,"ZIP64定位失败"
+        z64_off=struct.unpack_from("<Q",tail,loc+8)[0]
+        if z64_off<tail_start:
+            try:
+                _,s2,_,z64=range_get(url,z64_off,z64_off+55,referer=referer)
+                if s2!=206: return None,"ZIP64读取失败"
+            except Exception: return None,"ZIP64读取失败"
+        else:
+            z64=tail[z64_off-tail_start:]
+        if z64[:4]!=b"PK\x06\x06": return None,"ZIP64记录无效"
+        cd_size,cd_off=struct.unpack_from("<QQ",z64,40)
+    if cd_size>16*1024*1024: return None,"中央目录过大"
+    if cd_off>=tail_start:
+        cd=tail[cd_off-tail_start:cd_off-tail_start+cd_size]
+    else:
+        try:
+            _,s2,_,cd=range_get(url,cd_off,cd_off+cd_size-1,referer=referer)
+            if s2!=206: return None,"中央目录读取失败"
+        except Exception as e:
+            return None,f"中央目录读取失败:{type(e).__name__}"
+    manifest=None; inner_apks=0; p=0
+    while p+46<=len(cd) and cd[p:p+4]==b"PK\x01\x02":
+        method=struct.unpack_from("<H",cd,p+10)[0]
+        comp=struct.unpack_from("<I",cd,p+20)[0]
+        nlen,elen,clen=struct.unpack_from("<HHH",cd,p+28)
+        lho=struct.unpack_from("<I",cd,p+42)[0]
+        name=cd[p+46:p+46+nlen].decode("utf-8","ignore")
+        if name=="AndroidManifest.xml": manifest=(method,comp,lho)
+        elif name.lower().endswith(".apk"): inner_apks+=1
+        p+=46+nlen+elen+clen
+    if not manifest:
+        if inner_apks: return None,"XAPK分包(点开不能直接安装)"
+        return None,"无AndroidManifest(非APK)"
+    method,comp,lho=manifest
+    if comp>8*1024*1024: return None,"Manifest异常过大"
+    try:
+        _,s2,_,raw=range_get(url,lho,lho+30+4096+comp,referer=referer)
+        if s2!=206 or raw[:4]!=b"PK\x03\x04": return None,"Manifest读取失败"
+    except Exception as e:
+        return None,f"Manifest读取失败:{type(e).__name__}"
+    nlen,elen=struct.unpack_from("<HH",raw,26)
+    data=raw[30+nlen+elen:30+nlen+elen+comp]
+    try:
+        xml=zlib.decompress(data,-15) if method==8 else data
+    except Exception:
+        return None,"Manifest解压失败"
+    info=parse_manifest(xml)
+    if info.get("package")!=pkg:
+        return None,f"包名不一致({info.get('package') or '解析为空'}≠{pkg})"
+    return {"url":url,"finalUrl":final,"size":total,
+            "contentType":headers.get_content_type(),
+            "versionName":info.get("versionName") or "",
+            "versionCode":info.get("versionCode"),"verifiedPackage":True},None
 KNOWN={
 "原神":["https://ys-api.mihoyo.com/event/download_porter/link/ys_cn/official/android_default"],
 "崩坏：星穹铁道":["https://api-takumi.mihoyo.com/event/download_porter/link/hkrpg_cn/official/android_default"],
@@ -96,21 +189,156 @@ KNOWN={
 "Notion":["https://www.notion.so/desktop/android/download"],
 "Spotify":["https://download.spotify.com/android/Spotify.apk"],
 }
-def extract(html,base):
+def clean_html(html):
     h=html.replace("\\/","/").replace("&amp;","&")
+    h=re.sub(r"\\u002[fF]","/",h); h=re.sub(r"\\u0026","&",h)
+    return h
+def extract(html,base):
+    h=clean_html(html)
     c=sorted(set(re.findall(r'https?://[^"\'\s<>\\]+?\.apk(?:\?[^"\'\s<>\\]*)?',h,re.I)))
     c+=[urllib.parse.urljoin(base,u) for u in re.findall(r'["\']([^"\']+\.apk(?:\?[^"\']*)?)["\']',h,re.I)]
-    return c
-def probe(item):
-    name,(pkg,page)=item
+    return list(dict.fromkeys(c))
+def extract_download_endpoints(html,base):
+    """无 .apk 后缀的下载端点（小米/豌豆荚等 /download 链接），靠包名核对把关。"""
+    h=clean_html(html); out=[]
+    for u in re.findall(r'(?:href|data-url|data-href)=["\']([^"\']+)["\']',h,re.I):
+        if re.search(r"/download(?:[/?#]|$)|download\?",u,re.I) and not re.search(r"\.(?:html?|php)(?:[?#]|$)",u,re.I):
+            out.append(urllib.parse.urljoin(base,u))
+    return list(dict.fromkeys(out))
+
+# ---------- 第三方商店公开下载页（只提取直链，不托管文件） ----------
+def src_page_candidates(urls):
+    """抓公开页提取 .apk 直链 + 下载端点。返回 (候选[(url,来源页)], 说明)"""
+    cands=[]; notes=[]
+    for u in urls:
+        try:
+            final,html=fetch(u,timeout=12)
+            found=extract(html,final)+extract_download_endpoints(html,final)
+            cands+=[(c,final) for c in found]
+            if not found: notes.append(f"{urllib.parse.urlparse(u).netloc}页无直链")
+        except Exception as e:
+            notes.append(f"{urllib.parse.urlparse(u).netloc}抓取失败:{type(e).__name__}")
+    seen=set(); uniq=[]
+    for c in cands:
+        if c[0] not in seen: seen.add(c[0]); uniq.append(c)
+    return uniq[:8],";".join(notes)
+def src_yingyongbao(pkg):
+    return src_page_candidates([f"https://sj.qq.com/appdetail/{pkg}",
+                                f"https://sj.qq.com/myapp/detail.htm?apkName={pkg}"])
+def src_xiaomi(pkg):
+    return src_page_candidates([f"https://app.mi.com/details?id={pkg}"])
+def src_wandoujia(pkg):
+    cands,note=src_page_candidates([f"https://www.wandoujia.com/apps/{pkg}"])
+    cands.append((f"https://www.wandoujia.com/apps/{pkg}/download",f"https://www.wandoujia.com/apps/{pkg}"))
+    return cands,note
+def src_appchina(pkg):
+    return src_page_candidates([f"https://www.appchina.com/app/{pkg}"])
+def src_apkpure(pkg):
+    cands=[(f"https://d.apkpure.com/b/APK/{pkg}?version=latest",f"https://apkpure.com/search?q={pkg}")]
+    notes=[]
     try:
-        cands=list(KNOWN.get(name,[]))
+        final,html=fetch(f"https://apkpure.com/search?q={pkg}",timeout=12)
+        m=re.search(r'href=["\']([^"\']*/'+re.escape(pkg)+r'(?:["\'/?#]))',clean_html(html))
+        if m:
+            page=urllib.parse.urljoin(final,m.group(1).rstrip("\"'/?#"))
+            more,note=src_page_candidates([page,page+"/download"])
+            cands+=more; notes.append(note)
+    except Exception as e:
+        notes.append(f"apkpure搜索失败:{type(e).__name__}")
+    seen=set(); uniq=[]
+    for c in cands:
+        if c[0] not in seen: seen.add(c[0]); uniq.append(c)
+    return uniq[:8],";".join(x for x in notes if x)
+def src_aptoide(pkg):
+    cands=[]; notes=[]
+    for host in ("ws75.aptoide.com","ws2.aptoide.com"):
+        try:
+            _,body=fetch(f"https://{host}/api/7/apps/search/query={urllib.parse.quote(pkg)}/limit=10",timeout=12)
+            data=json.loads(body)
+            for app in ((data.get("data") or {}).get("list") or []):
+                if app.get("package")==pkg:
+                    path=((app.get("file") or {}).get("path") or "")
+                    if path: cands.append((path,f"https://{host}/api/7/apps/search/query={pkg}"))
+            if cands: break
+            notes.append(f"{host}无此包")
+        except Exception as e:
+            notes.append(f"{host}失败:{type(e).__name__}")
+    return cands[:4],";".join(notes)
+def src_uptodown(pkg):
+    notes=[]
+    try:
+        final,html=fetch(f"https://en.uptodown.com/android/search/{urllib.parse.quote(pkg)}",timeout=12)
+        slugs=list(dict.fromkeys(re.findall(r'https://([a-z0-9-]+)\.en\.uptodown\.com/android(?:["\'/]|$)',clean_html(html))))
+        for slug in slugs[:3]:
+            page=f"https://{slug}.en.uptodown.com/android/download"
+            cands,note=src_page_candidates([page])
+            # Uptodown 下载按钮常把直链放在 data-url（无 .apk 后缀的 dw 链接）
+            try:
+                _,h2=fetch(page,timeout=12)
+                for u in re.findall(r'data-url=["\']([^"\']+)["\']',clean_html(h2)):
+                    cands.append((urllib.parse.urljoin(page,u),page))
+            except Exception: pass
+            if cands: return cands[:6],""
+            notes.append(f"{slug}无直链")
+        return [],";".join(notes) or "uptodown搜索无结果"
+    except Exception as e:
+        return [],f"uptodown失败:{type(e).__name__}"
+def src_apkcombo(pkg):
+    notes=[]
+    try:
+        final,html=fetch(f"https://apkcombo.com/search/{urllib.parse.quote(pkg)}",timeout=12)
+        m=re.search(r'href=["\']([^"\']*/'+re.escape(pkg)+r'/)',clean_html(html))
+        if not m: return [],"apkcombo搜索无结果"
+        page=urllib.parse.urljoin(final,m.group(1))
+        return src_page_candidates([page+"download/apk",page])
+    except Exception as e:
+        return [],f"apkcombo失败:{type(e).__name__}"
+def src_360(pkg):
+    try:
+        final,html=fetch(f"https://zhushou.360.cn/search/index/?kw={urllib.parse.quote(pkg)}",timeout=12)
+        ids=list(dict.fromkeys(re.findall(r"soft_id/(\d+)",clean_html(html))))
+        if not ids: return [],"360搜索无结果"
+        return src_page_candidates([f"https://zhushou.360.cn/detail/index/soft_id/{i}" for i in ids[:2]])
+    except Exception as e:
+        return [],f"360失败:{type(e).__name__}"
+THIRD_PARTY=[("应用宝",src_yingyongbao),("小米应用商店",src_xiaomi),("豌豆荚",src_wandoujia),
+             ("应用汇",src_appchina),("APKPure",src_apkpure),("Aptoide",src_aptoide),
+             ("Uptodown",src_uptodown),("APKCombo",src_apkcombo),("360手机助手",src_360)]
+FOREIGN_PREFIX=("com.google.","com.instagram.","com.twitter.","com.whatsapp","com.spotify.",
+                "com.netflix.","com.openai.","com.microsoft.","org.mozilla.","notion.")
+def third_party_order(pkg):
+    if pkg.startswith(FOREIGN_PREFIX):
+        names=["APKPure","Aptoide","Uptodown","APKCombo","应用宝","小米应用商店","豌豆荚","应用汇","360手机助手"]
+        return sorted(THIRD_PARTY,key=lambda x:names.index(x[0]))
+    return THIRD_PARTY
+def probe_third_party(name,pkg,page):
+    tried={}
+    for label,fn in third_party_order(pkg):
+        try:
+            cands,note=fn(pkg)
+        except Exception as e:
+            tried[label]=f"异常:{type(e).__name__}"; continue
+        reasons=[]
+        for url,src_page in cands[:5]:
+            ok,why=verify_apk(url,pkg,referer=src_page)
+            if ok:
+                return {"package":pkg,"name":name,"url":ok["url"],"finalUrl":ok["finalUrl"],
+                        "size":ok["size"],"contentType":ok["contentType"],
+                        "versionName":ok["versionName"],"versionCode":ok["versionCode"],
+                        "verifiedPackage":True,"source":f"第三方直链·{label}","sourceType":"thirdparty",
+                        "sourcePage":src_page,"officialPage":page},tried
+            reasons.append(why)
+        tried[label]=note or (";".join(dict.fromkeys(reasons)) if reasons else "无候选直链")
+    return None,tried
+
+def probe_official(name,pkg,page):
+    cands=list(KNOWN.get(name,[]))
+    try:
         final,html=fetch(page)
         cands+=extract(html,final)
-        # 跟进官网下载页链接（最多6个）+ 常见官方下载路径
         links=re.findall(r'href=["\']([^"\']*(?:download|android|app)[^"\']*)["\']',html,re.I)
         origin="{0.scheme}://{0.netloc}".format(urllib.parse.urlparse(final))
-        links+= [origin+x for x in ("/download","/app/download","/android","/download/android","/app")]
+        links+=[origin+x for x in ("/download","/app/download","/android","/download/android","/app")]
         seen=set()
         for u in links:
             u=urllib.parse.urljoin(final,u)
@@ -120,20 +348,66 @@ def probe(item):
             try:
                 f2,h2=fetch(u); cands+=extract(h2,f2)
             except Exception: pass
-        for u in dict.fromkeys(cands):
-            ok=head_ok(u.replace("\\/","/"))
-            if ok: return name,{"package":pkg,"name":name,"url":ok[0],"size":ok[1],"contentType":ok[2],"officialPage":page}
-        return name,{"package":pkg,"name":name,"failed":True,"reason":"官网未公开直链" if not cands else "直链核实未通过","officialPage":page}
+    except Exception:
+        pass
+    for u in dict.fromkeys(cands):
+        u=u.replace("\\/","/")
+        ok,why=verify_apk(u,pkg,referer=page)
+        if ok:
+            return {"package":pkg,"name":name,"url":ok["url"],"finalUrl":ok["finalUrl"],
+                    "size":ok["size"],"contentType":ok["contentType"],
+                    "versionName":ok["versionName"],"versionCode":ok["versionCode"],
+                    "verifiedPackage":True,"source":"官网直链","sourceType":"official",
+                    "sourcePage":page,"officialPage":page}
+        # 官网链接包名核对不通过/不支持Range时，退回旧 HEAD 核实（官网来源本身可信）
+        if why and "包名不一致" not in why and "XAPK" not in why and "非ZIP" not in why and "无AndroidManifest" not in why:
+            h=head_ok(u)
+            if h:
+                return {"package":pkg,"name":name,"url":u,"finalUrl":h[0],"size":h[1],
+                        "contentType":h[2],"verifiedPackage":False,"source":"官网直链",
+                        "sourceType":"official","sourcePage":page,"officialPage":page}
+    return None
+
+def probe(item):
+    name,(pkg,page)=item
+    try:
+        official=probe_official(name,pkg,page)
+        if official: return name,official
+        third,tried=probe_third_party(name,pkg,page)
+        if third: return name,third
+        return name,{"package":pkg,"name":name,"failed":True,"officialPage":page,
+                     "reason":"官网未公开直链，第三方商店亦未核实到包名一致的APK直链",
+                     "tried":tried}
     except Exception as e:
-        return name,{"package":pkg,"name":name,"failed":True,"reason":f"官网抓取失败:{type(e).__name__}","officialPage":page}
+        return name,{"package":pkg,"name":name,"failed":True,"officialPage":page,
+                     "reason":f"核实异常:{type(e).__name__}:{e}"}
 def main():
-    with cf.ThreadPoolExecutor(16) as ex: results=dict(ex.map(probe,PAGES.items()))
+    # 同包名条目（12306/铁路12306、携程/携程旅行）只核实一次，结果复用
+    by_pkg={}
+    for name,(pkg,page) in PAGES.items():
+        by_pkg.setdefault(pkg,[]).append(name)
+    uniq_items=[(names[0],PAGES[names[0]]) for names in by_pkg.values()]
+    with cf.ThreadPoolExecutor(24) as ex: probed=dict(ex.map(probe,uniq_items))
+    results={}
+    for pkg,names in by_pkg.items():
+        base=probed[names[0]]
+        for n in names:
+            entry=dict(base); entry["name"]=n; results[n]=entry
     ok={k:v for k,v in results.items() if not v.get("failed")}
     fail={k:v for k,v in results.items() if v.get("failed")}
+    by_source={}
+    for v in ok.values(): by_source[v.get("source","?")]=by_source.get(v.get("source","?"),0)+1
     out={"checkedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"total":len(results),
-         "okCount":len(ok),"failCount":len(fail),"links":ok,"failed":fail,
-         "note":"开发者官网官方APK直链，HEAD核实可下载；核实不到的保留官方商店链接。iOS为苹果系统限制，只能App Store。"}
+         "okCount":len(ok),"failCount":len(fail),
+         "officialCount":sum(1 for v in ok.values() if v.get("sourceType")=="official"),
+         "thirdPartyCount":sum(1 for v in ok.values() if v.get("sourceType")=="thirdparty"),
+         "bySource":by_source,"links":ok,"failed":fail,
+         "note":"官网直链优先；官网未公开的用第三方商店公开页直链并标注来源，包名经APK内AndroidManifest核对一致才收，不托管文件。核实不到的保留官方商店链接。iOS为苹果系统限制，只能App Store。每日复核，失效自动降回。"}
     (ROOT/"data/direct-links.json").write_text(json.dumps(out,ensure_ascii=False,indent=1))
-    print(f"直链成功 {len(ok)}/{len(results)}：{'、'.join(ok)}")
+    print(f"直链成功 {len(ok)}/{len(results)}（官网 {out['officialCount']}，第三方 {out['thirdPartyCount']}）来源分布 {by_source}")
+    for src in by_source:
+        print(f"[{src}] {'、'.join(k for k,v in ok.items() if v.get('source')==src)}")
     print(f"失败 {len(fail)}：{'、'.join(fail)}")
+    for k,v in fail.items():
+        print(f"失败明细 {k}: {v.get('reason')} | {v.get('tried')}")
 if __name__=="__main__": main()

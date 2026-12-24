@@ -208,7 +208,7 @@ const I18N = {
     appleHistory: "苹果官方只提供当前版本，不提供历史版本下载。",
     storeHistory: "历史版本以官方商店为准，本站不提供历史安装包。",
     historyNote: "旧版本来自原作者发布页，原作者删除后链接可能失效。",
-    storeNote: "有官网直链的点「直接下载」即下安装包；官网未公开直链的保留官方商店链接。iOS为苹果系统限制，只能走App Store。",
+    storeNote: "点「直接下载」即下安装包：优先开发者官网直链，官网未公开的用第三方商店直链并标注来源，包名已核对一致；都核实不到的保留官方商店链接。iOS为苹果系统限制，只能走App Store。",
     reviewNote: "评价与点赞保存在 GitHub Issues（需 GitHub 登录），每日同步到本站；点赞最高的好评与差评各置顶一条，超过自动替换。",
     risk: "安全提示：只从官方来源下载，核对作者与校验值；Root 模块和代理类软件权限较高，不确定的先看评价与仓库说明。",
     loadingFull: "正在加载全量目录…", searchAllNote: "搜索范围：全部软件",
@@ -250,7 +250,7 @@ const I18N = {
     appleHistory: "Apple provides only the current version.",
     storeHistory: "Historical versions are up to the official store.",
     historyNote: "Old versions come from author releases; deleted links may break.",
-    storeNote: "Curated closed-store entry: get it from the official store.",
+    storeNote: "Direct download: official developer link first, otherwise a labelled third-party store link with package name verified; official store link as fallback. iOS is limited to the App Store.",
     reviewNote: "Reviews live in GitHub Issues (login required) and sync daily. Most-liked positive/negative reviews are pinned and auto-replaced.",
     risk: "Safety: download only from official sources and verify checksums.",
     loadingFull: "Loading full catalog…", searchAllNote: "Searching all apps",
@@ -346,7 +346,7 @@ function directFor(it) {
 }
 function dlBtn(it, extra) {
   const d = directFor(it);
-  if (d) return `<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-dl="${esc(it.id)}">${btnIco("download","pink")}${t().directDl}${extra||""}</a>`;
+  if (d) return `<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener" title="${esc(d.source||"直接下载")}${d.versionName?" · v"+esc(d.versionName):""}" onclick="event.stopPropagation()" data-dl="${esc(it.id)}">${btnIco("download","pink")}${t().directDl}${extra||""}</a>`;
   const iosOnly = it.platforms && it.platforms.length===1 && it.platforms[0]==="ios";
   return `<a class="btn" href="${esc(it.downloadUrl || it.repoUrl || "#")}" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-dl="${esc(it.id)}">${btnIco("download","pink")}${iosOnly ? t().iosStore : it.storeEntry ? t().goStore : t().download}${extra||""}</a>`;
 }
@@ -564,6 +564,7 @@ function card(it) {
   const badges = [];
   if (cat) badges.push(`<span class="tag">${esc(catLabel(cat))}</span>`);
   badges.push(`<span class="tag plat">${esc(it.source)}</span>`);
+  const _dl=directFor(it); if (_dl) badges.push(`<span class="tag trust">${esc(_dl.source||"直接下载")}</span>`);
   badges.push(`<span class="tag plat">${it.tier === "curated" ? t().curatedTag : t().fullTag}</span>`);
   if (isStrict(it)) badges.push(`<span class="tag strict">严选</span>`);
   if (it.officialMaintained) badges.push(`<span class="tag trust">✓ 官方维护</span>`);
@@ -864,7 +865,9 @@ function versionsHtml(it) {
       <time>${esc(r.date || r.snapshotAt || "")}</time>${r.size ? `<span class="tag plat">${fmtSize(r.size)}</span>` : ""}
       ${r.source ? `<span class="tag plat">${esc(r.source)}</span>` : ""}</div>
       ${r.notes ? `<p class="change">${esc(cleanText(r.notes))}</p>` : ""}</div>`).join("");
-    return `<p class="risk">${t().storeNote}<br>历史记录自收录日起积累，旧版下载以官方商店为准，不提供历史安装包。</p>` +
+    const _d=directFor(it);
+    const _dn=_d?`当前下载：<b>${esc(_d.source||"直接下载")}</b>${_d.versionName?" · 版本 "+esc(_d.versionName):""}${_d.size?" · "+fmtSize(_d.size):""}${_d.sourceType==="thirdparty"?"。第三方直链非开发者官网，包名已核对一致，安装前请核对签名；链接每日复核，失效自动降回官方商店链接。":"。"}<br>`:"";
+    return `<p class="risk">${_dn}${t().storeNote}<br>历史记录自收录日起积累，旧版下载以官方商店为准，不提供历史安装包。</p>` +
       (rows ? `<h4 style="margin:12px 0 6px;font-size:14px">版本历史（快照积累 ${hist.length} 条）</h4>${rows}` : "");
   }
   const history = it.history || [];
@@ -1692,7 +1695,7 @@ $("#onlyRating4").onchange = (e) => { state.onlyRating4 = e.target.checked; stat
 const aboutLink=$("#aboutLink"); if(aboutLink) aboutLink.onclick=(e)=>{e.preventDefault();
   $("#drawer").innerHTML=`<button class="close" id="drawerClose" aria-label="${t().close}">${btnIco("x","red")}</button>
   <h2 style="margin-bottom:12px">帮助 / 关于</h2><div class="full-desc">
-  <p><b>收录规则</b>：开放源全量同步，闭源商店只做精选官方链接；病毒木马、窃取个人资料、盗号钓鱼、破解盗版、外挂作弊一律不收。含追踪/广告的如实标注，不承诺绝对安全。</p>
+  <p><b>收录规则</b>：开放源全量同步，闭源商店精选收录，下载优先官网直链、其次标注来源的第三方直链（包名核对），不托管安装包；病毒木马、窃取个人资料、盗号钓鱼、破解盗版、外挂作弊一律不收。含追踪/广告的如实标注，不承诺绝对安全。</p>
   <p><b>评价</b>：本站评价用 GitHub 登录，好评差评各置顶点赞最高一条；外部商店评论只用官方接口摘录并标注出处。</p>
   <p><b>上传软件</b>：点页脚“上传软件”提交，自动检测病毒与数据上传风险，公开源码且检测通过可自动同意，闭源或敏感权限多转人工确认。</p>
   <p><b>下架/纠错</b>：详情页“报告错误”或仓库 Issue，权利人可申请下架。</p>

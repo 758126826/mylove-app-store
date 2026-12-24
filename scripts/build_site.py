@@ -255,7 +255,8 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 {f'<p class="rate-line">{rating_line}</p>' if rating_line else '<p class="rate-line">☆ 暂无评价</p>'}
 <p>版本 {esc(it.get("version") or it.get("versionNote") or "以来源为准")} · 更新 {esc(it.get("updatedAt") or "—")} · 来源 {esc(it.get("source"))}{" · 价格 " + esc(it["price"]) if it.get("price") else ""}{" · 开源" if it.get("openSource") else ""}</p>
 {f'<div class="shots">{shots}</div>' if shots else ""}
-<p><a class="btn" href="{esc((DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name")) or {}).get("url") or it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"直接下载" if (DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name"))) else "去官方商店下载（官网未公开直链）" if it.get("storeEntry") else "官方下载"}</a>
+<p><a class="btn" href="{esc((DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name")) or {}).get("url") or it.get("downloadUrl") or it.get("repoUrl") or "#")}" target="_blank" rel="noopener">{ICO_DL}{"直接下载" if (DIRECT.get(it.get("fullName")) or DIRECT.get(it.get("name"))) else "去官方商店下载（直链未核实到）" if it.get("storeEntry") else "官方下载"}</a>
+{(lambda _d: f'<p>下载来源：{esc(_d.get("source") or "直接下载")}' + (f' · 版本 {esc(_d["versionName"])}' if _d.get('versionName') else '') + ('。第三方直链非开发者官网，包名已核对一致，安装前请核对签名。</p>' if _d.get('sourceType')=='thirdparty' else '。</p>'))(DIRECT.get(it.get('fullName')) or DIRECT.get(it.get('name')) or {}) if (DIRECT.get(it.get('fullName')) or DIRECT.get(it.get('name'))) else ''}
 {f'<a class="btn ghost" href="{esc(it["repoUrl"])}" target="_blank" rel="noopener">{ICO_CODE}源码仓库</a>' if it.get("repoUrl") else ""}
 <a class="btn ghost" href="../../#app/{quote(it["id"], safe="")}">{ICO_DOC}在商店打开（评价/版本历史）</a></p>
 <h2>安全信息</h2>
@@ -265,7 +266,7 @@ def detail_html(it, cats, reviews, recheck, css_href, similar):
 <p><a target="_blank" rel="noopener" href="https://github.com/758126826/mylove-app-store/issues/new?template=report.yml&title={quote("[报告] " + name)}">报告错误/举报</a> ·
 <a target="_blank" rel="noopener" href="https://github.com/758126826/mylove-app-store/issues/new?template=claim.yml&title={quote("[认领] " + name)}">作者认领</a></p>
 </main>
-<footer><p>本站只做目录与说明，安装包来自原作者或官方商店；闭源商店只给官方链接，不抓直链不托管。</p></footer>
+<footer><p>本站只做目录与说明，不托管安装包；下载优先开发者官网直链，官网未公开的用标注来源的第三方商店直链（包名已核对），核实不到的给官方商店链接。</p></footer>
 </body>
 </html>
 '''
@@ -400,7 +401,7 @@ def static_page(title, body, css_href, depth=1):
 <link rel="stylesheet" href="{pre}{css_href}"></head>
 <body><nav aria-label="面包屑"><a href="{pre}">My Love 软件商店</a> / {esc(title)}</nav>
 <main><h1>{esc(title)}</h1>{body}</main>
-<footer><p>本站只做目录与说明，安装包来自原作者或官方商店；闭源商店只给官方链接，不抓直链不托管。</p></footer>
+<footer><p>本站只做目录与说明，不托管安装包；下载优先开发者官网直链，官网未公开的用标注来源的第三方商店直链（包名已核对），核实不到的给官方商店链接。</p></footer>
 </body></html>"""
 
 
